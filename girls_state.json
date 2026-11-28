@@ -1,8 +1,7 @@
 {
-  "query_idx": 3,
+  "query_idx": 8,
   "last_tt_cat": "",
   "recent_names": {
-    "قناع شعر ارجواني من كارسيل مل": 1795637510,
     "كريم اساس من مونايه بلون f201": 1795640714,
     "عطر او دو بارفان فام شيك": 1795643473,
     "جيل ماسكارا للرموش والحواجب من اسانس": 1795644239,
@@ -96,8 +95,6 @@
   },
   "price_history": {},
   "sent_timestamps": [
-    1795810281,
-    1795810287,
     1795811879,
     1795811885,
     1795814313,
@@ -126,26 +123,6 @@
   ],
   "tiktok_slots_sent": [],
   "sent_today_meta": [
-    {
-      "ts": 1795810281,
-      "link": "https://www.amazon.eg/dp/B0D33LL289",
-      "name_ar": "سبلاش للجسم من مود بولد، 220 مل — MONTANA MOOD",
-      "price": 170.0,
-      "list_price": 222.0,
-      "discount": 23.4,
-      "store": "Amazon",
-      "v_score": 47.7
-    },
-    {
-      "ts": 1795810287,
-      "link": "https://www.amazon.eg/dp/B01BNNMWFI",
-      "name_ar": "عطر للنساء سبلاش للجسم برائحة التوت من استيارا، 250 مل — ESTIARA",
-      "price": 208.0,
-      "list_price": 241.0,
-      "discount": 13.7,
-      "store": "Amazon",
-      "v_score": 38.8
-    },
     {
       "ts": 1795811879,
       "link": "https://www.amazon.eg/dp/B0CMDBC881",
