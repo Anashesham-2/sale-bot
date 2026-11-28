@@ -1,5 +1,5 @@
 {
-  "query_idx": 6,
+  "query_idx": 9,
   "last_tt_cat": "",
   "recent_names": {
     "كريم اساس من مونايه بلون f201": 1795640714,
@@ -91,7 +91,11 @@
     "سيروم مغذي 8h ماجيك نايت للشعر": 1795856330,
     "بخاخ بليجر للجسم برائحه الفواكه يدوم": 1795858242,
     "كريم لوشن من كارسيل لجميع انواع": 1795885181,
-    "بخاخ تثبيت المكياج من ايسنس": 1795894502
+    "بخاخ تثبيت المكياج من ايسنس": 1795894502,
+    "كريم vacation يوني وايت الليلي 60ml": 1795898411,
+    "ميلاتكس كريم الواقي من الشمس بعامل": 1795898417,
+    "باليت بلاشر بودره احترافي من might": 1795898424,
+    "فلتر كونسيلر مصحح لون": 1795898430
   },
   "price_history": {
     "https://www.amazon.eg/dp/B0DHCYMWG8": {
@@ -325,11 +329,161 @@
           214.0
         ]
       ]
+    },
+    "https://www.amazon.eg/dp/B0BN8JBMJ8": {
+      "prices": [
+        [
+          1795898168,
+          165.0
+        ]
+      ]
+    },
+    "https://www.amazon.eg/dp/B0D33LL289": {
+      "prices": [
+        [
+          1795898172,
+          170.0
+        ]
+      ]
+    },
+    "https://www.amazon.eg/dp/B0CL7DX9JD": {
+      "prices": [
+        [
+          1795898177,
+          128.0
+        ]
+      ]
+    },
+    "https://www.amazon.eg/dp/B0FXRVZTKT": {
+      "prices": [
+        [
+          1795898182,
+          106.25
+        ]
+      ]
+    },
+    "https://www.amazon.eg/dp/B0HCVFSWZY": {
+      "prices": [
+        [
+          1795898187,
+          139.31
+        ]
+      ]
+    },
+    "https://www.noon.com/egypt-ar/Z238A7FC79F71150B1868Z/p/": {
+      "prices": [
+        [
+          1795898227,
+          99.0
+        ]
+      ]
+    },
+    "https://www.noon.com/egypt-ar/Z832EFB5E36482BC9C762Z/p/": {
+      "prices": [
+        [
+          1795898239,
+          110.08
+        ]
+      ]
+    },
+    "https://www.noon.com/egypt-ar/ZF3B551E5285505134C13Z/p/": {
+      "prices": [
+        [
+          1795898251,
+          104.35
+        ]
+      ]
+    },
+    "https://www.noon.com/egypt-ar/ZDBC01760744B07686654Z/p/": {
+      "prices": [
+        [
+          1795898263,
+          131.08
+        ]
+      ]
+    },
+    "https://www.noon.com/egypt-ar/ZDE037578FCC4D6A2047FZ/p/": {
+      "prices": [
+        [
+          1795898276,
+          249.0
+        ]
+      ]
+    },
+    "https://www.noon.com/egypt-ar/ZE0A8857172A320A92A26Z/p/": {
+      "prices": [
+        [
+          1795898304,
+          140.8
+        ]
+      ]
+    },
+    "https://www.noon.com/egypt-ar/ZC9860466F1C6DC3953F9Z/p/": {
+      "prices": [
+        [
+          1795898317,
+          140.8
+        ]
+      ]
+    },
+    "https://www.noon.com/egypt-ar/ZCAC1EAC096EDA2F33093Z/p/": {
+      "prices": [
+        [
+          1795898329,
+          79.95
+        ]
+      ]
+    },
+    "https://www.noon.com/egypt-ar/Z2759D0350DA9F9CB5C30Z/p/": {
+      "prices": [
+        [
+          1795898343,
+          79.95
+        ]
+      ]
+    },
+    "https://www.noon.com/egypt-ar/ZCF7ECC77C39C77CB1944Z/p/": {
+      "prices": [
+        [
+          1795898355,
+          79.95
+        ]
+      ]
+    },
+    "https://www.noon.com/egypt-ar/Z06E9604FBC420A87F801Z/p/": {
+      "prices": [
+        [
+          1795898368,
+          321.0
+        ]
+      ]
+    },
+    "https://www.noon.com/egypt-ar/ZFF16F35549C07120616BZ/p/": {
+      "prices": [
+        [
+          1795898380,
+          299.95
+        ]
+      ]
+    },
+    "https://www.noon.com/egypt-ar/Z916B5B42E2BC1E864D31Z/p/": {
+      "prices": [
+        [
+          1795898394,
+          299.95
+        ]
+      ]
+    },
+    "https://www.noon.com/egypt-ar/ZFA1F808A8CF6D71E5811Z/p/": {
+      "prices": [
+        [
+          1795898409,
+          607.0
+        ]
+      ]
     }
   },
   "sent_timestamps": [
-    1795811879,
-    1795811885,
     1795814313,
     1795814319,
     1795815060,
@@ -352,30 +506,14 @@
     1795856330,
     1795858242,
     1795885181,
-    1795894502
+    1795894502,
+    1795898411,
+    1795898417,
+    1795898424,
+    1795898430
   ],
   "tiktok_slots_sent": [],
   "sent_today_meta": [
-    {
-      "ts": 1795811879,
-      "link": "https://www.amazon.eg/dp/B0CMDBC881",
-      "name_ar": "حقيبة يد 6 جيوب جلد إيطالي، أسود، نساء — Italian",
-      "price": 720.0,
-      "list_price": 900.0,
-      "discount": 20.0,
-      "store": "Amazon",
-      "v_score": 43.0
-    },
-    {
-      "ts": 1795811885,
-      "link": "https://www.amazon.eg/dp/B0GCDN61QN",
-      "name_ar": "شنطه يد حريمى",
-      "price": 308.0,
-      "list_price": 385.0,
-      "discount": 20.0,
-      "store": "Amazon",
-      "v_score": 31.0
-    },
     {
       "ts": 1795814313,
       "link": "https://www.amazon.eg/dp/B0CMMZTRQZ",
@@ -605,8 +743,49 @@
       "discount": 22.0,
       "store": "Amazon",
       "v_score": 61.0
+    },
+    {
+      "ts": 1795898411,
+      "link": "https://www.noon.com/egypt-ar/Z238A7FC79F71150B1868Z/p/",
+      "name_ar": "كريم Vacation يوني-وايت الليلي 60ml",
+      "price": 99.0,
+      "list_price": 275.0,
+      "discount": 64.0,
+      "store": "Noon",
+      "v_score": 91.0
+    },
+    {
+      "ts": 1795898417,
+      "link": "https://www.noon.com/egypt-ar/Z06E9604FBC420A87F801Z/p/",
+      "name_ar": "ميلاتكس كريم الواقي من الشمس بعامل حماية 50+ 50 مل",
+      "price": 321.0,
+      "list_price": 709.0,
+      "discount": 54.7,
+      "store": "Noon",
+      "v_score": 90.4
+    },
+    {
+      "ts": 1795898424,
+      "link": "https://www.noon.com/egypt-ar/ZFF16F35549C07120616BZ/p/",
+      "name_ar": "باليت بلاشر بودرة احترافي من Might Cinema المجموعة B",
+      "price": 299.95,
+      "list_price": 650.0,
+      "discount": 53.9,
+      "store": "Noon",
+      "v_score": 89.9
+    },
+    {
+      "ts": 1795898430,
+      "link": "https://www.noon.com/egypt-ar/ZDBC01760744B07686654Z/p/",
+      "name_ar": "فلتر كونسيلر مصحح لون، درجة 03 خوخ متوسط، لإخفاء الهالات والتصبغات — Rose Berry",
+      "price": 131.08,
+      "list_price": 320.0,
+      "discount": 59.0,
+      "store": "Noon",
+      "v_score": 80.5
     }
   ],
   "last_digest_date": "2026-11-28",
-  "tg_update_offset": 0
+  "tg_update_offset": 0,
+  "prio_query_idx": 3
 }
