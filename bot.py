@@ -240,45 +240,114 @@ if os.path.exists(HISTORY_FILE):
     except Exception:
         price_history = {}
 
+def _compact_num(v):
+    fv = round(float(v), 2)
+    return int(fv) if fv == int(fv) else fv
+
+
 def _compact_price_points(pts, cutoff):
-    """يضغط نقاط السعر المتتالية المتطابقة (يحتفظ فقط بتغيرات السعر + أول وآخر نقطة) ويقرّب التوقيت لتوفير 90% من حجم الملف."""
+    """يضغط نقاط السعر المتتالية المتطابقة ويحتفظ بأول نقطة + نقاط التغير الفعلي + آخر نقطة (بحد أقصى 16 نقطة) لتقليص الحجم 80%."""
     cleaned = []
     for p in (pts or []):
         if not isinstance(p, (list, tuple)) or len(p) < 2 or p[0] is None or p[1] is None:
             continue
         ts = int(p[0])
-        val = round(float(p[1]), 2)
+        val = _compact_num(p[1])
         if ts < cutoff or val <= 0:
             continue
         if len(cleaned) >= 2 and abs(cleaned[-1][1] - val) < 0.01 and abs(cleaned[-2][1] - val) < 0.01:
-            # نفس السعر متكرر: حدّث توقيت آخر نقطة فقط بدل إضافة مئات النقاط المتطابقة
             cleaned[-1][0] = ts
         else:
             cleaned.append([ts, val])
-    return cleaned[-60:]
+    if len(cleaned) > 16:
+        # نحافظ دائماً على أقدم نقطة (لحساب مدى الأيام) + أقل وأعلى نقطة + أحدث 13 تغيراً
+        first_pt = cleaned[0]
+        min_pt = min(cleaned[1:-13], key=lambda x: x[1], default=None)
+        max_pt = max(cleaned[1:-13], key=lambda x: x[1], default=None)
+        mid = []
+        for extra_pt in (min_pt, max_pt):
+            if extra_pt and extra_pt not in mid and extra_pt != first_pt:
+                mid.append(extra_pt)
+        mid.sort(key=lambda x: x[0])
+        cleaned = [first_pt] + mid + cleaned[-(15 - len(mid)):]
+    return cleaned
 
 
 def compact_price_history():
-    """ينظّف ويضغط كامل price_history في الذاكرة ويحفظه بحجم مصغّر جداً بدون فقدان أي أعلى/أقل سعر."""
+    """ينظّف ويضغط كامل price_history و sent_deals.txt لمنع تضخم حجم المستودع على GitHub مع الحفاظ الكامل على دقة سجل 90 يوماً."""
     now = time.time()
     cutoff = int(now - HISTORY_DAYS * 86400)
+    stale_single_cutoff = int(now - 14 * 86400)
+    stale_unsent_cutoff = int(now - 35 * 86400)
     to_del = []
     for k, ent in list(price_history.items()):
         if not isinstance(ent, dict):
             to_del.append(k)
             continue
         pts = _compact_price_points(ent.get("prices"), cutoff)
-        last_at = ent.get("last_sent_at") or ent.get("last_sent") or 0
-        if not pts and (now - last_at) > HISTORY_DAYS * 86400:
+        last_at = int(ent.get("last_sent_at") or ent.get("last_sent") or 0)
+        if not pts and (not last_at or (now - last_at) > HISTORY_DAYS * 86400):
             to_del.append(k)
             continue
+        # حذف الروابط العابرة التي لم تُرسل أبداً ولم تُفحص مجدداً منذ أسابيع بنقطة يتيمة لا تفيد المقارنة
+        if not last_at and pts:
+            if len(pts) == 1 and pts[-1][0] < stale_single_cutoff:
+                to_del.append(k)
+                continue
+            if len(pts) <= 2 and pts[-1][0] < stale_unsent_cutoff:
+                to_del.append(k)
+                continue
         ent["prices"] = pts
-        if ent.get("last_sent"):
-            ent["last_sent"] = int(ent["last_sent"])
-        if ent.get("last_sent_at"):
-            ent["last_sent_at"] = int(ent["last_sent_at"])
+        # إزالة المفاتيح الفارغة والمكررة لتقليص حجم JSON
+        ent.pop("last_sent", None)
+        if last_at > 0:
+            ent["last_sent_at"] = last_at
+        else:
+            ent.pop("last_sent_at", None)
+        for empty_k in ("last_sent_promo", "title_key", "last_sent_name_ar", "norm_name_ar", "last_sent_store"):
+            if not ent.get(empty_k):
+                ent.pop(empty_k, None)
+        if not ent.get("was_out_of_stock"):
+            ent.pop("was_out_of_stock", None)
+        for num_k in ("last_sent_price", "last_sent_list_price", "last_sent_discount"):
+            if ent.get(num_k) is not None:
+                ent[num_k] = _compact_num(ent[num_k])
+            else:
+                ent.pop(num_k, None)
     for k in to_del:
         price_history.pop(k, None)
+
+    # سقف أمان لعدد العناصر الكلي (14,000 عنصر كحد أقصى: نبقي دائماً كل العروض المرسلة + الأحدث فحصاً)
+    if len(price_history) > 14000:
+        ranked_keys = sorted(
+            price_history.keys(),
+            key=lambda u: (
+                1 if price_history[u].get("last_sent_at") else 0,
+                len(price_history[u].get("prices") or []) >= 3,
+                (price_history[u].get("prices") or [[0]])[-1][0],
+            ),
+            reverse=True,
+        )
+        for drop_u in ranked_keys[14000:]:
+            price_history.pop(drop_u, None)
+
+    # تقليم sent_deals.txt من الروابط القديمة جداً التي خرجت من نافذة الـ 90 يوماً لمنع تضخم الملف للأبد
+    if len(sent_deals) > 6500:
+        active_sent = {
+            u for u, ent in price_history.items()
+            if (ent.get("last_sent_at") or 0) >= cutoff
+        }
+        keep_extra = [u for u in sent_deals if u in price_history and u not in active_sent][:2500]
+        new_sent = active_sent | set(keep_extra)
+        if len(new_sent) >= 500:
+            sent_deals.clear()
+            sent_deals.update(new_sent)
+            try:
+                with open(SENT_DEALS_FILE, "w", encoding="utf-8") as sf:
+                    sf.write("\n".join(sorted(sent_deals)) + "\n")
+            except Exception:
+                pass
+
     save_history()
 
 
@@ -335,14 +404,20 @@ learned_prefs = {
     "queries": [],
     "channels": [],
     "seen_posts": [],
+    "last_digest_date": "",
+    "health_state": {},
 }
 if os.path.exists(LEARNED_FILE):
     try:
         with open(LEARNED_FILE, "r", encoding="utf-8") as _lf:
             _loaded = json.load(_lf)
-            for _k in learned_prefs:
+            for _k in ("brands", "queries", "channels", "seen_posts"):
                 if isinstance(_loaded.get(_k), list):
                     learned_prefs[_k] = _loaded[_k]
+            if isinstance(_loaded.get("last_digest_date"), str):
+                learned_prefs["last_digest_date"] = _loaded["last_digest_date"]
+            if isinstance(_loaded.get("health_state"), dict):
+                learned_prefs["health_state"] = _loaded["health_state"]
     except Exception:
         pass
 
@@ -350,6 +425,8 @@ _learned_rot_idx = 0
 
 def save_learned_prefs():
     try:
+        if len(learned_prefs.get("seen_posts") or []) > 400:
+            learned_prefs["seen_posts"] = learned_prefs["seen_posts"][-400:]
         with open(LEARNED_FILE, "w", encoding="utf-8") as f:
             json.dump(learned_prefs, f, ensure_ascii=False, indent=2)
     except Exception as e:
@@ -555,11 +632,8 @@ def record_price(link, price):
     ]
     pts = _compact_price_points(pts, cutoff)
     prev_min = min((p[1] for p in pts), default=None)
-    if len(pts) >= 2 and abs(pts[-1][1] - price) < 0.01 and abs(pts[-2][1] - price) < 0.01:
-        pts[-1][0] = now
-    else:
-        pts.append([now, price])
-    entry["prices"] = pts[-60:]
+    pts.append([now, _compact_num(price)])
+    entry["prices"] = _compact_price_points(pts, cutoff)
     all_prices = [p[1] for p in entry["prices"]]
     _history_dirty = True
     return prev_min, max(all_prices), min(all_prices)
@@ -2015,9 +2089,13 @@ async def amazon_product_details(context, link):
 
 AMAZON_SCROLLS = int(os.getenv("AMAZON_SCROLLS", "10"))
 
+_cycle_amz_found = 0
+_cycle_noon_found = 0
+
 async def scrape_amazon_eg(page):
-    global _brand_rot_idx, _amz_cat_rot_idx, _cycle_amazon_sent
+    global _brand_rot_idx, _amz_cat_rot_idx, _cycle_amazon_sent, _cycle_amz_found
     _cycle_amazon_sent = 0
+    _cycle_amz_found = 0
     print("جاري فحص عروض أمازون مصر...")
     await page.goto("https://www.amazon.eg/deals", wait_until="domcontentloaded", timeout=60000)
     await page.wait_for_timeout(3000)
@@ -2115,6 +2193,7 @@ async def scrape_amazon_eg(page):
         except Exception as e:
             print(f"تعذر فحص قسم {section_label} في أمازون: {e}")
 
+    _cycle_amz_found = len(products)
     print(f"تم العثور على {len(products)} عرض في أمازون مصر.")
 
     candidates = []
@@ -2159,7 +2238,7 @@ async def scrape_amazon_eg(page):
                 qualifies = (discount >= 20) or (discount >= 15 and has_card_promo) or freebie or (saving_egp >= 1000)
 
             ok_prelim, _ = should_send_deal(full_link, info["title"], info["price"])
-            if qualifies and ok_prelim and not freebie and not is_real_low_price(full_link, info["price"]):
+            if qualifies and ok_prelim and not is_real_low_price(full_link, info["price"]):
                 qualifies = False
             if qualifies and ok_prelim:
                 c_tier, _, _ = classify_deal_tier(info["price"], info["list_price"], discount)
@@ -2238,10 +2317,14 @@ async def scrape_amazon_eg(page):
                 continue
             honest_lp_amz = _last_built_honest_list_price if _last_built_honest_list_price is not None else info["list_price"]
             honest_disc_amz = _last_built_honest_discount or discount
+            h_tier_amz, _, _ = classify_deal_tier(eff_price, honest_lp_amz, honest_disc_amz, stack_promos=stack_promos)
+            honest_rank_amz = 3 if h_tier_amz == "freebie" else (2 if h_tier_amz in ("half_price", "big_cash") else 0)
+            if not can_post_now(honest_rank_amz):
+                continue
             cat_k = _last_built_cat_key
             if is_duplicate_unified_name(_last_built_name_ar, eff_price) and not update_reason:
                 continue
-            if cat_k and amz_cat_counts.get(cat_k, 0) >= MAX_SAME_CAT_PER_CYCLE and tier_rank < 3:
+            if cat_k and amz_cat_counts.get(cat_k, 0) >= MAX_SAME_CAT_PER_CYCLE and honest_rank_amz < 3:
                 continue
             if cat_k:
                 amz_cat_counts[cat_k] = amz_cat_counts.get(cat_k, 0) + 1
@@ -2368,6 +2451,7 @@ async def noon_product_details(context, link):
             let full_title = h1El?.innerText?.trim() || '';
             let brand = null;
             let nextBrandCode = '';
+            let pdpPrice = null, pdpListPrice = null;
             try {
                 const nextEl = document.querySelector('#__NEXT_DATA__');
                 if (nextEl) {
@@ -2379,6 +2463,13 @@ async def noon_product_details(context, link):
                         if (prod.brand) brand = String(prod.brand).trim();
                         if (prod.brand_code) nextBrandCode = String(prod.brand_code).replace(/[-_]+/g, ' ').trim();
                         if (!full_title && prod.name) full_title = String(prod.name).trim();
+                        const v = (prod.variants && prod.variants[0]) || prod;
+                        const offers = (v && v.offers) || prod.offers || [];
+                        const off = Array.isArray(offers) ? offers[0] : offers;
+                        const sp = off?.sale_price ?? off?.price ?? prod?.sale_price ?? prod?.price_min;
+                        const rp = off?.regular_price ?? off?.price ?? prod?.regular_price ?? prod?.price_max;
+                        if (sp) pdpPrice = Number(sp);
+                        if (rp) pdpListPrice = Number(rp);
                     }
                 }
             } catch (e) {}
@@ -2495,7 +2586,7 @@ async def noon_product_details(context, link):
                     en_brand = nextBrandCode;
                 }
             }
-            return {full_title, brand, seller, feats, breadcrumbs, specs, en_slug, en_title, en_brand, en_breadcrumbs, image, promos: promos.slice(0, 5), revs, deliveryTxt};
+            return {full_title, brand, seller, feats, breadcrumbs, specs, en_slug, en_title, en_brand, en_breadcrumbs, image, promos: promos.slice(0, 5), revs, deliveryTxt, pdpPrice, pdpListPrice};
         }""")
         full_title = data.get("full_title")
         if is_blocked_title(full_title):
@@ -2514,6 +2605,8 @@ async def noon_product_details(context, link):
             "en_brand": data.get("en_brand") or "",
             "en_breadcrumbs": data.get("en_breadcrumbs") or [],
             "shipping_fee": mv.parse_shipping_fee_egp(data.get("deliveryTxt")),
+            "pdp_price": to_float(str(data.get("pdpPrice"))) if data.get("pdpPrice") else None,
+            "pdp_list_price": to_float(str(data.get("pdpListPrice"))) if data.get("pdpListPrice") else None,
         }
     except Exception as e:
         print(f"تعذر جلب تفاصيل منتج نون: {e}")
@@ -2547,7 +2640,8 @@ NOON_CARDS_JS = """() => [...document.querySelectorAll('a[href*="/p/"]')].map(a 
 })"""
 
 async def scrape_noon_eg(page):
-    global _noon_rot_idx, _brand_rot_idx
+    global _noon_rot_idx, _brand_rot_idx, _cycle_noon_found
+    _cycle_noon_found = 0
     print("جاري فحص عروض نون مصر...")
     extra_batch = [
         NOON_EXTRA_URLS[(_noon_rot_idx + i) % len(NOON_EXTRA_URLS)]
@@ -2603,6 +2697,7 @@ async def scrape_noon_eg(page):
             print(f"تعذر فتح {url}: {e}")
             continue
 
+    _cycle_noon_found = len(products)
     print(f"تم العثور على {len(products)} منتج في نون مصر.")
 
     candidates = []
@@ -2639,7 +2734,7 @@ async def scrape_noon_eg(page):
                 qualifies = (discount >= 25) or (discount >= 18 and has_card_promo) or freebie or (saving_egp >= 1000)
 
             ok_prelim, _ = should_send_deal(full_link, prelim_title, info["price"])
-            if qualifies and ok_prelim and not freebie and not is_real_low_price(full_link, info["price"]):
+            if qualifies and ok_prelim and not is_real_low_price(full_link, info["price"]):
                 qualifies = False
             if qualifies and ok_prelim:
                 c_tier, _, _ = classify_deal_tier(info["price"], info["list_price"], discount)
@@ -2698,6 +2793,17 @@ async def scrape_noon_eg(page):
                 card["text"], page_promos
             )
 
+            # مطابقة سعر الكارت في نون مع السعر الحقيقي وسعر القائمة داخل صفحة المنتج PDP لمنع شارات الخصم الوهمية!
+            pdp_p_noon = extra_ctx.get("pdp_price")
+            pdp_lp_noon = extra_ctx.get("pdp_list_price")
+            if pdp_p_noon and pdp_p_noon >= 10:
+                info["price"] = pdp_p_noon
+                if pdp_lp_noon and pdp_lp_noon > pdp_p_noon:
+                    info["list_price"] = pdp_lp_noon
+                    discount = (1.0 - pdp_p_noon / pdp_lp_noon) * 100.0
+                elif not stack_promos and extra_pct <= 0 and extra_egp <= 0:
+                    continue
+
             eff_price = info["price"]
             if extra_pct > 0:
                 eff_price = round(eff_price * (1 - extra_pct / 100.0), 2)
@@ -2732,10 +2838,16 @@ async def scrape_noon_eg(page):
                 continue
             honest_lp_noon = _last_built_honest_list_price if _last_built_honest_list_price is not None else info["list_price"]
             honest_disc_noon = _last_built_honest_discount or discount
+            h_tier_noon, _, _ = classify_deal_tier(eff_price, honest_lp_noon, honest_disc_noon, stack_promos=stack_promos)
+            honest_rank_noon = 3 if h_tier_noon == "freebie" else (2 if h_tier_noon in ("half_price", "big_cash") else 0)
+            if noon_sent >= noon_cap and honest_rank_noon < 2:
+                continue
+            if not can_post_now(honest_rank_noon):
+                continue
             cat_k = _last_built_cat_key
             if is_duplicate_unified_name(_last_built_name_ar, eff_price) and not update_reason:
                 continue
-            if cat_k and noon_cat_counts.get(cat_k, 0) >= MAX_SAME_CAT_PER_CYCLE and tier_rank < 3:
+            if cat_k and noon_cat_counts.get(cat_k, 0) >= MAX_SAME_CAT_PER_CYCLE and honest_rank_noon < 3:
                 continue
             if cat_k:
                 noon_cat_counts[cat_k] = noon_cat_counts.get(cat_k, 0) + 1
@@ -4063,7 +4175,9 @@ async def scan_monitored_channels(context, target_channel=None, specific_post_id
                 if not specific_post_id and (not deal_img or not any(d in str(deal_img).lower() for d in ("media-amazon.com", "ssl-images-amazon.com", "nooncdn.com"))):
                     print(f"⚠️ تخطي عرض بدون صورة منتج رسمية من @{ch}: {str(deal_img)[:60]}")
                     continue
-                if not specific_post_id and not can_post_now(tier_rank=1):
+                mon_disc_h = float(_last_built_honest_discount or 0)
+                mon_rank_h = 3 if mon_disc_h >= 70.0 else (2 if mon_disc_h >= 50.0 else 0)
+                if not specific_post_id and not can_post_now(tier_rank=mon_rank_h):
                     continue
 
                 # 1) التحقق الصارم أن العرض لسه متاح وساري على المتجر حالياً (مش منتهي أو مخلص أو نافد)
@@ -4080,6 +4194,8 @@ async def scan_monitored_channels(context, target_channel=None, specific_post_id
                 mark_deal_sent(
                     orig_url, title, eff_p, promo_sig,
                     norm_name_ar=_last_built_name_ar,
+                    list_price=_last_built_honest_list_price,
+                    discount=_last_built_honest_discount,
                     store=("Amazon" if "amazon." in orig_url.lower() else "Noon"),
                 )
                 channel_only_ids = [cid for cid in CHAT_IDS if str(cid) != str(notify_chat_id)]
@@ -4633,6 +4749,61 @@ async def maybe_send_daily_top5_digest(context):
     return ok
 
 
+def check_and_send_main_health_alerts():
+    """يرسل تنبيهاً فورياً لصاحب البوت في الخاص لو حدث حظر من أمازون/نون أو مرّت 4 ساعات بدون نشر أي عرض (مع منع الإزعاج Cooldown 6 ساعات)."""
+    if not OWNER_CHAT_ID or is_quiet_hours():
+        return
+    ct = _cairo_now()
+    now = int(time.time())
+    hs = learned_prefs.setdefault("health_state", {})
+    alerts_ts = hs.setdefault("last_alert_ts", {})
+    cooldown = 6 * 3600
+
+    hs["amz_zero_streak"] = (int(hs.get("amz_zero_streak") or 0) + 1) if _cycle_amz_found == 0 else 0
+    hs["noon_zero_streak"] = (int(hs.get("noon_zero_streak") or 0) + 1) if _cycle_noon_found == 0 else 0
+
+    last_any_sent = max(((ent.get("last_sent_at") or 0) for ent in price_history.values() if isinstance(ent, dict)), default=0)
+
+    # لو كان هناك تنبيه سابق نشط وعاد البوت للنشر الطبيعي، نطمئن صاحب البوت برسالة واحدة
+    if hs.get("active_alert") and last_any_sent > 0 and (now - last_any_sent) < 1200 and hs["amz_zero_streak"] == 0 and hs["noon_zero_streak"] == 0:
+        hs["active_alert"] = False
+        save_learned_prefs()
+        send_telegram_msg(
+            "✅ <b>تحديث صحة البوت العام (@loqta78):</b>\nعاد البوت للعمل الطبيعي ونشر عروضاً جديدة بنجاح الآن!",
+            image=None,
+            target_chat_ids=[OWNER_CHAT_ID],
+        )
+        return
+
+    warnings = []
+    if hs["amz_zero_streak"] >= 3 and now - int(alerts_ts.get("amz_block") or 0) >= cooldown:
+        alerts_ts["amz_block"] = now
+        warnings.append(f"• فحص <b>أمازون مصر</b> لم يرجع أي منتجات لـ {hs['amz_zero_streak']} دورات متتالية (احتمال حظر Captcha مؤقت).")
+    if hs["noon_zero_streak"] >= 3 and now - int(alerts_ts.get("noon_block") or 0) >= cooldown:
+        alerts_ts["noon_block"] = now
+        warnings.append(f"• فحص <b>نون مصر</b> لم يرجع أي منتجات لـ {hs['noon_zero_streak']} دورات متتالية.")
+    if 12 <= ct.tm_hour <= 23 and last_any_sent > 0 and (now - last_any_sent) >= 4 * 3600:
+        if now - int(alerts_ts.get("stall_4h") or 0) >= cooldown:
+            alerts_ts["stall_4h"] = now
+            hrs = (now - last_any_sent) / 3600.0
+            warnings.append(
+                f"• مرّ <b>{hrs:.1f} ساعة</b> بدون نشر أي عرض جديد في القناة العامة.\n"
+                f"  (فحص آخر دورة: أمازون={_cycle_amz_found} منتج | نون={_cycle_noon_found} منتج)"
+            )
+
+    if warnings:
+        hs["active_alert"] = True
+        save_learned_prefs()
+        alert_msg = (
+            "⚠️ <b>تنبيه تلقائي لصحة البوت العام (@loqta78):</b>\n\n"
+            + "\n".join(warnings)
+            + "\n\n<i>البوت مستمر في إعادة المحاولة تلقائياً، وسيرسل لك إشعاراً فور عودة النشر الطبيعي.</i>"
+        )
+        send_telegram_msg(alert_msg, image=None, target_chat_ids=[OWNER_CHAT_ID])
+    else:
+        save_learned_prefs()
+
+
 async def run_cycle(p, listen_only_seconds=0):
     launch_args = ["--disable-blink-features=AutomationControlled"]
     if sys.platform == "win32":
@@ -4676,6 +4847,10 @@ async def run_cycle(p, listen_only_seconds=0):
                 await maybe_send_daily_top5_digest(context)
             except Exception as de:
                 print(f"Daily digest error: {de}")
+            try:
+                check_and_send_main_health_alerts()
+            except Exception as he:
+                print(f"Health alert check error: {he}")
     finally:
         stop_event.set()
         if listener_task:
@@ -4684,7 +4859,10 @@ async def run_cycle(p, listen_only_seconds=0):
             except Exception:
                 pass
         try:
-            flush_history()
+            if listen_only_seconds == 0:
+                compact_price_history()
+            else:
+                flush_history()
             pi.save_tr_cache()
             mv.save_market_cache()
         except Exception:

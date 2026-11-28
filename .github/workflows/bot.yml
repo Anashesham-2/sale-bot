@@ -39,6 +39,8 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
 
       - name: Set up Python
         uses: actions/setup-python@v5
@@ -108,30 +110,65 @@ jobs:
               python -u "$@"
             fi
           }
-          END=$((SECONDS + RUN_MINUTES * 60))
-          while [ $SECONDS -lt $END ]; do
-            git fetch origin main || true
-            git reset --hard origin/main || true
-            run_py bot.py --once || echo "Cycle failed"
-
-            # حفظ العروض المرسلة وسجل الأسعار وذاكرة التعلم بعد كل دورة
-            git add sent_deals.txt price_history.json learned_preferences.json pending_deals.json || true
-            if ! git diff --staged --quiet; then
+          sync_deals_state() {
+            mkdir -p /tmp/deals_state_bak
+            for f in sent_deals.txt price_history.json learned_preferences.json pending_deals.json; do
+              [ -f "$f" ] && cp "$f" "/tmp/deals_state_bak/$f"
+            done
+            for attempt in 1 2 3; do
+              git -c http.version=HTTP/1.1 fetch --depth=1 origin main || true
+              git reset --hard origin/main || true
+              for f in sent_deals.txt price_history.json learned_preferences.json pending_deals.json; do
+                [ -f "/tmp/deals_state_bak/$f" ] && cp "/tmp/deals_state_bak/$f" "$f" && git add "$f"
+              done
+              if git diff --staged --quiet; then
+                return 0
+              fi
               git commit -q -m "chore: update deals data [skip ci]" || true
-              git pull --rebase origin main || true
-              git push origin HEAD:main || echo "Push failed"
-            fi
+              if git -c http.version=HTTP/1.1 push origin HEAD:main; then
+                return 0
+              fi
+              sleep 3
+            done
+          }
+
+          END=$((SECONDS + RUN_MINUTES * 60))
+          LAST_SYNC=$SECONDS
+          SYNC_INTERVAL=2700  # حفظ على GitHub كل 45 دقيقة بدلاً من كل 90 ثانية لمنع تضخم المستودع!
+          while [ $SECONDS -lt $END ]; do
+            run_py bot.py --once || echo "Cycle failed"
 
             echo "Waiting ${CHECK_INTERVAL}s (while listening for private chat links)..."
             run_py bot.py --listen-only "$CHECK_INTERVAL" || sleep "$CHECK_INTERVAL"
 
-            git add sent_deals.txt price_history.json learned_preferences.json pending_deals.json || true
-            if ! git diff --staged --quiet; then
-              git commit -q -m "chore: update deals data [skip ci]" || true
-              git pull --rebase origin main || true
-              git push origin HEAD:main || echo "Push failed"
+            if [ $((SECONDS - LAST_SYNC)) -ge $SYNC_INTERVAL ]; then
+              sync_deals_state
+              LAST_SYNC=$SECONDS
             fi
           done
+
+      - name: Save final deals state checkpoint (even if session cancelled for code update)
+        if: ${{ always() }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          mkdir -p /tmp/deals_state_bak
+          for f in sent_deals.txt price_history.json learned_preferences.json pending_deals.json; do
+            [ -f "$f" ] && cp "$f" "/tmp/deals_state_bak/$f"
+          done
+          for attempt in 1 2 3; do
+            git -c http.version=HTTP/1.1 fetch --depth=1 origin main || true
+            git reset --hard origin/main || true
+            for f in sent_deals.txt price_history.json learned_preferences.json pending_deals.json; do
+              [ -f "/tmp/deals_state_bak/$f" ] && cp "/tmp/deals_state_bak/$f" "$f" && git add "$f"
+            done
+            if git diff --staged --quiet; then
+              exit 0
+            fi
+            git commit -q -m "chore: update deals data [skip ci]" || true
+            git -c http.version=HTTP/1.1 push origin HEAD:main && exit 0
+            sleep 3
+          done || true
 
       - name: Trigger next continuous session immediately (Zero-Downtime Self-Chain)
         if: ${{ !cancelled() && steps.run_bot.outcome == 'success' }}

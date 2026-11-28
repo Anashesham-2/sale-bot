@@ -187,6 +187,7 @@ def _load_state():
     st.setdefault("sent_today_meta", [])
     st.setdefault("last_digest_date", "")
     st.setdefault("tg_update_offset", 0)
+    st.setdefault("health_state", {})
     return st
 
 
@@ -941,6 +942,58 @@ async def maybe_send_girls_daily_top5_digest(state, context=None):
     return False
 
 
+def check_and_send_girls_health_alerts(state, amz_cnt, noon_cnt):
+    """يرسل تنبيهاً لصاحب البوت في الخاص عبر @Loqta_Girlsbot لو حدث حظر متكرر أو مرّت 5 ساعات نهاراً بدون نشر أي عرض (Cooldown 6 ساعات)."""
+    if not BOT_TOKEN or not OWNER_CHAT_ID or _is_girls_quiet_hours():
+        return
+    ct = _cairo_now()
+    now = int(time.time())
+    hs = state.setdefault("health_state", {})
+    alerts_ts = hs.setdefault("last_alert_ts", {})
+    cooldown = 6 * 3600
+
+    hs["amz_zero_streak"] = (int(hs.get("amz_zero_streak") or 0) + 1) if amz_cnt == 0 else 0
+    hs["noon_zero_streak"] = (int(hs.get("noon_zero_streak") or 0) + 1) if noon_cnt == 0 else 0
+
+    sent_ts_list = state.get("sent_timestamps") or []
+    last_sent = max(sent_ts_list) if sent_ts_list else int(hs.get("last_sent_ever_ts") or 0)
+    if sent_ts_list:
+        hs["last_sent_ever_ts"] = last_sent
+
+    if hs.get("active_alert") and last_sent > 0 and (now - last_sent) < 1200 and hs["amz_zero_streak"] == 0 and hs["noon_zero_streak"] == 0:
+        hs["active_alert"] = False
+        _send_tg_text(
+            OWNER_CHAT_ID,
+            "🎀✅ <b>تحديث صحة بوت البنات (@Loqta_G):</b>\nعاد البوت للعمل الطبيعي ونشر عروضاً جديدة بنجاح الآن!",
+        )
+        return
+
+    warnings = []
+    if hs["amz_zero_streak"] >= 3 and now - int(alerts_ts.get("amz_block") or 0) >= cooldown:
+        alerts_ts["amz_block"] = now
+        warnings.append(f"• فحص <b>أمازون (بنات)</b> لم يرجع أي عروض لـ {hs['amz_zero_streak']} دورات متتالية (احتمال حظر Captcha مؤقت).")
+    if hs["noon_zero_streak"] >= 3 and now - int(alerts_ts.get("noon_block") or 0) >= cooldown:
+        alerts_ts["noon_block"] = now
+        warnings.append(f"• فحص <b>نون (بنات)</b> لم يرجع أي عروض لـ {hs['noon_zero_streak']} دورات متتالية.")
+    if 13 <= ct.tm_hour <= 23 and last_sent > 0 and (now - last_sent) >= 5 * 3600:
+        if now - int(alerts_ts.get("stall_5h") or 0) >= cooldown:
+            alerts_ts["stall_5h"] = now
+            hrs = (now - last_sent) / 3600.0
+            warnings.append(
+                f"• مرّ <b>{hrs:.1f} ساعة</b> بدون نشر أي عرض جديد في قناة البنات {GIRLS_CHANNEL_USERNAME}.\n"
+                f"  (فحص آخر دورة: أمازون={amz_cnt} عرض | نون={noon_cnt} عرض)"
+            )
+
+    if warnings:
+        hs["active_alert"] = True
+        _send_tg_text(
+            OWNER_CHAT_ID,
+            "🎀⚠️ <b>تنبيه تلقائي لصحة بوت البنات (@Loqta_G):</b>\n\n"
+            + "\n".join(warnings)
+            + "\n\n<i>البوت مستمر في المحاولة تلقائياً، وسيرسل لك إشعاراً فور عودة النشر.</i>",
+        )
+
+
 def poll_girls_private_chat(state):
     """يتابع رسائل الشات الخاص المستقل لبوت @Loqta_Girlsbot (مثل /stats أو /start) لصاحب البوت فقط."""
     if not BOT_TOKEN:
@@ -1266,6 +1319,11 @@ async def run_girls_cycle(force_tiktok=False):
         await maybe_send_girls_daily_top5_digest(state)
     except Exception as de:
         print(f"[Girls Digest] error: {de}")
+
+    try:
+        check_and_send_girls_health_alerts(state, len(amz_items), len(noon_items))
+    except Exception as he:
+        print(f"[Girls Health] error: {he}")
 
     _save_state(state)
     try:

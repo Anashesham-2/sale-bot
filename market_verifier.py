@@ -647,8 +647,8 @@ def evaluate_deal_authenticity(
     span_days = ((now - ent["prices"][0][0]) / 86400.0) if (ent.get("prices") and len(ent["prices"]) >= 2) else 0.0
 
     if hist_median and span_days >= 2.0:
-        # إذا كان السعر الحالي مساوياً أو أعلى من سعره المعتاد طوال الأيام الماضية -> خصم وهمي!
-        if price >= hist_median * 0.97 and float(claimed_discount or 0) < 68.0:
+        # إذا كان السعر الحالي مساوياً أو أعلى من سعره المعتاد طوال الأيام الماضية -> خصم وهمي (حتى لو ادعى البائع 75% ببلاش)!
+        if price >= hist_median * 0.97 and not has_bundle_promo:
             result["ok"] = False
             result["reject_reason"] = f"خصم وهمي تاريخياً (السعر الحالي {price:.0f} ج.م هو سعره المعتاد {hist_median:.0f} ج.م)"
             return result
@@ -658,7 +658,7 @@ def evaluate_deal_authenticity(
             result["honest_discount"] = round((1.0 - price / hist_median) * 100.0, 1)
 
     if hist_min and span_days >= 3.0 and len(older_pts) >= 3:
-        if price > hist_min * 1.07 and float(claimed_discount or 0) < 65.0:
+        if price > hist_min * 1.07 and not has_bundle_promo:
             result["ok"] = False
             result["reject_reason"] = f"السعر الحالي ({price:.0f}) أعلى من أقل سعر سابق مسجل ({hist_min:.0f})"
             return result
