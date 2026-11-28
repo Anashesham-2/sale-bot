@@ -2846,6 +2846,7 @@ https://www.amazon.eg/dp/B0GD2127LL
 https://www.amazon.eg/dp/B0GD6VP1NC
 https://www.amazon.eg/dp/B0GD6W8CDZ
 https://www.amazon.eg/dp/B0GD7K4M6Z
+https://www.amazon.eg/dp/B0GD8YY8L9
 https://www.amazon.eg/dp/B0GDDDSFPJ
 https://www.amazon.eg/dp/B0GDFQ9DQ4
 https://www.amazon.eg/dp/B0GDX539HL
@@ -2919,6 +2920,7 @@ https://www.amazon.eg/dp/B0GN2QMZV3
 https://www.amazon.eg/dp/B0GN3P6RRX
 https://www.amazon.eg/dp/B0GN9QVF7G
 https://www.amazon.eg/dp/B0GNC6CFZK
+https://www.amazon.eg/dp/B0GNKBG4BR
 https://www.amazon.eg/dp/B0GNKS32QB
 https://www.amazon.eg/dp/B0GNP3PXM4
 https://www.amazon.eg/dp/B0GNP9ZCQD
@@ -6728,6 +6730,7 @@ https://www.noon.com/egypt-ar/Z3AE10141E09189829263Z/p/
 https://www.noon.com/egypt-ar/Z3AE32C4CFCA3A53B490AZ/p/
 https://www.noon.com/egypt-ar/Z3AE4E80BB91EE2CCAE90Z/p/
 https://www.noon.com/egypt-ar/Z3B0CA176A277E79F4669Z/p/
+https://www.noon.com/egypt-ar/Z3B1DA67390C36D8DD4C3Z/p/
 https://www.noon.com/egypt-ar/Z3B1DA9999139C0E09064Z/p/
 https://www.noon.com/egypt-ar/Z3B5B72205519C111352CZ/p/
 https://www.noon.com/egypt-ar/Z3B5D2F56E7C70ED4B8F2Z/p/
@@ -7755,6 +7758,7 @@ https://www.noon.com/egypt-ar/Z8C3C2C2A3A1ACAB5A9FDZ/p/
 https://www.noon.com/egypt-ar/Z8C61701FB631BB2997A9Z/p/
 https://www.noon.com/egypt-ar/Z8C639DEA29938962BE70Z/p/
 https://www.noon.com/egypt-ar/Z8C8DE30C98FE77815CEFZ/p/
+https://www.noon.com/egypt-ar/Z8C8FAD80FEBD83CF616EZ/p/
 https://www.noon.com/egypt-ar/Z8CAE6DE24834DC8B2483Z/p/
 https://www.noon.com/egypt-ar/Z8CB8174775FC0077E0CEZ/p/
 https://www.noon.com/egypt-ar/Z8CD6F8AF325E5D068465Z/p/
@@ -7835,6 +7839,7 @@ https://www.noon.com/egypt-ar/Z9228F678C6F3D0D6E498Z/p/
 https://www.noon.com/egypt-ar/Z92361A946A24554CC4B4Z/p/
 https://www.noon.com/egypt-ar/Z92472FAEC130234CF3CCZ/p/
 https://www.noon.com/egypt-ar/Z924B9EC4913BDE13D81FZ/p/
+https://www.noon.com/egypt-ar/Z9293B95AD917238AC366Z/p/
 https://www.noon.com/egypt-ar/Z92AD13BCCB08B989FF5FZ/p/
 https://www.noon.com/egypt-ar/Z92BE1A8D01AD20F10FF0Z/p/
 https://www.noon.com/egypt-ar/Z92BEEF742258E67A1EAAZ/p/
