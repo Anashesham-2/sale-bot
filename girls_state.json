@@ -1,5 +1,5 @@
 {
-  "query_idx": 13,
+  "query_idx": 1,
   "last_tt_cat": "",
   "recent_names": {
     "كريم اساس من مونايه بلون f201": 1795640714,
@@ -93,7 +93,128 @@
     "كريم لوشن من كارسيل لجميع انواع": 1795885181,
     "بخاخ تثبيت المكياج من ايسنس": 1795894502
   },
-  "price_history": {},
+  "price_history": {
+    "https://www.amazon.eg/dp/B0DHCYMWG8": {
+      "prices": [
+        [
+          1795897435,
+          360.0
+        ]
+      ]
+    },
+    "https://www.amazon.eg/dp/B06Y3T2GQK": {
+      "prices": [
+        [
+          1795897440,
+          408.0
+        ]
+      ]
+    },
+    "https://www.amazon.eg/dp/B0DHCSZFDM": {
+      "prices": [
+        [
+          1795897446,
+          360.0
+        ]
+      ]
+    },
+    "https://www.amazon.eg/dp/B088F8R7WH": {
+      "prices": [
+        [
+          1795897453,
+          196.4
+        ]
+      ]
+    },
+    "https://www.amazon.eg/dp/B0CVL6Y6FB": {
+      "prices": [
+        [
+          1795897458,
+          432.0
+        ]
+      ]
+    },
+    "https://www.amazon.eg/dp/B0DH865444": {
+      "prices": [
+        [
+          1795897463,
+          388.0
+        ]
+      ]
+    },
+    "https://www.amazon.eg/dp/B0DH86WKRM": {
+      "prices": [
+        [
+          1795897468,
+          389.0
+        ]
+      ]
+    },
+    "https://www.amazon.eg/dp/B07ZDPFCGL": {
+      "prices": [
+        [
+          1795897478,
+          119.0
+        ]
+      ]
+    },
+    "https://www.amazon.eg/dp/B08XYL59LN": {
+      "prices": [
+        [
+          1795897487,
+          140.0
+        ]
+      ]
+    },
+    "https://www.amazon.eg/dp/B01N22W85N": {
+      "prices": [
+        [
+          1795897493,
+          144.0
+        ]
+      ]
+    },
+    "https://www.amazon.eg/dp/B0FL9XDDD9": {
+      "prices": [
+        [
+          1795897497,
+          288.0
+        ]
+      ]
+    },
+    "https://www.amazon.eg/dp/B0CSDWT3LD": {
+      "prices": [
+        [
+          1795897503,
+          117.0
+        ]
+      ]
+    },
+    "https://www.amazon.eg/dp/B0HFKKRCH1": {
+      "prices": [
+        [
+          1795897508,
+          195.0
+        ]
+      ]
+    },
+    "https://www.amazon.eg/dp/B0151NW9EA": {
+      "prices": [
+        [
+          1795897512,
+          316.0
+        ]
+      ]
+    },
+    "https://www.amazon.eg/dp/B07ZDPD8VS": {
+      "prices": [
+        [
+          1795897518,
+          119.0
+        ]
+      ]
+    }
+  },
   "sent_timestamps": [
     1795811879,
     1795811885,
