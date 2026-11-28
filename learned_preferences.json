@@ -328,8 +328,6 @@
     "Infinity"
   ],
   "queries": [
-    "اقراص ليميتليس مان Limitless",
-    "موزع HDMI USB UGREEN",
     "جوال سامسونج جالكسي Samsung",
     "قاعدة كيبورد لتخفيف GLORIOUS",
     "لابتوب أعمال F1MG MSI",
@@ -407,7 +405,9 @@
     "مرطب وملطف انفينيتي",
     "قلاية هوائية ذكية Xiaomi",
     "كيبورد العاب ميكانيكية",
-    "غسالة ملابس بسعة كاندى"
+    "غسالة ملابس بسعة كاندى",
+    "لابتوب العاب فيكتوس HP",
+    "سانديسك هارد SSD"
   ],
   "channels": [
     "epichardware",
@@ -3966,6 +3966,19 @@
     "epichardware/5548",
     "epichardware/5547",
     "Sal7lyEgypt/41542",
-    "Sal7lyEgypt/41543"
+    "Sal7lyEgypt/41543",
+    "epichardware/5552",
+    "epichardware/5550",
+    "Sal7lyEgypt/41549",
+    "Sal7lyEgypt/41548",
+    "Sal7lyEgypt/41547",
+    "Sal7lyEgypt/41546",
+    "Sal7lyEgypt/41545",
+    "Sal7lyEgypt/41544",
+    "Yo_Ayman/17296",
+    "Yo_Ayman/17295",
+    "Yo_Ayman/17294",
+    "Yo_Ayman/17293",
+    "Yo_Ayman/17292"
   ]
 }
