@@ -1,5 +1,5 @@
 {
-  "query_idx": 9,
+  "query_idx": 12,
   "last_tt_cat": "",
   "recent_names": {
     "كريم اساس من مونايه بلون f201": 1795640714,
@@ -95,7 +95,9 @@
     "كريم vacation يوني وايت الليلي 60ml": 1795898411,
     "ميلاتكس كريم الواقي من الشمس بعامل": 1795898417,
     "باليت بلاشر بودره احترافي من might": 1795898424,
-    "فلتر كونسيلر مصحح لون": 1795898430
+    "فلتر كونسيلر مصحح لون": 1795898430,
+    "سيروم الكولاجين هيالو كولاجين مل من": 1795898843,
+    "جل مائي واقي من الشمس بيور": 1795898849
   },
   "price_history": {
     "https://www.amazon.eg/dp/B0DHCYMWG8": {
@@ -481,6 +483,150 @@
           607.0
         ]
       ]
+    },
+    "https://www.amazon.eg/dp/B0FJFGVX9R": {
+      "prices": [
+        [
+          1795898734,
+          99.0
+        ]
+      ]
+    },
+    "https://www.amazon.eg/dp/B0CHXLNJPD": {
+      "prices": [
+        [
+          1795898740,
+          135.0
+        ]
+      ]
+    },
+    "https://www.amazon.eg/dp/B0BP9WPSCZ": {
+      "prices": [
+        [
+          1795898745,
+          117.0
+        ]
+      ]
+    },
+    "https://www.amazon.eg/dp/B0114CSDAG": {
+      "prices": [
+        [
+          1795898754,
+          245.0
+        ]
+      ]
+    },
+    "https://www.amazon.eg/dp/B0FT3F85ZG": {
+      "prices": [
+        [
+          1795898760,
+          116.3
+        ]
+      ]
+    },
+    "https://www.amazon.eg/dp/B0BFXR52LW": {
+      "prices": [
+        [
+          1795898765,
+          137.78
+        ]
+      ]
+    },
+    "https://www.amazon.eg/dp/B0114DWYXC": {
+      "prices": [
+        [
+          1795898770,
+          175.0
+        ]
+      ]
+    },
+    "https://www.amazon.eg/dp/B0FHKLMW59": {
+      "prices": [
+        [
+          1795898776,
+          143.08
+        ]
+      ]
+    },
+    "https://www.amazon.eg/dp/B091J5S7JY": {
+      "prices": [
+        [
+          1795898781,
+          96.0
+        ]
+      ]
+    },
+    "https://www.amazon.eg/dp/B091HS5TP1": {
+      "prices": [
+        [
+          1795898791,
+          116.0
+        ]
+      ]
+    },
+    "https://www.amazon.eg/dp/B0BPTDTPDT": {
+      "prices": [
+        [
+          1795898796,
+          227.0
+        ]
+      ]
+    },
+    "https://www.amazon.eg/dp/B08WT1LLJL": {
+      "prices": [
+        [
+          1795898805,
+          91.0
+        ]
+      ]
+    },
+    "https://www.amazon.eg/dp/B09WNH5PKZ": {
+      "prices": [
+        [
+          1795898814,
+          97.5
+        ]
+      ]
+    },
+    "https://www.amazon.eg/dp/B08WJL6WV5": {
+      "prices": [
+        [
+          1795898820,
+          113.75
+        ]
+      ]
+    },
+    "https://www.amazon.eg/dp/B0BPB9ZZL8": {
+      "prices": [
+        [
+          1795898825,
+          97.5
+        ]
+      ]
+    },
+    "https://www.amazon.eg/dp/B0GR9ZN61Y": {
+      "prices": [
+        [
+          1795898830,
+          162.5
+        ]
+      ]
+    },
+    "https://www.amazon.eg/dp/B0GTTYYHZL": {
+      "prices": [
+        [
+          1795898835,
+          130.0
+        ]
+      ]
+    },
+    "https://www.amazon.eg/dp/B0114CW190": {
+      "prices": [
+        [
+          1795898840,
+          164.0
+        ]
+      ]
     }
   },
   "sent_timestamps": [
@@ -510,7 +656,9 @@
     1795898411,
     1795898417,
     1795898424,
-    1795898430
+    1795898430,
+    1795898843,
+    1795898849
   ],
   "tiktok_slots_sent": [],
   "sent_today_meta": [
@@ -783,9 +931,29 @@
       "discount": 59.0,
       "store": "Noon",
       "v_score": 80.5
+    },
+    {
+      "ts": 1795898843,
+      "link": "https://www.amazon.eg/dp/B0114CSDAG",
+      "name_ar": "سيروم الكولاجين هيالو كولاجين 30 مل من انفينيتي أكريلونيتريل بوتادين ستايرين ABS",
+      "price": 245.0,
+      "list_price": 420.0,
+      "discount": 41.7,
+      "store": "Amazon",
+      "v_score": 83.8
+    },
+    {
+      "ts": 1795898849,
+      "link": "https://www.amazon.eg/dp/B0CHXLNJPD",
+      "name_ar": "جل مائي واقي من الشمس بيور تاتش من فاكيشن، 60 مل",
+      "price": 135.0,
+      "list_price": 225.0,
+      "discount": 40.0,
+      "store": "Amazon",
+      "v_score": 83.0
     }
   ],
   "last_digest_date": "2026-11-28",
   "tg_update_offset": 0,
-  "prio_query_idx": 3
+  "prio_query_idx": 6
 }
