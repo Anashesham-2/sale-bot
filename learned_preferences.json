@@ -328,7 +328,6 @@
     "Infinity"
   ],
   "queries": [
-    "لابتوب أعمال F1MG MSI",
     "نيتشرستا خردل، عسل، Naturesta",
     "طقم ملابس داخلية Dice",
     "فلاش ميموري M210S HIKSEMI",
@@ -407,7 +406,8 @@
     "لابتوب العاب فيكتوس HP",
     "سانديسك هارد SSD",
     "لدنيو مشترك كهربائي LDNIO",
-    "لابتوب اومني بوك HP"
+    "لابتوب اومني بوك HP",
+    "لابتوب العاب فيكتس HP"
   ],
   "channels": [
     "epichardware",
@@ -4006,7 +4006,11 @@
     "Sal7lyEgypt/41565",
     "Sal7lyEgypt/41564",
     "Yo_Ayman/17303",
-    "Yo_Ayman/17302"
+    "Yo_Ayman/17302",
+    "epichardware/5563",
+    "epichardware/5560",
+    "Sal7lyEgypt/41566",
+    "Yo_Ayman/17304"
   ],
   "last_digest_date": "2026-11-28"
 }
