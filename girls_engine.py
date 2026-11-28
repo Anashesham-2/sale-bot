@@ -21,15 +21,61 @@ GIRLS_ALLOWED_CATS = {
     "women_accessories",
 }
 
+# القائمة الذهبية ذات الأولوية القصوى في بوت البنات (18 ماركة محبوبة جداً ومطلوبة بقوة في مصر)
+PRIORITY_GIRLS_BRANDS = {
+    "might cinema",
+    "rose berry",
+    "rose gold",
+    "sandra",
+    "eva",
+    "nivea",
+    "mood",
+    "infinity",
+    "infinity care",
+    "starville",
+    "raw african",
+    "clary",
+    "capri",
+    "bobai",
+    "disaar",
+    "shaan",
+    "shan",
+    "natavis",
+    "kolagra",
+    "melatex",
+    "vacation",
+}
+
+_PRIORITY_GIRLS_BRAND_RE = re.compile(
+    r'(?:مايت\s*سيني?ما|روز\s*بير[يى]|روزبير[يى]|روز\s*جولد|ساندرا|(?:^|\s)(?:إيفا|ايفا|ألو\s*إيفا|الو\s*ايفا)(?:\s|$)|'
+    r'نيفيا|(?:^|\s)مود(?:\s|$)|انفينيت[يى]|إنفينيت[يى]|انفينت[يى]|ستارفي?ل|رو\s*[أا]فريكان|'
+    r'كلار[يى]|كلارا|كابر[يى]|بوبا[يى]|دايزر|ديزار|ديسار|(?:^|\s)شان(?:\s|$)|ناتافيس|نتافيس|'
+    r'كولاجرا|ميلاتكس|ميلتكس|ميلاكتس|فاكيشي?ن|فاكشين|ڤاكيشن|'
+    r'\b(?:might\s*cinema|rose\s*berry|roseberry|rose\s*gold|sandra|eva|alo\s*eva|nivea|mood|'
+    r'infinity|starville|raw\s*african|clary|capri|bobai|disaar|shaan|natavis|kolagra|collagra|melatex|vacation)\b)',
+    re.IGNORECASE,
+)
+
+
+def has_priority_girls_brand(text="", brand_en=""):
+    """يتحقق بسرعة مما إذا كان المنتج تابعاً لإحدى الماركات الـ 18 ذات الأولوية القصوى لبوت البنات."""
+    b_low = (brand_en or "").strip().lower()
+    if b_low and b_low in PRIORITY_GIRLS_BRANDS:
+        return True
+    if text and _PRIORITY_GIRLS_BRAND_RE.search(str(text)):
+        return True
+    return False
+
+
 # ماركات ترند ومحبوبة جداً لدى البنات في مصر (تعطي أعلى تفاعل ومشاهدات على تيك توك)
-TRENDING_GIRLS_BRANDS = {
+TRENDING_GIRLS_BRANDS = PRIORITY_GIRLS_BRANDS | {
     "maybelline", "l'oreal paris", "loreal", "sheglam", "essence", "cybele", "amanda",
     "bourjois", "flormar", "nyx", "kiko", "catrice", "rimmel", "garnier",
     "la roche-posay", "cerave", "vichy", "eucerin", "bioderma", "the ordinary",
-    "cosrx", "anua", "beauty of joseon", "starville", "infinity", "beesline",
-    "kolagra", "eva", "bobana", "shan", "clary", "strongville", "bless",
+    "cosrx", "anua", "beauty of joseon", "beesline",
+    "bobana", "strongville", "bless",
     "karseell", "seropipe", "bath & body works", "victoria's secret", "lattafa",
-    "tresemme", "pantene", "elvive", "gliss", "vatika", "nivea", "dove",
+    "tresemme", "pantene", "elvive", "gliss", "vatika", "dove",
     "neutrogena", "eveline cosmetics", "celimax", "rush brush", "babyliss",
     "braun", "philips", "always", "sofy", "kotex", "private", "carefree",
 }
@@ -156,7 +202,22 @@ CATEGORY_THEMES = {
     },
 }
 
-# استعلامات بحث مخصصة لعروض البنات فقط (أمازون مصر + نون مصر)
+# استعلامات بحث ذات أولوية عالية خاصة بالماركات الـ 18 المفضلة (يُفحص منها دفعة في كل دورة لضمان عدم تفويت أي عرض عليها!)
+GIRLS_PRIORITY_BRAND_QUERIES = [
+    ("مايت سينما مكياج", "مايت سينما بلاشر كونسيلر روج ماسكارا"),
+    ("روز بيري مكياج", "روز بيري مكياج بلاشر تنت كونسيلر ليب لاينر"),
+    ("روز جولد وساندرا مكياج", "روز جولد ساندرا مكياج روج بلاشر ليب جلوس"),
+    ("ستارفيل سكين كير", "ستارفيل غسول سيروم مرطب رول اون"),
+    ("شان وبوباي سكين كير", "شان جل مرطب كريم واقي شمس بوباي"),
+    ("انفينيتي وكولاجرا", "انفينيتي كولاجرا غسول صن بلوك مرطب سيروم"),
+    ("ناتافيس وفاكيشن", "ناتافيس فاكيشن سيروم غسول مرطب صن سكرين"),
+    ("ميلاتكس ودايزر", "ميلاتكس دايزر ديسار كريم تفتيح غسول فيتامين سي"),
+    ("رو افريكان وكلاري", "رو افريكان كلاري شامبو ليف ان سيروم فوليك بوستر"),
+    ("إيفا ونيفيا عناية", "ايفا نيفيا كريم مرطب غسول بادي سبلاش لوشن"),
+    ("مود وكابري سبلاش", "مود بودي سبلاش Mood body splash عطر كابري"),
+]
+
+# استعلامات بحث مخصصة لباقي عروض البنات (أمازون مصر + نون مصر)
 GIRLS_SEARCH_QUERIES = [
     # مكياج
     ("مكياج ميبيلين", "ميبيلين ماسكارا روج كونسيلر"),
@@ -165,14 +226,14 @@ GIRLS_SEARCH_QUERIES = [
     ("مكياج سيبيل وبورجوا", "سيبيل بورجوا فلورمار ميكب"),
     # سكين كير
     ("سكين كير سيرافي ولاروش", "سيرافي لاروش بوزيه غسول سيروم"),
-    ("سكين كير غارنييه ونيفيا", "غارنييه واقي شمس سيروم فيتامين سي"),
-    ("سكين كير مصري ترند", "ستارفيل انفينيتي بوبانا ايفا سكين كير"),
+    ("سكين كير غارنييه ونيفيا", "غارنييه نيفيا واقي شمس سيروم فيتامين سي"),
+    ("سكين كير مصري ترند", "ستارفيل انفينيتي بوباي شان فاكيشن ميلاتكس"),
     ("سكين كير كوري", "كوسركس بيوتي اوف جوسون انوا سيروم"),
     # برفيوم وبودي سبلاش
-    ("بودي سبلاش نسائي", "بودي سبلاش حريمي باث اند بودي فيكتوريا سيكريت"),
+    ("بودي سبلاش نسائي", "بودي سبلاش حريمي مود باث اند بودي فيكتوريا سيكريت"),
     ("برفيوم نسائي", "عطر نسائي او دو بارفان حريمي"),
     # عناية بالشعر ومصففات
-    ("عناية بالشعر", "شامبو بلسم حمام كريم كارسيل بليس لوريال الفيف"),
+    ("عناية بالشعر", "شامبو بلسم حمام كريم رو افريكان كلاري كارسيل بليس"),
     ("مكواة ومصفف شعر", "رش براش مكواة شعر بيبي ليس سشوار"),
     # فوط صحية وعناية نسائية
     ("فوط صحية أولويز وسوفي", "فوط صحية اولويز سوفي كوتكس برايفت"),
@@ -303,10 +364,12 @@ def score_girls_virality(
     elif saving >= 30:
         score += 4
 
-    # 3. شهرة الماركة لدى البنات في مصر (حتى 22 نقطة)
+    # 3. شهرة وأولوية الماركة لدى البنات في مصر (28 نقطة للماركات الـ 18 ذات الأولوية القصوى!)
     b_low = (brand_en or "").strip().lower()
-    if b_low in TRENDING_GIRLS_BRANDS:
-        score += 22
+    if b_low in PRIORITY_GIRLS_BRANDS:
+        score += 28
+    elif b_low in TRENDING_GIRLS_BRANDS:
+        score += 21
     elif b_low:
         score += 8
 

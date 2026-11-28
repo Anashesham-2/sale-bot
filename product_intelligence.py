@@ -534,13 +534,24 @@ RAW_BRAND_EN_MAP = {
     "فيشي": "Vichy", "فيشى": "Vichy", "vichy": "Vichy",
     "يوسيرين": "Eucerin", "eucerin": "Eucerin",
     "بيوديرما": "Bioderma", "bioderma": "Bioderma",
-    "ستارفيل": "Starville", "starville": "Starville",
-    "انفينيتي": "Infinity", "إنفينيتي": "Infinity", "infinity": "Infinity",
+    "ستارفيل": "Starville", "ستافيل": "Starville", "starville": "Starville",
+    "انفينيتي": "Infinity", "إنفينيتي": "Infinity", "انفينتى": "Infinity", "انفينيتى": "Infinity", "انفينيتي كير": "Infinity", "إنفينيتي كير": "Infinity", "انفينيتي فارما": "Infinity", "infinity": "Infinity", "infinity care": "Infinity", "infinity pharma": "Infinity",
     "بيزلين": "Beesline", "beesline": "Beesline",
-    "كولاجرا": "Kolagra", "kolagra": "Kolagra",
-    "ايفا": "Eva", "إيفا": "Eva", "eva": "Eva",
-    "شان": "Shan", "shan": "Shan",
-    "كلاري": "Clary", "كلارى": "Clary", "clary": "Clary",
+    "كولاجرا": "Kolagra", "kolagra": "Kolagra", "collagra": "Kolagra",
+    "ايفا": "Eva", "إيفا": "Eva", "الو ايفا": "Eva", "ألو إيفا": "Eva", "ايفا سكين": "Eva", "إيفا سكين كلينك": "Eva", "eva": "Eva", "alo eva": "Eva", "eva skin clinic": "Eva", "eva cosmetics": "Eva",
+    "شان": "Shaan", "shaan": "Shaan", "shan": "Shaan",
+    "كلاري": "Clary", "كلارى": "Clary", "كلارا": "Clary", "clary": "Clary",
+    "كابري": "Capri", "كابرى": "Capri", "capri": "Capri",
+    "مايت سينما": "Might Cinema", "مايت سينيما": "Might Cinema", "might cinema": "Might Cinema",
+    "روز بيري": "Rose Berry", "روز بيرى": "Rose Berry", "روزبيري": "Rose Berry", "rose berry": "Rose Berry", "roseberry": "Rose Berry",
+    "روز جولد": "Rose Gold", "روز جولد كوزمتيكس": "Rose Gold", "rose gold": "Rose Gold", "rose gold cosmetics": "Rose Gold",
+    "ساندرا": "Sandra", "ساندرا كوزمتيكس": "Sandra", "sandra": "Sandra", "sandra cosmetics": "Sandra",
+    "مود": "MOOD", "mood": "MOOD",
+    "رو افريكان": "Raw African", "رو أفريكان": "Raw African", "روافريكان": "Raw African", "raw african": "Raw African",
+    "دايزر": "Disaar", "ديزار": "Disaar", "ديسار": "Disaar", "ديسار بيوتي": "Disaar", "disaar": "Disaar",
+    "ناتافيس": "Natavis", "نتافيس": "Natavis", "natavis": "Natavis",
+    "ميلاتكس": "Melatex", "ميلتكس": "Melatex", "ميلاكتس": "Melatex", "حياة ميلاتكس": "Melatex", "melatex": "Melatex", "hayah melatex": "Melatex",
+    "فاكيشين": "Vacation", "فاكيشن": "Vacation", "فاكشين": "Vacation", "ڤاكيشن": "Vacation", "vacation": "Vacation",
     "سترونج فيل": "Strongville", "سترونجفيل": "Strongville", "strongville": "Strongville",
     "بليس": "Bless", "bless": "Bless",
     "كارسيل": "Karseell", "karseell": "Karseell",
@@ -1212,6 +1223,7 @@ _AMBIGUOUS_TITLE_BRAND_TOKENS = {
         "ناو", "now", "ون لايف", "one life", "ايكون", "أيكون", "icon",
         "امازون", "أمازون", "amazon", "فينش", "فينيش", "finish",
         "بليس", "bless", "ليفز", "leaves", "برايفت", "private", "أولويز", "اولويز", "always",
+        "مود", "mood", "روز جولد", "rose gold", "vacation", "كابري", "capri",
     )
 }
 
@@ -1259,6 +1271,20 @@ def _extract_brand_from_primary_text(en_primary, t_primary, extra_text=""):
             return "Camay"
         if re.search(r'حلاقة|ماكينة|شعر|تريمير|لحية|km-|trimmer|shaver|clipper', full_ctx, re.I):
             return "Kemei"
+    # تفريق الماركات التجميلية التي تشترك لفظياً مع ألوان أو كلمات عامة (Rose Gold / MOOD / Vacation / Capri)
+    prim_both = f"{t_primary or ''} {en_primary or ''}"
+    if re.search(r'(?:^|\s)(?:روز\s*جولد|rose\s*gold)(?:\s|$)', prim_both, re.I):
+        if re.search(r'مكياج|ميكب|بلاشر|روج|كونسيلر|فاونديشن|جلوس|آيشادو|ايشادو|ماسكارا|ماسكرا|تنت|هايلايتر|بودرة|شفاه|عيون|حواجب|باليت|makeup|blush|lipstick|lip\s*(?:gloss|oil|liner)|foundation|concealer|mascara|eyeshadow|palette', full_ctx, re.I) and not re.search(r'جراب|كفر|ساعة|موبايل|ايفون|آيفون|سامسونج|case|watch|iphone|galaxy', prim_both, re.I):
+            return "Rose Gold"
+    if re.search(r'(?:^|\s)(?:مود|mood)(?:\s|$)', prim_both, re.I):
+        if re.search(r'سبلاش|ميست|بدي\s*ميلك|بودي\s*ميلك|بادي|لوشن|كريم\s*يد|body\s*(?:splash|mist|milk|lotion)|hand\s*cream|fragrance\s*mist', full_ctx, re.I):
+            return "MOOD"
+    if re.search(r'\bvacation\b', prim_both, re.I):
+        if re.search(r'غسول|مرطب|سيروم|واقي\s*شمس|صن|شفاه|بشرة|cleanser|serum|sunscreen|spf|moisturizer|lip\s*balm|gel', full_ctx, re.I):
+            return "Vacation"
+    if re.search(r'(?:^|\s)(?:كابري|كابرى|capri)(?:\s|$)', prim_both, re.I):
+        if re.search(r'عطر|برفان|أو\s*دو\s*بارفان|سبلاش|ميست|parfum|perfume|body\s*(?:mist|splash)', full_ctx, re.I):
+            return "Capri"
 
     for src_primary in (en_primary, t_primary):
         if not src_primary:
@@ -2077,11 +2103,11 @@ SMART_CATEGORIES = [
      "فوط صحية وعناية نسائية", "Sanitary Pads & Feminine Care",
      "حماية مريحة وناعمة على البشرة بقدرة امتصاص عالية وثبات ممتاز للراحة والثقة طوال اليوم."),
 
-    ("body_splash", r'(?:بودي\s*(?:سبلاش|ميست|لوشن\s*معطر)|معطر\s*(?:جسم|للجسم|شعر|للشعر)|هير\s*ميست|body\s*(?:splash|mist)|hair\s*mist|fragrance\s*mist)',
+    ("body_splash", r'(?:(?:بودي|بادي|بادى)\s*(?:سبلاش|ميست|لوشن\s*معطر)|معطر\s*(?:جسم|للجسم|شعر|للشعر)|هير\s*ميست|مخمرية|body\s*(?:splash|mist)|hair\s*mist|fragrance\s*mist)',
      "بودي سبلاش ومعطر جسم", "Body Splash & Fragrance Mist",
      "بودي سبلاش منعش برائحة أنثوية جذابة تدوم طويلاً ويمنحك إحساساً بالانتعاش والنعومة طوال اليوم."),
 
-    ("perfume", r'(?:(?<!ب)\bعطر\b|\bبرفان\b|\bبرفيوم\b|أو\s*دو\s*بارفان|او\s*دو\s*بارفان|بخاخ\s*(?:للجسم|بودي)|مزيل\s*(?:عرق|للعرق)|سبراي\s*مزيل|eau\s*de\s*(?:parfum|toilette)|\bperfume\b|\bparfum\b|body\s*spray|\bdeodorant\b)',
+    ("perfume", r'(?:(?<!ب)\bعطر\b|\bبرفان\b|\bبرفيوم\b|أو\s*دو\s*بارفان|او\s*دو\s*بارفان|بخاخ\s*(?:للجسم|بودي)|eau\s*de\s*(?:parfum|toilette)|\bperfume\b|\bparfum\b|body\s*spray)',
      "عطر وبخاخ للجسم", "Perfume & Body Fragrance",
      "عطر وبخاخ منعش برائحة جذابة وثبات مميز يمنحك انتعاشاً وثقة طوال اليوم."),
 
@@ -2089,11 +2115,11 @@ SMART_CATEGORIES = [
      "عناية بالأسنان والفم", "Toothpaste & Oral Care",
      "منتج عناية يومية بالفم والأسنان لتنظيف فعال وحماية اللثة والأسنان مع نفس منعش يدوم طويلاً."),
 
-    ("hair_care", r'(?:\bشامبو\b|\bبلسم\b|حمام\s*كريم|ماسك\s*شعر|زيت\s*(?:شعر|للشعر)|سيروم\s*(?:شعر|للشعر)|كريم\s*(?:شعر|تصفيف)|\bshampoo\b|\bconditioner\b|hair\s*(?:mask|serum|oil))',
+    ("hair_care", r'(?:\bشامبو\b|\bبلسم\b|حمام\s*(?:كريم|زيت)|ماسك\s*(?:ال)?(?:شعر|للشعر)|زيت\s*(?:ال)?(?:شعر|للشعر)|سيروم\s*(?:ال)?(?:شعر|للشعر)|سيرم\s*(?:ال)?(?:شعر|للشعر)|كريم\s*(?:ال)?(?:شعر|للشعر|تصفيف)|ليف\s*(?:ان|إن)|فوليك\s*بوستر|(?:امبولات|أمبولات|تونيك|لوشن|بخاخ)\s*(?:ال)?(?:شعر|للشعر)|\bshampoo\b|\bconditioner\b|leave[\s\-]*in|follicle\s*booster|hair\s*(?:mask|serum|oil|cream|lotion|tonic|treatment|booster))',
      "شامبو وعناية بالشعر", "Hair Care Shampoo & Treatment",
      "تركيبة مغذية للعناية بالشعر وتنظيف فروة الرأس بلطف لتقوية الشعر ومنحه نعومة ولمعاناً صحياً."),
 
-    ("skin_care", r'(?:غسول\s*(?:وجه|للوجه|بشرة|لليدين|يدين|يد|جسم|للجسم)|صابون\s*(?:لليدين|يدين|يد|سائل|استحمام|وجه|طبي|مرطب)|رغوة\s*(?:استحمام|للوجه|تنظيف)|جل\s*هيدرو|لتنظيف\s*الوجه|كريم\s*(?:مرطب|للوجه|لليدين|بشرة)|لوشن\s*مرطب|واقي\s*شمس|صن\s*بلوك|سيروم\s*(?:للوجه|فيتامين|هيالورونيك)|جل\s*استحمام|شاور\s*جل|ماء\s*ميسيلار|مرطب\s*شفاه|hand\s*wash|liquid\s*(?:hand\s*)?soap|shower\s*(?:gel|foam)|bath\s*foam|cleanser|face\s*wash|moisturizer|sunscreen|body\s*wash|micellar\s*water|\bserum\b)',
+    ("skin_care", r'(?:غسول\s*(?:وجه|للوجه|بشرة|للبشرة|تفتيح|لليدين|يدين|يد|جسم|للجسم)|\bغسول\b(?!\s*(?:فم|نسائي|حميمي|أطباق|صحون|سيارات))|صابون\s*(?:لليدين|يدين|يد|سائل|استحمام|وجه|طبي|مرطب|تفتيح|أفريقي)|رغوة\s*(?:استحمام|للوجه|تنظيف)|جل\s*(?:هيدرو|مرطب|تفتيح|صبار|ألوفيرا|الوفيرا|للبشرة|للوجه)|لتنظيف\s*الوجه|(?<!حمام\s)\bكريم\b(?!\s*(?:شعر|للشعر|تصفيف|أساس|اساس|حلاقة|شانتيه|شانتية|كراميل|لباني|طبخ|طهي))|تحت\s*العين|حول\s*العين|للهالات|الهالات\s*السوداء|\bمرطب\b(?!\s*جو)|لوشن\s*(?:مرطب|للجسم|تفتيح)?|(?:بودي|بادي|بدي|بدى)\s*(?:ميلك|لوشن|بتر)|واقي\s*(?:ال)?شمس|صن\s*(?:بلوك|سكرين)|(?:\bسيروم\b|\bسيرم\b)(?!\s*(?:شعر|للشعر|رموش))|\bتونر\b|جل\s*استحمام|شاور\s*جل|ماء\s*ميسيلار|مرطب\s*شفاه|رول\s*(?:أون|اون)|ديودرانت|مزيل\s*(?:ال)?عرق|سبراي\s*مزيل|مقشر\s*(?:للوجه|للجسم|بشرة)|زبدة\s*(?:الشيا|شيا|الكاكاو|الجسم)|hand\s*wash|liquid\s*(?:hand\s*)?soap|shower\s*(?:gel|foam)|bath\s*foam|cleanser|face\s*wash|moisturizer|sunscreen|sun\s*block|body\s*(?:wash|milk|lotion|butter|scrub)|micellar\s*water|\bserum\b|\btoner\b|eye\s*(?:cream|gel|contour|patch)|under[\s\-]*eye|dark\s*circles|whitening|lightening|roll[\s\-]*on|\bdeodorant\b|shea\s*butter)',
      "عناية بالبشرة والجسم", "Skincare & Hand/Body Wash",
      "منتج عناية لطيف وفعال ينظف ويرطب البشرة بعمق ليمنحها نضارة ونعومة وحماية يومية متكاملة."),
 
@@ -2153,7 +2179,7 @@ SMART_CATEGORIES = [
      "لوحات وديكور منزلي", "Wall Art & Home Decor",
      "لوحات وديكور جداري أنيق بطباعة عالية الوضوح وألوان جذابة تضيف لمسة فنية راقية لغرف المعيشة والمكاتب."),
 
-    ("makeup", r'(?:أحمر\s*(?:شفاه|خدود)|احمر\s*(?:شفاه|خدود)|ملمع\s*شفاه|ليب\s*(?:جلوس|بالم|ستيك|لاينر|أويل|اويل)|تنت\s*(?:شفاه|خدود|للبشرة)?|\bتنت\b|ماسكارا|ماسكرا|كريم\s*أساس|فاونديشن|كونسيلر|آيلاينر|ايلاينر|بلاشر|برونزر|هايلايتر|بودرة\s*(?:وجه|تثبيت|مضغوطة)|لوس\s*باودر|كومباكت\s*باودر|برايمر|آيشادو|ايشادو|ظلال\s*عيون|قلم\s*(?:حواجب|كحل|تحديد\s*شفاه)|جل\s*حواجب|رموش\s*صناعية|مكياج|ميكب|طلاء\s*أظافر|مانيكير|فرش\s*مكياج|بيوتي\s*بلندر|إسفنجة\s*مكياج|lipstick|lip\s*(?:gloss|balm|tint|oil|liner)|cheek\s*tint|mascara|foundation|concealer|eyeliner|blush(?:er)?|bronzer|highlighter|eyeshadow|setting\s*(?:powder|spray)|primer|brow\s*(?:gel|pencil)|nail\s*polish|makeup\s*(?:brush|sponge)|\bmakeup\b)',
+    ("makeup", r'(?:\bروج\b|أحمر\s*(?:شفاه|خدود)|احمر\s*(?:شفاه|خدود)|ملمع\s*شفاه|ليب\s*(?:جلوس|بالم|ستيك|لاينر|أويل|اويل)|تنت\s*(?:شفاه|خدود|للبشرة)?|\bتنت\b|ماسكارا|ماسكرا|مسكرة|كريم\s*أساس|فاونديشن|كونسيلر|آيلاينر|ايلاينر|بلاشر|برونزر|هايلايتر|كونتور|بودرة\s*(?:وجه|تثبيت|مضغوطة)|لوس\s*باودر|كومباكت\s*باودر|برايمر|آيشادو|ايشادو|ظلال\s*عيون|باليت\s*(?:مكياج|آيشادو|ايشادو|عيون|كونتور|بلاشر)|مثبت\s*مكياج|سيتنج\s*سبراي|قلم\s*(?:حواجب|كحل|تحديد\s*شفاه)|محدد\s*(?:شفاه|عيون|حواجب)|جل\s*حواجب|رموش\s*صناعية|سيروم\s*رموش|للرموش|مكياج|ميكب|طلاء\s*أظافر|مانيكير|فرش\s*مكياج|بيوتي\s*بلندر|إسفنجة\s*مكياج|lipstick|lip\s*(?:gloss|balm|tint|oil|liner|stick)|cheek\s*tint|mascara|foundation|concealer|eyeliner|blush(?:er)?|bronzer|highlighter|contour|eyeshadow|palette|setting\s*(?:powder|spray)|primer|brow\s*(?:gel|pencil)|lash\s*serum|nail\s*polish|makeup\s*(?:brush|sponge)|\bmakeup\b)',
      "مستحضرات تجميل ومكياج", "Makeup & Cosmetics",
      "مستحضر تجميل بتركيبة ناعمة وثبات مميز يمنحك إطلالة جذابة وطبيعية طوال اليوم."),
 
@@ -3091,6 +3117,11 @@ def _score_text_categories(title, en_slug="", breadcrumbs="", features_text="", 
     # 4) الصابون وغسول اليدين والشامبو والمنظفات في بداية العنوان يلغون تصنيف العطر (بسبب عبارات مثل: بعطر الفراولة)
     if any(k in head_matched_cats for k in ("skin_care", "hair_care", "detergent", "oral_care", "tissues", "wet_wipes", "diapers")) and "perfume" not in head_matched_cats:
         scores.pop("perfume", None)
+    # 4-ب) مستحضرات البشرة والشعر والمكياج التي تحتوي على "فيتامين سي / كولاجين / بروتين" ليست مكملات غذائية فموية!
+    if "supplements" in scores and any(k in scores for k in ("skin_care", "hair_care", "makeup", "body_splash")):
+        if not re.search(r'كبسول|أقراص|اقراص|\bقرص\b|مكمل\s*غذائي|واي\s*بروتين|أوميجا|اوميجا|tablets?|capsules?|softgels?|gummies|whey\s*protein|dietary\s*supplement', full_head_txt, re.I):
+            scores.pop("supplements", None)
+            head_matched_cats.discard("supplements")
     if "wet_wipes" in head_matched_cats or "tissues" in head_matched_cats:
         scores.pop("diapers", None)
 

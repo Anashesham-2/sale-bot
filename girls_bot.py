@@ -292,7 +292,8 @@ async def scrape_girls_amazon(page, queries_batch, url_offset=0):
                 if not p or p < 20 or not lp or lp <= p:
                     continue
                 disc = (1.0 - p / lp) * 100.0
-                if disc < 12.0 or disc >= 92.0:
+                min_amz_d = 10.0 if ge.has_priority_girls_brand(sc["title"]) else 12.0
+                if disc < min_amz_d or disc >= 92.0:
                     continue
                 link = f"https://www.amazon.eg/dp/{asin}"
                 if link in items:
@@ -380,7 +381,7 @@ async def scrape_girls_noon(page, queries_batch, url_offset=0):
     noon_pool = list(ge.GIRLS_NOON_DEAL_URLS)
     picked_noon = [noon_pool[(url_offset + i) % len(noon_pool)] for i in range(min(2, len(noon_pool)))] if noon_pool else []
     urls = picked_noon + [
-        f"https://www.noon.com/egypt-ar/search/?q={quote_plus(q)}" for _, q in queries_batch[:3]
+        f"https://www.noon.com/egypt-ar/search/?q={quote_plus(q)}" for _, q in queries_batch[:4]
     ]
     for url in urls:
         try:
@@ -420,7 +421,8 @@ async def scrape_girls_noon(page, queries_batch, url_offset=0):
                 if not p or p < 25 or not lp or lp <= p:
                     continue
                 disc = (1.0 - p / lp) * 100.0
-                if disc < 18.0 or disc >= 88.0:
+                min_noon_d = 12.0 if ge.has_priority_girls_brand(raw_t) else 18.0
+                if disc < min_noon_d or disc >= 88.0:
                     continue
                 items[full_u] = {
                     "store": "Noon",
@@ -991,11 +993,18 @@ async def run_girls_cycle(force_tiktok=False):
     poll_girls_private_chat(state)
 
     q_idx = int(state.get("query_idx", 0))
-    queries_batch = [
-        ge.GIRLS_SEARCH_QUERIES[(q_idx + i) % len(ge.GIRLS_SEARCH_QUERIES)]
-        for i in range(5)
+    pq_idx = int(state.get("prio_query_idx", 0))
+    prio_batch = [
+        ge.GIRLS_PRIORITY_BRAND_QUERIES[(pq_idx + i) % len(ge.GIRLS_PRIORITY_BRAND_QUERIES)]
+        for i in range(3)
     ]
-    state["query_idx"] = (q_idx + 5) % len(ge.GIRLS_SEARCH_QUERIES)
+    gen_batch = [
+        ge.GIRLS_SEARCH_QUERIES[(q_idx + i) % len(ge.GIRLS_SEARCH_QUERIES)]
+        for i in range(3)
+    ]
+    queries_batch = prio_batch + gen_batch
+    state["prio_query_idx"] = (pq_idx + 3) % len(ge.GIRLS_PRIORITY_BRAND_QUERIES)
+    state["query_idx"] = (q_idx + 3) % len(ge.GIRLS_SEARCH_QUERIES)
 
     launch_args = ["--disable-blink-features=AutomationControlled"]
     if sys.platform == "win32":
@@ -1015,11 +1024,18 @@ async def run_girls_cycle(force_tiktok=False):
             noon_items = await scrape_girls_noon(page, queries_batch, url_offset=q_idx)
             print(f"🔎 تم العثور على {len(amz_items)} عرض بنات مبدئي على أمازون و {len(noon_items)} على نون.")
 
-            # تصفية مبدئية وإزالة المكرر ثم جلب تفاصيل الصفحات لأفضل 18 مرشح
+            # تصفية مبدئية وإزالة المكرر ثم جلب تفاصيل الصفحات لأفضل 22 مرشح (مع أولوية قصوى للماركات الـ 18 المفضلة!)
             pool = [it for it in (amz_items + noon_items) if it["link"] not in sent_tg or it["link"] not in sent_tt]
-            pool.sort(key=lambda x: (1 if x["store"] == "Amazon" else 0, x["discount"]), reverse=True)
+            pool.sort(
+                key=lambda x: (
+                    1 if ge.has_priority_girls_brand(x["title"]) else 0,
+                    1 if x["store"] == "Amazon" else 0,
+                    x["discount"],
+                ),
+                reverse=True,
+            )
 
-            for item in pool[:18]:
+            for item in pool[:22]:
                 pdp = await fetch_pdp_details(context, item)
                 # التحقق الإلزامي من السعر الحقيقي والسعر القديم من صفحة المنتج PDP لمنع أي خطأ تقييمات نهائياً
                 pdp_p = pdp.get("pdp_price")
@@ -1036,7 +1052,9 @@ async def run_girls_cycle(force_tiktok=False):
                 if not item["price"] or item["price"] < 25 or not item["list_price"] or item["list_price"] <= item["price"]:
                     continue
                 item["discount"] = (1.0 - item["price"] / item["list_price"]) * 100.0
-                if item["discount"] < 12.0 or item["discount"] >= 88.0:
+                is_prio_pdp = ge.has_priority_girls_brand(pdp["title"], pdp.get("en_brand") or pdp.get("brand") or "")
+                min_pdp_d = 10.0 if (is_prio_pdp and item["store"] == "Amazon") else 12.0
+                if item["discount"] < min_pdp_d or item["discount"] >= 88.0:
                     continue
 
                 intel = ge.classify_girls_product(
@@ -1076,7 +1094,8 @@ async def run_girls_cycle(force_tiktok=False):
                 if auth["honest_list_price"] is not None:
                     item["list_price"] = auth["honest_list_price"]
                 item["discount"] = auth["honest_discount"]
-                if item["discount"] < 12.0:
+                min_final_d = 10.0 if (ge.has_priority_girls_brand(pdp["title"], intel.get("brand_en") or "") and item["store"] == "Amazon") else 12.0
+                if item["discount"] < min_final_d:
                     continue
 
                 nk = _norm_name_key(intel["name_ar"])
