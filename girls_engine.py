@@ -511,6 +511,7 @@ def build_girls_telegram_message(
     stack_promos=None,
     tg_channel_username="@loqta78",
     noon_coupon="",
+    trust_lines=None,
 ):
     """يبني بوست قناة تليجرام البنات المستقلة بأسلوب أنيق وراقي + زر شراء مباشر (بدون إظهار رابط الأفلييت)."""
     store_ar = "أمازون" if str(store).lower() == "amazon" else "نون"
@@ -546,6 +547,9 @@ def build_girls_telegram_message(
         lines.append(f"💰 السعر الجديد: <b>{_fmt(price)} ج.م</b>")
     if saving > 0 and 1 <= disc_i < 90:
         lines.append(f"📉 إجمالي الخصم: <b>{disc_i}%</b> (وفّرتي {_fmt(saving)} ج.م)")
+    if trust_lines:
+        for tl in trust_lines[:2]:
+            lines.append(tl)
     if str(store).lower() == "noon" and noon_coupon:
         lines.append(f"🎟️ <b>كود خصم نون الإضافي:</b> <code>{html.escape(noon_coupon)}</code>")
     if brand_en:

@@ -13,6 +13,7 @@ from playwright.async_api import async_playwright
 import product_intelligence as pi
 import girls_engine as ge
 import tiktok_card_designer as designer
+import market_verifier as mv
 
 if hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(encoding="utf-8")
@@ -189,13 +190,44 @@ def _load_state():
     return st
 
 
+def _record_girls_price(state, link, price):
+    """يسجل السعر في سجل 90 يوماً المستقل داخل girls_state.json لكشف الخصومات الوهمية ومنح وسام أقل سعر."""
+    if not link or not price or price <= 0:
+        return None
+    ph = state.setdefault("price_history", {})
+    ent = ph.setdefault(link, {"prices": []})
+    pts = ent.setdefault("prices", [])
+    now_i = int(time.time())
+    if not pts or abs(pts[-1][1] - price) >= 0.5 or (now_i - pts[-1][0]) >= 3600:
+        pts.append([now_i, round(float(price), 2)])
+    if len(pts) > 40:
+        ent["prices"] = [pts[0]] + pts[-39:]
+    return ent
+
+
 def _save_state(st):
-    # تقليم السجل القديم لإبقاء الملف خفيفاً
+    # تقليم السجل القديم لإبقاء الملف خفيفاً (بما في ذلك سجل الأسعار لـ 90 يوماً)
     now = time.time()
     st["recent_names"] = {
         k: v for k, v in (st.get("recent_names") or {}).items()
         if now - v < 86400 * 3
     }
+    raw_ph = st.get("price_history") or {}
+    pruned_ph = {}
+    for u, ent in raw_ph.items():
+        if not isinstance(ent, dict):
+            continue
+        pts = [
+            p for p in (ent.get("prices") or [])
+            if isinstance(p, (list, tuple)) and len(p) >= 2 and now - p[0] < 90 * 86400
+        ]
+        if pts:
+            pruned_ph[u] = {"prices": ([pts[0]] + pts[-39:]) if len(pts) > 40 else pts}
+    if len(pruned_ph) > 2500:
+        pruned_ph = dict(
+            sorted(pruned_ph.items(), key=lambda kv: kv[1]["prices"][-1][0], reverse=True)[:2200]
+        )
+    st["price_history"] = pruned_ph
     st["sent_timestamps"] = [
         int(ts) for ts in (st.get("sent_timestamps") or [])
         if now - ts < 86400
@@ -421,6 +453,7 @@ async def fetch_pdp_details(context, item):
         "breadcrumbs": [],
         "pdp_price": None,
         "pdp_list_price": None,
+        "shipping_fee": None,
     }
     try:
         await page.goto(item["link"], wait_until="domcontentloaded", timeout=35000)
@@ -438,7 +471,8 @@ async def fetch_pdp_details(context, item):
                     .map(e => e.innerText.trim()).filter(Boolean);
                 const price = document.querySelector('#corePriceDisplay_desktop_feature_div .priceToPay .a-offscreen, #corePriceDisplay_desktop_feature_div .priceToPay, #corePrice_feature_div .a-price:not(.a-text-price) .a-offscreen')?.innerText || '';
                 const list_price = document.querySelector('#corePriceDisplay_desktop_feature_div .basisPrice .a-offscreen, #corePriceDisplay_desktop_feature_div .a-price.a-text-price .a-offscreen')?.innerText || '';
-                return {title, brand, seller, feats, img, crumbs, price, list_price};
+                const deliveryTxt = document.querySelector('#mir-layout-DELIVERY_BLOCK-slot-PRIMARY_DELIVERY_MESSAGE_LARGE, #deliveryBlockMessage, #mir-layout-DELIVERY_BLOCK')?.innerText?.trim() || '';
+                return {title, brand, seller, feats, img, crumbs, price, list_price, deliveryTxt};
             }""")
             if data.get("title"):
                 res["title"] = clean_txt(data["title"])
@@ -456,6 +490,7 @@ async def fetch_pdp_details(context, item):
                 res["pdp_price"] = to_float(data["price"])
             if data.get("list_price"):
                 res["pdp_list_price"] = to_float(data["list_price"])
+            res["shipping_fee"] = mv.parse_shipping_fee_egp(data.get("deliveryTxt"))
         else:
             data = await page.evaluate("""() => {
                 const title = document.querySelector('[data-qa="pdp-product-name"], h1')?.innerText?.trim() || '';
@@ -494,7 +529,8 @@ async def fetch_pdp_details(context, item):
                 }
                 const priceBox = document.querySelector('[data-qa="pdp-price"], [class*="priceNow"]')?.innerText || '';
                 const oldPriceBox = document.querySelector('[data-qa="pdp-was-price"], [class*="priceWas"]')?.innerText || '';
-                return {title, feats, ldBrand, ldImg, pdpPrice, pdpListPrice, priceBox, oldPriceBox};
+                const deliveryTxt = document.querySelector('[data-qa*="delivery" i], [class*="deliveryEstimator" i], [class*="shippingFee" i]')?.innerText?.trim() || '';
+                return {title, feats, ldBrand, ldImg, pdpPrice, pdpListPrice, priceBox, oldPriceBox, deliveryTxt};
             }""")
             if data.get("title"):
                 res["title"] = clean_txt(data["title"])
@@ -506,6 +542,7 @@ async def fetch_pdp_details(context, item):
                 res["image"] = data["ldImg"]
             res["pdp_price"] = to_float(data.get("pdpPrice")) or to_float(data.get("priceBox"))
             res["pdp_list_price"] = to_float(data.get("pdpListPrice")) or to_float(data.get("oldPriceBox"))
+            res["shipping_fee"] = mv.parse_shipping_fee_egp(data.get("deliveryTxt"))
     except Exception as e:
         print(f"[Girls PDP] error {item['link']}: {e}")
     finally:
@@ -791,8 +828,11 @@ def build_girls_stats_report(state):
     return "\n".join(lines)
 
 
-def maybe_send_girls_daily_top5_digest(state):
-    """ملخص يومي لأقوى 5 لقطات بنات الساعة 9:30 مساءً بتوقيت القاهرة (بعيد عن موعد القناة العامة 9:00 م)."""
+async def maybe_send_girls_daily_top5_digest(state, context=None):
+    """
+    ملخص يومي لأقوى لقطات البنات الساعة 9:30 مساءً بتوقيت القاهرة (بعيد عن موعد القناة العامة 9:00 م):
+    - يفحص العروض لايف قبل الإرسال: المتاح ينزل بزر شراء، والمنتهي القوي ينزل بدون زر شراء + دعوة لتفعيل جرس القناة!
+    """
     ct = _cairo_now()
     if not (ct.tm_hour == 21 and ct.tm_min >= 25):
         return False
@@ -804,52 +844,97 @@ def maybe_send_girls_daily_top5_digest(state):
     if len(cands) < 3:
         return False
     cands.sort(key=lambda m: (m.get("v_score") or 0, m.get("discount") or 0), reverse=True)
-    top5 = []
+    top_cands = []
     seen_nk = set()
     for m in cands:
         nk = _norm_name_key(m["name_ar"])
         if nk in seen_nk:
             continue
         seen_nk.add(nk)
-        top5.append(m)
-        if len(top5) >= 5:
+        top_cands.append(m)
+        if len(top_cands) >= 8:
             break
-    if len(top5) < 3:
+    if len(top_cands) < 3:
+        return False
+
+    if context is not None:
+        active_deals, expired_hot = await mv.verify_digest_candidates_live(context, top_cands, is_girls=True)
+    else:
+        launch_args = ["--disable-blink-features=AutomationControlled"]
+        if sys.platform == "win32":
+            launch_args.append("--window-position=-32000,-32000")
+        else:
+            launch_args.extend(["--window-position=0,0", "--window-size=1366,768"])
+        async with async_playwright() as p_dig:
+            b_dig = await p_dig.chromium.launch(headless=False, args=launch_args)
+            try:
+                ctx_dig = await b_dig.new_context(locale="ar-EG", viewport={"width": 1366, "height": 768})
+                await ctx_dig.add_init_script("Object.defineProperty(navigator, 'webdriver', {get: () => undefined})")
+                active_deals, expired_hot = await mv.verify_digest_candidates_live(ctx_dig, top_cands, is_girls=True)
+            finally:
+                await b_dig.close()
+
+    if len(active_deals) < 2 and (len(active_deals) + len(expired_hot) < 3):
         return False
 
     nums = ["1️⃣", "2️⃣", "3️⃣", "4️⃣", "5️⃣"]
     lines = [
-        "🎀🏆 <b>ملخص أقوى 5 لقطات بنات اليوم في «لقطة بنات»!</b>",
-        "<i>لو فاتك أي عرض النهارده، دي أقوى خصومات الجمال اللي نزلناها:</i>",
+        "🎀🏆 <b>ملخص أقوى لقطات البنات اليوم في «لقطة بنات» (تحديث حي للأسعار الآن)!</b>",
         "",
     ]
     kb_rows = []
-    for idx, m in enumerate(top5):
-        nm = str(m["name_ar"])
-        pr = float(m.get("price") or 0)
-        lp = float(m.get("list_price") or 0)
-        disc = float(m.get("discount") or 0)
-        st_ar = "أمازون" if str(m.get("store", "")).lower() == "amazon" else "نون"
-        pr_s = f"{int(round(pr)):,}" if pr == int(pr) else f"{pr:,.2f}"
-        old_s = f"<s>{int(round(lp)):,}</s> ← " if lp > pr else ""
-        disc_s = f" (خصم {disc:.0f}%)" if disc >= 5 else ""
-        lines.append(f"{nums[idx]} <b>{html.escape(nm[:62])}</b>\n   💰 {old_s}<b>{pr_s} ج.م</b>{disc_s} — {st_ar}")
-        btn_nm = nm[:26].rsplit(" ", 1)[0] if len(nm) > 26 and " " in nm[:26] else nm[:26]
-        kb_rows.append([{"text": f"🛍️ {idx+1}. اطلبي {btn_nm} ({pr_s} ج.م)", "url": make_buy_url(m["link"])}])
+    if active_deals:
+        lines.append("✅ <b>عروض لسه شغالة ومتاحة دلوقتي — إلحقيها قبل ما تخلص:</b>")
+        lines.append("")
+        for idx, m in enumerate(active_deals[:5]):
+            nm = str(m["name_ar"])
+            pr = float(m.get("price") or 0)
+            lp = float(m.get("list_price") or 0)
+            disc = float(m.get("discount") or 0)
+            st_ar = "أمازون" if str(m.get("store", "")).lower() == "amazon" else "نون"
+            pr_s = f"{int(round(pr)):,}" if pr == int(pr) else f"{pr:,.2f}"
+            old_s = f"<s>{int(round(lp)):,}</s> ← " if lp > pr else ""
+            disc_s = f" (خصم {disc:.0f}%)" if disc >= 5 else ""
+            lines.append(f"{nums[idx]} <b>{html.escape(nm[:62])}</b>\n   💰 {old_s}<b>{pr_s} ج.م</b>{disc_s} — {st_ar}")
+            btn_nm = nm[:26].rsplit(" ", 1)[0] if len(nm) > 26 and " " in nm[:26] else nm[:26]
+            kb_rows.append([{"text": f"🛍️ {idx+1}. اطلبي {btn_nm} ({pr_s} ج.م)", "url": make_buy_url(m["link"])}])
+
+    if expired_hot:
+        lines += [
+            "",
+            "⏳🔥 <b>لقطات نارية نزلت النهارده وخلصت للأسف:</b>",
+        ]
+        for ex in expired_hot[:2]:
+            nm_e = str(ex["name_ar"])
+            pr_e = float(ex.get("price") or 0)
+            lp_e = float(ex.get("list_price") or 0)
+            pr_es = f"{int(round(pr_e)):,}" if pr_e == int(pr_e) else f"{pr_e:,.2f}"
+            old_es = f" بدل <s>{int(round(lp_e)):,}</s>" if lp_e > pr_e else ""
+            rsn = ex.get("expired_reason") or "نفدت الكمية"
+            lines.append(
+                f"❌ <b>{html.escape(nm_e[:58])}</b> — كان بـ <b>{pr_es} ج.م</b>{old_es} <i>({html.escape(rsn)})</i>"
+            )
+        lines += [
+            "",
+            "🔔 <b>العروض القوية بتخلص في دقايق!</b> فعّلي جرس إشعارات القناة وثبّتيها فوق (Pin 📌) عشان تلحقي اللقطات الجاية أول ما تنزل!",
+        ]
 
     ch_raw = str(GIRLS_CHANNEL_USERNAME or "@Loqta_G").strip()
     ch_url = ch_raw if ch_raw.startswith("http") else f"https://t.me/{ch_raw.lstrip('@')}"
-    share_url = "https://t.me/share/url?url=" + quote_plus(ch_url) + "&text=" + quote_plus("ملخص أقوى 5 لقطات بنات اليوم على أمازون ونون مصر 🎀🔥")
+    share_url = "https://t.me/share/url?url=" + quote_plus(ch_url) + "&text=" + quote_plus("ملخص أقوى لقطات البنات اليوم على أمازون ونون مصر 🎀🔥")
     kb_rows.append([{"text": "💌 شاركي ملخص اليوم مع صاحباتك", "url": share_url}])
+    if active_deals:
+        lines += [
+            "",
+            "👇 <i>اضغطي على زر أي عرض متاح بالأسفل للطلب المباشر قبل انتهاء الكمية</i>",
+        ]
     lines += [
-        "",
-        "👇 <i>اضغطي على رقم أي عرض بالأسفل للطلب المباشر قبل انتهاء الخصم</i>",
         "",
         "#لقطة_بنات #أقوى_عروض_اليوم",
     ]
     if _send_tg_text(GIRLS_CHANNEL_ID, "\n".join(lines), reply_markup={"inline_keyboard": kb_rows}):
         state["last_digest_date"] = today_str
-        print(f"🎀🏆 تم إرسال ملخص أقوى 5 لقطات بنات اليوم ({today_str}) بنجاح!")
+        print(f"🎀🏆 تم إرسال ملخص لقطات البنات الحي ({today_str} | نشط={len(active_deals)}، منتهي={len(expired_hot)}) بنجاح!")
         return True
     return False
 
@@ -971,6 +1056,29 @@ async def run_girls_cycle(force_tiktok=False):
                 if not pdp["image"]:
                     continue
 
+                hist_ent = _record_girls_price(state, item["link"], item["price"])
+                auth = mv.evaluate_deal_authenticity(
+                    link=item["link"],
+                    name_ar=intel["name_ar"],
+                    name_en=intel.get("name_en") or "",
+                    brand_en=intel.get("brand_en") or "",
+                    price=item["price"],
+                    list_price=item["list_price"],
+                    claimed_discount=item["discount"],
+                    store=item["store"],
+                    is_girls=True,
+                    history_entry=hist_ent,
+                    shipping_fee=pdp.get("shipping_fee"),
+                )
+                if not auth["ok"]:
+                    print(f"🚫 [Girls] رفض عرض ({intel['name_ar'][:45]}): {auth['reject_reason']}")
+                    continue
+                if auth["honest_list_price"] is not None:
+                    item["list_price"] = auth["honest_list_price"]
+                item["discount"] = auth["honest_discount"]
+                if item["discount"] < 12.0:
+                    continue
+
                 nk = _norm_name_key(intel["name_ar"])
                 v_score = ge.score_girls_virality(
                     girls_cat=intel["girls_cat"],
@@ -982,6 +1090,8 @@ async def run_girls_cycle(force_tiktok=False):
                     reviews=item.get("reviews"),
                     store=item["store"],
                 )
+                if auth.get("trust_lines_ar"):
+                    v_score += 8.0
                 # بونص خوارزمي لتنويع الفئة على تيك توك (تجنب نشر نفس الفئة مرتين متتاليتين)
                 tt_score = v_score + (6.0 if intel["girls_cat"] != state.get("last_tt_cat") else -8.0)
 
@@ -992,6 +1102,7 @@ async def run_girls_cycle(force_tiktok=False):
                     "v_score": v_score,
                     "tt_score": tt_score,
                     "name_key": nk,
+                    "trust_lines": auth.get("trust_lines_ar") or [],
                 })
         finally:
             await browser.close()
@@ -1033,6 +1144,7 @@ async def run_girls_cycle(force_tiktok=False):
                 reviews=c["item"].get("reviews"),
                 tg_channel_username=GIRLS_CHANNEL_USERNAME,
                 noon_coupon=NOON_COUPON,
+                trust_lines=c.get("trust_lines"),
             )
             if send_telegram_photo_post(GIRLS_CHANNEL_ID, msg_html, c["pdp"]["image"], reply_markup=markup):
                 now_ts = int(time.time())
@@ -1130,15 +1242,16 @@ async def run_girls_cycle(force_tiktok=False):
     elif not active_slot:
         print(f"⏳ [TikTok] خارج أوقات الذروة الـ 4 الثابتة (1م / 5م / 8:30م / 11م) — النشر الآن لقناة التليجرام {GIRLS_CHANNEL_USERNAME} فقط.")
 
-    # 3) ملخص أقوى 5 لقطات بنات الساعة 9:30 مساءً
+    # 3) ملخص أقوى 5 لقطات بنات الساعة 9:30 مساءً (بعد الفحص الحي لتوفر العروض وأسعارها)
     try:
-        maybe_send_girls_daily_top5_digest(state)
+        await maybe_send_girls_daily_top5_digest(state)
     except Exception as de:
         print(f"[Girls Digest] error: {de}")
 
     _save_state(state)
     try:
         pi.save_tr_cache()
+        mv.save_market_cache()
     except Exception:
         pass
     print("===== ✅ اكتملت دورة بوت البنات المستقل =====")

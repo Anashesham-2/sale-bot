@@ -9,6 +9,7 @@ on:
       - 'girls_engine.py'
       - 'tiktok_card_designer.py'
       - 'product_intelligence.py'
+      - 'market_verifier.py'
       - '.github/workflows/girls_bot.yml'
   schedule:
     # شبكة أمان احتياطية كل 25 دقيقة تضمن استمرار العمل 24/7 بدون انقطاع

@@ -11,6 +11,7 @@ import urllib.parse
 import requests
 from playwright.async_api import async_playwright
 import product_intelligence as pi
+import market_verifier as mv
 
 if hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(encoding="utf-8")
@@ -1272,6 +1273,9 @@ def detect_stacking_promos(card_text, page_promos=None, promo_links=None):
     valid_links = (promo_links or [])[:1] if (unique_promos or extra_pct > 0 or extra_egp > 0) else []
     return unique_promos, unique_howto, extra_pct, extra_egp, extra_label, valid_links
 
+_last_built_honest_list_price = None
+_last_built_honest_discount = 0.0
+
 def build_message(store, title, price, list_price, discount, link,
                   seller=None, rating=None, reviews=None, features=None,
                   prev_min=None, max_price=None, min_price=None,
@@ -1281,7 +1285,8 @@ def build_message(store, title, price, list_price, discount, link,
                   brand=None, custom_insight=None,
                   en_slug=None, breadcrumbs=None, specs=None, image_url=None,
                   en_title=None, en_brand=None, en_breadcrumbs=None,
-                  deal_highlight=None, promo_collection_url=None):
+                  deal_highlight=None, promo_collection_url=None,
+                  shipping_fee=None, enforce_market_auth=False):
     store_ar = "أمازون" if store.lower() == "amazon" else ("نون" if store.lower() == "noon" else store)
     icon = "🔥" if store.lower() == "amazon" else "🟡"
 
@@ -1326,6 +1331,48 @@ def build_message(store, title, price, list_price, discount, link,
                 extra_label = f"بعد كود خصم نون ({NOON_COUPON})"
 
     effective_price = final_price if final_price is not None else price
+    has_bundle_promo = bool(stack_promos or deal_highlight or extra_pct > 0 or extra_egp > 0)
+    auth = mv.evaluate_deal_authenticity(
+        link=link,
+        name_ar=name_ar,
+        name_en=name_en,
+        brand_en=brand_en,
+        price=effective_price,
+        list_price=list_price,
+        claimed_discount=discount,
+        store=store,
+        is_girls=False,
+        history_entry=price_history.get(link),
+        shipping_fee=shipping_fee,
+        has_bundle_promo=has_bundle_promo,
+    )
+    if enforce_market_auth:
+        if not auth["ok"]:
+            print(f"🚫 رفض عرض ({name_ar[:45]}): {auth['reject_reason']}")
+            return None
+        honest_d = auth["honest_discount"]
+        min_req_d = 6.0 if has_famous_brand(title, brand_en) else 15.0
+        sav_honest = (
+            (auth["honest_list_price"] - effective_price)
+            if (auth["honest_list_price"] and effective_price and auth["honest_list_price"] > effective_price)
+            else 0
+        )
+        if (
+            honest_d < min_req_d
+            and not has_bundle_promo
+            and sav_honest < 800
+            and not is_almost_free(effective_price, auth["honest_list_price"], honest_d)
+        ):
+            print(f"🚫 رفض عرض بعد تصحيح السعر المنفوخ ({name_ar[:45]}): الخصم الحقيقي {honest_d:.1f}%")
+            return None
+
+    if auth["honest_list_price"] is not None:
+        list_price = auth["honest_list_price"]
+    discount = auth["honest_discount"]
+    global _last_built_honest_list_price, _last_built_honest_discount
+    _last_built_honest_list_price = list_price
+    _last_built_honest_discount = discount
+
     tier, eff_disc, saving_egp = classify_deal_tier(
         effective_price, list_price, discount,
         deal_highlight=deal_highlight, stack_promos=stack_promos
@@ -1394,6 +1441,8 @@ def build_message(store, title, price, list_price, discount, link,
             lines.append(f"📉 إجمالي الخصم: <b>{eff_disc:.0f}%</b> (وفّرت {fmt(list_price - effective_price)} ج.م)")
     elif discount and 1.0 <= float(discount) < 90.0 and list_price and list_price > (effective_price or 0):
         lines.append(f"📉 الخصم: <b>{float(discount):.0f}%</b>")
+    for tl in (auth.get("trust_lines_ar") or [])[:2]:
+        lines.append(tl)
 
     if brand_en:
         lines.append(f"🏷️ الماركة: <b>{html.escape(brand_en[:40])}</b>")
@@ -1901,6 +1950,10 @@ async def amazon_product_details(context, link):
             )];
             const revs = [...document.querySelectorAll('[data-hook="reviewText"], [data-hook="review-collapsed"], .review-text-content')]
                 .map(e => e.innerText.trim()).filter(x => x.length > 15).slice(0, 3);
+            const deliveryTxt = q('#mir-layout-DELIVERY_BLOCK-slot-PRIMARY_DELIVERY_MESSAGE_LARGE')
+                || q('#mir-layout-DELIVERY_BLOCK-slot-SECONDARY_DELIVERY_MESSAGE_LARGE')
+                || q('#deliveryBlockMessage')
+                || q('#mir-layout-DELIVERY_BLOCK');
             let en_title = '', en_brand = '', en_breadcrumbs = [];
             if (location.pathname.includes('/-/en/')) {
                 en_title = pdp_title;
@@ -1929,7 +1982,7 @@ async def amazon_product_details(context, link):
                     } catch (e) {}
                 }
             }
-            return {pdp_title, seller, brand, ratingTxt, reviewsTxt, feats, breadcrumbs, specs, en_slug, en_title, en_brand, en_breadcrumbs, image, promos: promos.slice(0, 10), promo_links: promo_links.slice(0, 2), revs};
+            return {pdp_title, seller, brand, ratingTxt, reviewsTxt, feats, breadcrumbs, specs, en_slug, en_title, en_brand, en_breadcrumbs, image, promos: promos.slice(0, 10), promo_links: promo_links.slice(0, 2), revs, deliveryTxt};
         }""")
         seller = data.get("seller")
         brand = data.get("brand")
@@ -1952,6 +2005,7 @@ async def amazon_product_details(context, link):
             "en_title": data.get("en_title") or "",
             "en_brand": data.get("en_brand") or "",
             "en_breadcrumbs": data.get("en_breadcrumbs") or [],
+            "shipping_fee": mv.parse_shipping_fee_egp(data.get("deliveryTxt")),
         }
     except Exception as e:
         print(f"تعذر جلب تفاصيل المنتج: {e}")
@@ -2177,7 +2231,13 @@ async def scrape_amazon_eg(page):
                 en_title=extra_ctx.get("en_title"),
                 en_brand=extra_ctx.get("en_brand"),
                 en_breadcrumbs=extra_ctx.get("en_breadcrumbs"),
+                shipping_fee=extra_ctx.get("shipping_fee"),
+                enforce_market_auth=True,
             )
+            if not msg:
+                continue
+            honest_lp_amz = _last_built_honest_list_price if _last_built_honest_list_price is not None else info["list_price"]
+            honest_disc_amz = _last_built_honest_discount or discount
             cat_k = _last_built_cat_key
             if is_duplicate_unified_name(_last_built_name_ar, eff_price) and not update_reason:
                 continue
@@ -2188,12 +2248,12 @@ async def scrape_amazon_eg(page):
 
             mark_deal_sent(
                 full_link, full_title_amz, eff_price, promo_sig,
-                norm_name_ar=_last_built_name_ar, list_price=info["list_price"],
-                discount=discount, store="Amazon",
+                norm_name_ar=_last_built_name_ar, list_price=honest_lp_amz,
+                discount=honest_disc_amz, store="Amazon",
             )
             amazon_sent += 1
             _cycle_amazon_sent = amazon_sent
-            is_free_now = is_almost_free(eff_price, info["list_price"], discount)
+            is_free_now = is_almost_free(eff_price, honest_lp_amz, honest_disc_amz)
             await pace_and_send(msg, image=chosen_img_amz, is_freebie=is_free_now)
         except Exception as e:
             print(f"خطأ في إرسال عرض أمازون: {e}")
@@ -2382,6 +2442,7 @@ async def noon_product_details(context, link):
                 .map(e => e.innerText.trim())
                 .filter(x => x.length > 15 && x.length < 220 && !x.includes('لو اشتريت منتج من نون') && !x.includes('تقديم التقييم'))
                 .slice(0, 2);
+            const deliveryTxt = (container || document).querySelector('[data-qa*="delivery" i], [class*="deliveryEstimator" i], [class*="shippingFee" i]')?.innerText?.trim() || '';
             let en_title = '', en_brand = '', en_breadcrumbs = [];
             if (location.pathname.includes('/egypt-en/')) {
                 en_title = full_title || '';
@@ -2434,7 +2495,7 @@ async def noon_product_details(context, link):
                     en_brand = nextBrandCode;
                 }
             }
-            return {full_title, brand, seller, feats, breadcrumbs, specs, en_slug, en_title, en_brand, en_breadcrumbs, image, promos: promos.slice(0, 5), revs};
+            return {full_title, brand, seller, feats, breadcrumbs, specs, en_slug, en_title, en_brand, en_breadcrumbs, image, promos: promos.slice(0, 5), revs, deliveryTxt};
         }""")
         full_title = data.get("full_title")
         if is_blocked_title(full_title):
@@ -2452,6 +2513,7 @@ async def noon_product_details(context, link):
             "en_title": data.get("en_title") or "",
             "en_brand": data.get("en_brand") or "",
             "en_breadcrumbs": data.get("en_breadcrumbs") or [],
+            "shipping_fee": mv.parse_shipping_fee_egp(data.get("deliveryTxt")),
         }
     except Exception as e:
         print(f"تعذر جلب تفاصيل منتج نون: {e}")
@@ -2663,7 +2725,13 @@ async def scrape_noon_eg(page):
                 en_title=extra_ctx.get("en_title"),
                 en_brand=extra_ctx.get("en_brand"),
                 en_breadcrumbs=extra_ctx.get("en_breadcrumbs"),
+                shipping_fee=extra_ctx.get("shipping_fee"),
+                enforce_market_auth=True,
             )
+            if not msg:
+                continue
+            honest_lp_noon = _last_built_honest_list_price if _last_built_honest_list_price is not None else info["list_price"]
+            honest_disc_noon = _last_built_honest_discount or discount
             cat_k = _last_built_cat_key
             if is_duplicate_unified_name(_last_built_name_ar, eff_price) and not update_reason:
                 continue
@@ -2674,11 +2742,11 @@ async def scrape_noon_eg(page):
 
             mark_deal_sent(
                 full_link, title, eff_price, promo_sig,
-                norm_name_ar=_last_built_name_ar, list_price=info["list_price"],
-                discount=discount, store="Noon",
+                norm_name_ar=_last_built_name_ar, list_price=honest_lp_noon,
+                discount=honest_disc_noon, store="Noon",
             )
             noon_sent += 1
-            is_free_now = is_almost_free(eff_price, info["list_price"], discount)
+            is_free_now = is_almost_free(eff_price, honest_lp_noon, honest_disc_noon)
             await pace_and_send(msg, image=chosen_img_noon, is_freebie=is_free_now)
         except Exception as e:
             print(f"خطأ في منتج نون: {e}")
@@ -3218,7 +3286,11 @@ async def scrape_single_product(context, raw_url, fallback_text="", fallback_ima
                         } catch (e) {}
                     }
                 }
-                return {title, priceTxt, listTxt, savingsTxt, bought, seller, brand, ratingTxt, reviewsTxt, feats, breadcrumbs, specs, en_slug, en_title, en_brand, en_breadcrumbs, image, promos: promos.slice(0, 10), promo_links: promo_links.slice(0, 2), revs, isOutOfStock, hasAddToCart};
+                const deliveryTxt = q('#mir-layout-DELIVERY_BLOCK-slot-PRIMARY_DELIVERY_MESSAGE_LARGE')
+                    || q('#mir-layout-DELIVERY_BLOCK-slot-SECONDARY_DELIVERY_MESSAGE_LARGE')
+                    || q('#deliveryBlockMessage')
+                    || q('#mir-layout-DELIVERY_BLOCK');
+                return {title, priceTxt, listTxt, savingsTxt, bought, seller, brand, ratingTxt, reviewsTxt, feats, breadcrumbs, specs, en_slug, en_title, en_brand, en_breadcrumbs, image, promos: promos.slice(0, 10), promo_links: promo_links.slice(0, 2), revs, isOutOfStock, hasAddToCart, deliveryTxt};
             }""")
         finally:
             await page.close()
@@ -3367,24 +3439,32 @@ async def scrape_single_product(context, raw_url, fallback_text="", fallback_ima
             is_active = False
             active_reason = "السعر المستخرج غير موثوق (غير مؤكد من صفحة المتجر)"
 
-        msg = build_message(
-            "Amazon", title, price, list_price, discount, canonical_url,
-            seller=seller, rating=rating, reviews=reviews, features=features,
-            prev_min=prev_min, max_price=max_p, min_price=min_p,
-            review_snippets=rev_snippets, bought_badge=bought_badge,
-            stack_promos=stack_promos, stack_howto=stack_howto,
-            extra_pct=extra_pct, extra_egp=extra_egp, extra_label=extra_label, promo_links=promo_links,
-            brand=brand, custom_insight=custom_insight,
-            en_slug=data.get("en_slug") or canonical_url,
-            breadcrumbs=data.get("breadcrumbs"),
-            specs=data.get("specs"),
-            image_url=image,
-            en_title=data.get("en_title"),
-            en_brand=data.get("en_brand"),
-            en_breadcrumbs=data.get("en_breadcrumbs"),
-            deal_highlight=deal_highlight,
-            promo_collection_url=promo_collection_url,
-        )
+        msg = ""
+        if is_active or is_user_submission:
+            msg = build_message(
+                "Amazon", title, price, list_price, discount, canonical_url,
+                seller=seller, rating=rating, reviews=reviews, features=features,
+                prev_min=prev_min, max_price=max_p, min_price=min_p,
+                review_snippets=rev_snippets, bought_badge=bought_badge,
+                stack_promos=stack_promos, stack_howto=stack_howto,
+                extra_pct=extra_pct, extra_egp=extra_egp, extra_label=extra_label, promo_links=promo_links,
+                brand=brand, custom_insight=custom_insight,
+                en_slug=data.get("en_slug") or canonical_url,
+                breadcrumbs=data.get("breadcrumbs"),
+                specs=data.get("specs"),
+                image_url=image,
+                en_title=data.get("en_title"),
+                en_brand=data.get("en_brand"),
+                en_breadcrumbs=data.get("en_breadcrumbs"),
+                deal_highlight=deal_highlight,
+                promo_collection_url=promo_collection_url,
+                shipping_fee=mv.parse_shipping_fee_egp(data.get("deliveryTxt")),
+                enforce_market_auth=(not is_user_submission),
+            )
+            if not msg:
+                msg = ""
+                is_active = False
+                active_reason = "عرض وهمي مقارنة بأسعار السوق المصري أو فخ مصاريف شحن"
         brand_en_out = pi.normalize_brand_english(
             brand, title=title, en_brand=data.get("en_brand") or "", en_title=data.get("en_title") or "", allow_network=False
         ) or brand
@@ -3584,7 +3664,8 @@ async def scrape_single_product(context, raw_url, fallback_text="", fallback_ima
                         en_brand = nextBrandCode;
                     }
                 }
-                return {full_title, brand, seller, priceNow, priceWas, savingTxt, ratingTxt, reviewsTxt, feats, breadcrumbs, specs, en_slug, en_title, en_brand, en_breadcrumbs, image, promos: promos.slice(0, 5), revs, isOutOfStock, hasAddToCart};
+                const deliveryTxt = (container || document).querySelector('[data-qa*="delivery" i], [class*="deliveryEstimator" i], [class*="shippingFee" i]')?.innerText?.trim() || '';
+                return {full_title, brand, seller, priceNow, priceWas, savingTxt, ratingTxt, reviewsTxt, feats, breadcrumbs, specs, en_slug, en_title, en_brand, en_breadcrumbs, image, promos: promos.slice(0, 5), revs, isOutOfStock, hasAddToCart, deliveryTxt};
             }""")
         finally:
             await page.close()
@@ -3661,24 +3742,32 @@ async def scrape_single_product(context, raw_url, fallback_text="", fallback_ima
             is_active = False
             active_reason = "السعر المستخرج غير موثوق (غير مؤكد من صفحة المتجر)"
 
-        msg = build_message(
-            "Noon", title, price, list_price, discount, canonical_url,
-            seller=seller, rating=rating, reviews=reviews, features=features,
-            prev_min=prev_min, max_price=max_p, min_price=min_p,
-            review_snippets=rev_snippets,
-            stack_promos=stack_promos, stack_howto=stack_howto,
-            extra_pct=extra_pct, extra_egp=extra_egp, extra_label=extra_label, promo_links=promo_links,
-            brand=brand, custom_insight=custom_insight,
-            en_slug=data.get("en_slug") or canonical_url,
-            breadcrumbs=data.get("breadcrumbs"),
-            specs=data.get("specs"),
-            image_url=image,
-            en_title=data.get("en_title"),
-            en_brand=data.get("en_brand"),
-            en_breadcrumbs=data.get("en_breadcrumbs"),
-            deal_highlight=deal_highlight,
-            promo_collection_url=promo_collection_url,
-        )
+        msg = ""
+        if is_active or is_user_submission:
+            msg = build_message(
+                "Noon", title, price, list_price, discount, canonical_url,
+                seller=seller, rating=rating, reviews=reviews, features=features,
+                prev_min=prev_min, max_price=max_p, min_price=min_p,
+                review_snippets=rev_snippets,
+                stack_promos=stack_promos, stack_howto=stack_howto,
+                extra_pct=extra_pct, extra_egp=extra_egp, extra_label=extra_label, promo_links=promo_links,
+                brand=brand, custom_insight=custom_insight,
+                en_slug=data.get("en_slug") or canonical_url,
+                breadcrumbs=data.get("breadcrumbs"),
+                specs=data.get("specs"),
+                image_url=image,
+                en_title=data.get("en_title"),
+                en_brand=data.get("en_brand"),
+                en_breadcrumbs=data.get("en_breadcrumbs"),
+                deal_highlight=deal_highlight,
+                promo_collection_url=promo_collection_url,
+                shipping_fee=mv.parse_shipping_fee_egp(data.get("deliveryTxt")),
+                enforce_market_auth=(not is_user_submission),
+            )
+            if not msg:
+                msg = ""
+                is_active = False
+                active_reason = "عرض وهمي مقارنة بأسعار السوق المصري أو فخ مصاريف شحن"
         brand_en_out = pi.normalize_brand_english(
             brand, title=title, en_brand=data.get("en_brand") or "", en_title=data.get("en_title") or "", allow_network=False
         ) or brand
@@ -4430,8 +4519,12 @@ def build_owner_stats_report():
     return "\n".join(lines)
 
 
-def maybe_send_daily_top5_digest():
-    """يرسل بوست «🔥 أقوى 5 لقطات اليوم» مرة واحدة يومياً الساعة 9 مساءً بتوقيت القاهرة بأزرار شراء مباشرة."""
+async def maybe_send_daily_top5_digest(context):
+    """
+    يرسل بوست «🔥 ملخص أقوى لقطات اليوم» الساعة 9 مساءً بتوقيت القاهرة بعد فحص العروض لايف لحظة الإرسال:
+    - القسم الأول: العروض التي لا تزال متاحة وبسعر العرض (بأزرار شراء مباشرة).
+    - القسم الثاني: العروض القوية التي نفدت أو انتهى خصمها (بدون أزرار شراء + تنبيه لتفعيل إشعارات القناة).
+    """
     ct = _cairo_now()
     if ct.tm_hour != 21:
         return False
@@ -4461,33 +4554,74 @@ def maybe_send_daily_top5_digest():
             continue
         is_amz = "amazon." in u.lower()
         score = disc + min(sav / 120.0, 30.0) + (8.0 if is_amz else 0.0)
-        cands.append((score, u, nm, pr, lp, disc, is_amz))
+        cands.append({
+            "score": score,
+            "url": u,
+            "name_ar": nm,
+            "price": pr,
+            "list_price": lp,
+            "discount": disc,
+            "store": "Amazon" if is_amz else "Noon",
+            "ts": ts,
+        })
 
     if len(cands) < 3:
         return False
 
-    cands.sort(key=lambda x: x[0], reverse=True)
-    top5 = cands[:5]
+    cands.sort(key=lambda x: x["score"], reverse=True)
+    active_deals, expired_hot = await mv.verify_digest_candidates_live(context, cands[:8], is_girls=False)
+    if len(active_deals) < 2 and (len(active_deals) + len(expired_hot) < 3):
+        return False
+
     nums = ["1️⃣", "2️⃣", "3️⃣", "4️⃣", "5️⃣"]
     lines = [
-        "🏆🔥 <b>ملخص أقوى 5 لقطات اليوم في قناة «لقطة»!</b>",
-        "<i>لو فاتك أي عرض النهارده، دي أقوى الخصومات اللي نزلناها:</i>",
+        "🏆🔥 <b>ملخص أقوى لقطات اليوم في قناة «لقطة» (تحديث حي للأسعار الآن)!</b>",
         "",
     ]
     kb_rows = []
-    for idx, (_, u, nm, pr, lp, disc, is_amz) in enumerate(top5):
-        st_lbl = "أمازون" if is_amz else "نون"
-        old_s = f"<s>{fmt(lp)}</s> ← " if (lp and lp > pr) else ""
-        disc_s = f" (خصم {disc:.0f}%)" if disc >= 5 else ""
-        lines.append(f"{nums[idx]} <b>{html.escape(nm[:62])}</b>\n   💰 {old_s}<b>{fmt(pr)} ج.م</b>{disc_s} — {st_lbl}")
-        btn_nm = nm[:26].rsplit(" ", 1)[0] if len(nm) > 26 and " " in nm[:26] else nm[:26]
-        kb_rows.append([{"text": f"🛒 {idx+1}. اطلب {btn_nm} ({fmt(pr)} ج.م)", "url": branded_url(u)}])
+    if active_deals:
+        lines.append("✅ <b>عروض لسه شغالة ومتاحة دلوقتي — إلحقها قبل ما تخلص:</b>")
+        lines.append("")
+        for idx, d in enumerate(active_deals[:5]):
+            u = d["url"]
+            nm = d["name_ar"]
+            pr = d["price"]
+            lp = d.get("list_price")
+            disc = float(d.get("discount") or 0)
+            st_lbl = "أمازون" if "amazon." in u.lower() else "نون"
+            old_s = f"<s>{fmt(lp)}</s> ← " if (lp and lp > pr) else ""
+            disc_s = f" (خصم {disc:.0f}%)" if disc >= 5 else ""
+            lines.append(f"{nums[idx]} <b>{html.escape(nm[:62])}</b>\n   💰 {old_s}<b>{fmt(pr)} ج.م</b>{disc_s} — {st_lbl}")
+            btn_nm = nm[:26].rsplit(" ", 1)[0] if len(nm) > 26 and " " in nm[:26] else nm[:26]
+            kb_rows.append([{"text": f"🛒 {idx+1}. اطلب {btn_nm} ({fmt(pr)} ج.م)", "url": branded_url(u)}])
 
-    share_url = "https://t.me/share/url?url=" + quote_plus(f"https://t.me/{MAIN_CHANNEL_USERNAME.lstrip('@')}") + "&text=" + quote_plus("ملخص أقوى 5 لقطات اليوم على أمازون ونون مصر 🔥🏆")
+    if expired_hot:
+        lines += [
+            "",
+            "⏳🔥 <b>لقطات نارية نزلت النهارده وخلصت للأسف:</b>",
+        ]
+        for ex in expired_hot[:2]:
+            nm_e = ex["name_ar"]
+            pr_e = ex["price"]
+            lp_e = ex.get("list_price")
+            old_e = f" بدل <s>{fmt(lp_e)}</s>" if (lp_e and lp_e > pr_e) else ""
+            rsn = ex.get("expired_reason") or "نفدت الكمية"
+            lines.append(
+                f"❌ <b>{html.escape(nm_e[:58])}</b> — كان بـ <b>{fmt(pr_e)} ج.م</b>{old_e} <i>({html.escape(rsn)})</i>"
+            )
+        lines += [
+            "",
+            "🔔 <b>العروض القوية بتطير في دقايق!</b> فعّل جرس إشعارات القناة وثبّتها فوق (Pin 📌) عشان تلحق اللقطات الجاية أول ما تنزل لحظة بلحظة!",
+        ]
+
+    share_url = "https://t.me/share/url?url=" + quote_plus(f"https://t.me/{MAIN_CHANNEL_USERNAME.lstrip('@')}") + "&text=" + quote_plus("ملخص أقوى لقطات اليوم على أمازون ونون مصر 🔥🏆")
     kb_rows.append([{"text": "📢 شارك ملخص اليوم مع صحابك", "url": share_url}])
+    if active_deals:
+        lines += [
+            "",
+            "👇 <i>اضغط على زر أي عرض متاح بالأسفل للطلب المباشر قبل انتهاء الكمية</i>",
+        ]
     lines += [
-        "",
-        "👇 <i>اضغط على رقم أي عرض بالأسفل للطلب المباشر قبل انتهاء الخصم</i>",
         "",
         "#أقوى_عروض_اليوم #عروض_لقطة",
     ]
@@ -4495,7 +4629,7 @@ def maybe_send_daily_top5_digest():
     if ok:
         learned_prefs["last_digest_date"] = today_str
         save_learned_prefs()
-        print(f"🏆 تم إرسال ملخص أقوى 5 لقطات اليوم ({today_str}) بنجاح!")
+        print(f"🏆 تم إرسال ملخص لقطات اليوم الحي ({today_str} | نشط={len(active_deals)}، منتهي={len(expired_hot)}) بنجاح!")
     return ok
 
 
@@ -4539,7 +4673,7 @@ async def run_cycle(p, listen_only_seconds=0):
                 except Exception as e:
                     print(f"Scraping error ({scraper.__name__}): {e}")
             try:
-                maybe_send_daily_top5_digest()
+                await maybe_send_daily_top5_digest(context)
             except Exception as de:
                 print(f"Daily digest error: {de}")
     finally:
@@ -4552,6 +4686,7 @@ async def run_cycle(p, listen_only_seconds=0):
         try:
             flush_history()
             pi.save_tr_cache()
+            mv.save_market_cache()
         except Exception:
             pass
         await browser.close()

@@ -7,6 +7,7 @@ on:
     paths:
       - 'bot.py'
       - 'product_intelligence.py'
+      - 'market_verifier.py'
       - 'requirements.txt'
       - '.github/workflows/bot.yml'
   schedule:
