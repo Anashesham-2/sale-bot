@@ -1,5 +1,5 @@
 {
-  "query_idx": 6,
+  "query_idx": 4,
   "last_tt_cat": "",
   "recent_names": {
     "ديفا سائل لليدين مل الترا جارد": 1795650728,
@@ -101,7 +101,17 @@
     "سبلاش للجسم من مود باور مل": 1795902588,
     "نوفيرا يوريا لوشن": 1795903107,
     "سكينوفا ايميدج كريم قدم": 1795903112,
-    "بوباي واقي الشمس كريستال كلير جل": 1795903665
+    "بوباي واقي الشمس كريستال كلير جل": 1795903665,
+    "رو افريكان مايا ليف ان كيرلي": 1795905905,
+    "غسول الوجه لتبييض البشره بفيتامين سي": 1795905911,
+    "infinity رذاذ واقي من الشمس مل": 1795905917,
+    "احمر خدود من might cinema": 1795906515,
+    "كونسيلر روز بيري لايك ماجيك تغطيه": 1795906520,
+    "بوباي كريم واقي من الشمس بعامل": 1795907025,
+    "ماجيك ليب جلوس من روز جولد": 1795907031,
+    "جل واقي الشمس غير المرئي للعطلات": 1795907540,
+    "سيروم فائق الترطيب فيتامين سي مرطب": 1795907546,
+    "مقوي البصيلات": 1795908093
   },
   "price_history": {
     "https://www.amazon.eg/dp/B0DHCYMWG8": {
@@ -409,6 +419,10 @@
         [
           1795902532,
           170.0
+        ],
+        [
+          1795907857,
+          170.0
         ]
       ]
     },
@@ -453,6 +467,10 @@
         [
           1795898227,
           99.0
+        ],
+        [
+          1795905685,
+          99.0
         ]
       ]
     },
@@ -460,6 +478,10 @@
       "prices": [
         [
           1795898239,
+          110.08
+        ],
+        [
+          1795906219,
           110.08
         ]
       ]
@@ -469,6 +491,10 @@
         [
           1795898251,
           104.35
+        ],
+        [
+          1795906234,
+          104.35
         ]
       ]
     },
@@ -476,6 +502,10 @@
       "prices": [
         [
           1795898263,
+          131.08
+        ],
+        [
+          1795906248,
           131.08
         ]
       ]
@@ -493,6 +523,10 @@
         [
           1795898304,
           140.8
+        ],
+        [
+          1795906263,
+          140.8
         ]
       ]
     },
@@ -501,6 +535,10 @@
         [
           1795898317,
           140.8
+        ],
+        [
+          1795906276,
+          140.8
         ]
       ]
     },
@@ -508,6 +546,10 @@
       "prices": [
         [
           1795898329,
+          79.95
+        ],
+        [
+          1795906906,
           79.95
         ]
       ]
@@ -533,6 +575,10 @@
         [
           1795898368,
           321.0
+        ],
+        [
+          1795905753,
+          321.0
         ]
       ]
     },
@@ -540,6 +586,10 @@
       "prices": [
         [
           1795898380,
+          299.95
+        ],
+        [
+          1795906288,
           299.95
         ]
       ]
@@ -549,6 +599,10 @@
         [
           1795898394,
           299.95
+        ],
+        [
+          1795906302,
+          299.95
         ]
       ]
     },
@@ -556,6 +610,10 @@
       "prices": [
         [
           1795898409,
+          607.0
+        ],
+        [
+          1795905766,
           607.0
         ]
       ]
@@ -613,6 +671,10 @@
         [
           1795898770,
           175.0
+        ],
+        [
+          1795906820,
+          175.0
         ]
       ]
     },
@@ -644,6 +706,10 @@
       "prices": [
         [
           1795898796,
+          227.0
+        ],
+        [
+          1795906829,
           227.0
         ]
       ]
@@ -1053,6 +1119,10 @@
         [
           1795902519,
           165.0
+        ],
+        [
+          1795907849,
+          165.0
         ]
       ]
     },
@@ -1100,6 +1170,10 @@
       "prices": [
         [
           1795902930,
+          150.0
+        ],
+        [
+          1795908061,
           150.0
         ]
       ]
@@ -1303,12 +1377,481 @@
           461.12
         ]
       ]
+    },
+    "https://www.noon.com/egypt-ar/ZFA492697332EA20DEA73Z/p/": {
+      "prices": [
+        [
+          1795905616,
+          122.15
+        ]
+      ]
+    },
+    "https://www.noon.com/egypt-ar/Z29F4F20205DB6720BA31Z/p/": {
+      "prices": [
+        [
+          1795905631,
+          269.0
+        ]
+      ]
+    },
+    "https://www.noon.com/egypt-ar/N52424846A/p/": {
+      "prices": [
+        [
+          1795905671,
+          50.0
+        ]
+      ]
+    },
+    "https://www.noon.com/egypt-ar/ZB7EB269381C110FD5630Z/p/": {
+      "prices": [
+        [
+          1795905699,
+          139.5
+        ]
+      ]
+    },
+    "https://www.noon.com/egypt-ar/N52424824A/p/": {
+      "prices": [
+        [
+          1795905724,
+          123.0
+        ]
+      ]
+    },
+    "https://www.noon.com/egypt-ar/Z3A0621388A3EF1F65429Z/p/": {
+      "prices": [
+        [
+          1795905781,
+          143.25
+        ]
+      ]
+    },
+    "https://www.noon.com/egypt-ar/Z396C894D17C56F047405Z/p/": {
+      "prices": [
+        [
+          1795905809,
+          175.0
+        ]
+      ]
+    },
+    "https://www.noon.com/egypt-ar/Z873168B31162363B607AZ/p/": {
+      "prices": [
+        [
+          1795905823,
+          187.5
+        ]
+      ]
+    },
+    "https://www.noon.com/egypt-ar/ZD1D97586DBDDE485EBD2Z/p/": {
+      "prices": [
+        [
+          1795905836,
+          325.0
+        ]
+      ]
+    },
+    "https://www.noon.com/egypt-ar/ZEFF79D7B6CA9877F630FZ/p/": {
+      "prices": [
+        [
+          1795905852,
+          180.0
+        ]
+      ]
+    },
+    "https://www.noon.com/egypt-ar/Z9C2EB8D09232B4AEF139Z/p/": {
+      "prices": [
+        [
+          1795905865,
+          370.0
+        ]
+      ]
+    },
+    "https://www.noon.com/egypt-ar/Z858D14CF1649FBED955AZ/p/": {
+      "prices": [
+        [
+          1795905891,
+          190.0
+        ]
+      ]
+    },
+    "https://www.noon.com/egypt-ar/Z6378006EB529C60FCE9EZ/p/": {
+      "prices": [
+        [
+          1795906317,
+          188.86
+        ]
+      ]
+    },
+    "https://www.noon.com/egypt-ar/Z6A404BE9D8EB8CAFF24FZ/p/": {
+      "prices": [
+        [
+          1795906344,
+          144.0
+        ]
+      ]
+    },
+    "https://www.noon.com/egypt-ar/ZEE47434BDF4C67B6831AZ/p/": {
+      "prices": [
+        [
+          1795906358,
+          219.0
+        ]
+      ]
+    },
+    "https://www.noon.com/egypt-ar/ZD751BC5D8A0F43B19626Z/p/": {
+      "prices": [
+        [
+          1795906373,
+          125.0
+        ]
+      ]
+    },
+    "https://www.noon.com/egypt-ar/Z9A11DBBF4673C2AD32AFZ/p/": {
+      "prices": [
+        [
+          1795906388,
+          350.0
+        ]
+      ]
+    },
+    "https://www.noon.com/egypt-ar/ZDA98AED7221D8AA5E056Z/p/": {
+      "prices": [
+        [
+          1795906403,
+          267.0
+        ]
+      ]
+    },
+    "https://www.noon.com/egypt-ar/ZE5BAF2E87074632F8EDBZ/p/": {
+      "prices": [
+        [
+          1795906417,
+          170.0
+        ]
+      ]
+    },
+    "https://www.noon.com/egypt-ar/ZD754866AE37280E62C28Z/p/": {
+      "prices": [
+        [
+          1795906429,
+          170.0
+        ]
+      ]
+    },
+    "https://www.noon.com/egypt-ar/Z1DC2152B1E50B0FFFF19Z/p/": {
+      "prices": [
+        [
+          1795906442,
+          170.0
+        ]
+      ]
+    },
+    "https://www.noon.com/egypt-ar/ZFD29A59592D849772F9EZ/p/": {
+      "prices": [
+        [
+          1795906456,
+          170.0
+        ]
+      ]
+    },
+    "https://www.noon.com/egypt-ar/Z052D1021F942421FB810Z/p/": {
+      "prices": [
+        [
+          1795906469,
+          349.95
+        ]
+      ]
+    },
+    "https://www.noon.com/egypt-ar/ZC0E4880CD6EE8BF56092Z/p/": {
+      "prices": [
+        [
+          1795906485,
+          97.5
+        ]
+      ]
+    },
+    "https://www.noon.com/egypt-ar/ZF7C4347AAF9900D20D13Z/p/": {
+      "prices": [
+        [
+          1795906512,
+          329.95
+        ]
+      ]
+    },
+    "https://www.amazon.eg/dp/B0DHHFYFYF": {
+      "prices": [
+        [
+          1795906838,
+          227.0
+        ]
+      ]
+    },
+    "https://www.amazon.eg/dp/B0C4YPPBB1": {
+      "prices": [
+        [
+          1795906843,
+          156.0
+        ]
+      ]
+    },
+    "https://www.amazon.eg/dp/B0114E6TQY": {
+      "prices": [
+        [
+          1795906849,
+          260.6
+        ]
+      ]
+    },
+    "https://www.amazon.eg/dp/B08WJMQ22D": {
+      "prices": [
+        [
+          1795906855,
+          113.75
+        ]
+      ]
+    },
+    "https://www.amazon.eg/dp/B0GWXJD44S": {
+      "prices": [
+        [
+          1795906861,
+          307.12
+        ]
+      ]
+    },
+    "https://www.noon.com/egypt-ar/Z71A91A65D9A89BF2C12CZ/p/": {
+      "prices": [
+        [
+          1795906880,
+          278.0
+        ]
+      ]
+    },
+    "https://www.noon.com/egypt-ar/Z62D04E5B736A49080FE6Z/p/": {
+      "prices": [
+        [
+          1795906985,
+          110.5
+        ]
+      ]
+    },
+    "https://www.noon.com/egypt-ar/Z735DE4EDEDDC00B377A7Z/p/": {
+      "prices": [
+        [
+          1795906998,
+          110.5
+        ]
+      ]
+    },
+    "https://www.noon.com/egypt-ar/Z4C3A821645757FB24AC8Z/p/": {
+      "prices": [
+        [
+          1795907012,
+          110.5
+        ]
+      ]
+    },
+    "https://www.noon.com/egypt-ar/ZA0CB7AC6577DDE900CA7Z/p/": {
+      "prices": [
+        [
+          1795907023,
+          110.5
+        ]
+      ]
+    },
+    "https://www.amazon.eg/dp/B0BXB2CNQ3": {
+      "prices": [
+        [
+          1795907333,
+          131.83
+        ]
+      ]
+    },
+    "https://www.amazon.eg/dp/B0DC5FB9BF": {
+      "prices": [
+        [
+          1795907339,
+          212.83
+        ]
+      ]
+    },
+    "https://www.amazon.eg/dp/B0DG5ZF3DQ": {
+      "prices": [
+        [
+          1795907350,
+          186.0
+        ]
+      ]
+    },
+    "https://www.amazon.eg/dp/B0FW5JQB1F": {
+      "prices": [
+        [
+          1795907355,
+          144.0
+        ]
+      ]
+    },
+    "https://www.amazon.eg/dp/B0HKND4VW4": {
+      "prices": [
+        [
+          1795907361,
+          233.2
+        ]
+      ]
+    },
+    "https://www.amazon.eg/dp/B08G3HS7QD": {
+      "prices": [
+        [
+          1795907367,
+          158.0
+        ]
+      ]
+    },
+    "https://www.amazon.eg/dp/B09SGKBVFW": {
+      "prices": [
+        [
+          1795907372,
+          135.0
+        ]
+      ]
+    },
+    "https://www.amazon.eg/dp/B0DTTPK1WC": {
+      "prices": [
+        [
+          1795907378,
+          180.0
+        ]
+      ]
+    },
+    "https://www.noon.com/egypt-ar/Z96BD16E9E8A07A26F08AZ/p/": {
+      "prices": [
+        [
+          1795907443,
+          144.0
+        ]
+      ]
+    },
+    "https://www.noon.com/egypt-ar/N53088508A/p/": {
+      "prices": [
+        [
+          1795907481,
+          125.0
+        ]
+      ]
+    },
+    "https://www.noon.com/egypt-ar/ZF36C0F2386EA36C0FE7DZ/p/": {
+      "prices": [
+        [
+          1795907496,
+          309.0
+        ]
+      ]
+    },
+    "https://www.noon.com/egypt-ar/ZC8A25D0CC1003B633551Z/p/": {
+      "prices": [
+        [
+          1795907508,
+          866.0
+        ]
+      ]
+    },
+    "https://www.noon.com/egypt-ar/Z3BE8F145F3042536938EZ/p/": {
+      "prices": [
+        [
+          1795907523,
+          866.0
+        ]
+      ]
+    },
+    "https://www.noon.com/egypt-ar/Z18401F496D7015DF320DZ/p/": {
+      "prices": [
+        [
+          1795907537,
+          148.0
+        ]
+      ]
+    },
+    "https://www.amazon.eg/dp/B0G24L12NX": {
+      "prices": [
+        [
+          1795907844,
+          495.0
+        ]
+      ]
+    },
+    "https://www.noon.com/egypt-ar/Z2497112843F2D00AAD45Z/p/": {
+      "prices": [
+        [
+          1795907900,
+          298.0
+        ]
+      ]
+    },
+    "https://www.noon.com/egypt-ar/N12172603A/p/": {
+      "prices": [
+        [
+          1795907967,
+          94.0
+        ]
+      ]
+    },
+    "https://www.noon.com/egypt-ar/ZEF479CEEBC615594F0A7Z/p/": {
+      "prices": [
+        [
+          1795907980,
+          266.0
+        ]
+      ]
+    },
+    "https://www.noon.com/egypt-ar/ZBED8176BEA601A0CA37DZ/p/": {
+      "prices": [
+        [
+          1795907995,
+          258.0
+        ]
+      ]
+    },
+    "https://www.noon.com/egypt-ar/Z750E2165066823E11B31Z/p/": {
+      "prices": [
+        [
+          1795908009,
+          321.0
+        ]
+      ]
+    },
+    "https://www.noon.com/egypt-ar/Z106C5FA40605EC7D50E8Z/p/": {
+      "prices": [
+        [
+          1795908034,
+          221.0
+        ]
+      ]
+    },
+    "https://www.noon.com/egypt-ar/Z6F23A2CEB31F0709C909Z/p/": {
+      "prices": [
+        [
+          1795908048,
+          243.75
+        ]
+      ]
+    },
+    "https://www.noon.com/egypt-ar/ZD7D329E7D7E89DB88AD7Z/p/": {
+      "prices": [
+        [
+          1795908075,
+          117.0
+        ]
+      ]
+    },
+    "https://www.noon.com/egypt-ar/ZF502D6550759FAE945F7Z/p/": {
+      "prices": [
+        [
+          1795908091,
+          188.0
+        ]
+      ]
     }
   },
   "sent_timestamps": [
-    1795819297,
-    1795819804,
-    1795820579,
     1795823457,
     1795824334,
     1795825062,
@@ -1339,40 +1882,20 @@
     1795902588,
     1795903107,
     1795903112,
-    1795903665
+    1795903665,
+    1795905905,
+    1795905911,
+    1795905917,
+    1795906515,
+    1795906520,
+    1795907025,
+    1795907031,
+    1795907540,
+    1795907546,
+    1795908093
   ],
   "tiktok_slots_sent": [],
   "sent_today_meta": [
-    {
-      "ts": 1795819297,
-      "link": "https://www.noon.com/egypt-ar/ZF8C2FA01E681EDE91581Z/p/",
-      "name_ar": "حقيبة كروس بودي نسائية بتصميم مظروف، حقيبة كتف بسلسلة معدنية",
-      "price": 350.0,
-      "list_price": 1000.0,
-      "discount": 65.0,
-      "store": "Noon",
-      "v_score": 65.5
-    },
-    {
-      "ts": 1795819804,
-      "link": "https://www.noon.com/egypt-ar/Z11CB87136536209AE356Z/p/",
-      "name_ar": "عطر أروجيت بينك EDP 200 مللي",
-      "price": 2222.0,
-      "list_price": 3500.0,
-      "discount": 36.5,
-      "store": "Noon",
-      "v_score": 49.3
-    },
-    {
-      "ts": 1795820579,
-      "link": "https://www.amazon.eg/dp/B0FM2KWN3R",
-      "name_ar": "شنطة كروس صغيرة للنساء- شنطة مراسل حديثة من جلد صناعي بحزام قابل للتعديل — Looma Bags",
-      "price": 259.0,
-      "list_price": 299.0,
-      "discount": 13.4,
-      "store": "Amazon",
-      "v_score": 32.7
-    },
     {
       "ts": 1795823457,
       "link": "https://www.amazon.eg/dp/B0HKTCBH2S",
@@ -1682,10 +2205,110 @@
       "discount": 57.5,
       "store": "Noon",
       "v_score": 87.8
+    },
+    {
+      "ts": 1795905905,
+      "link": "https://www.noon.com/egypt-ar/Z29F4F20205DB6720BA31Z/p/",
+      "name_ar": "رو أفريكان مايا ليف ان كيرلي معززة للشعر باللون الأحمر 250 جم",
+      "price": 269.0,
+      "list_price": 1099.0,
+      "discount": 75.5,
+      "store": "Noon",
+      "v_score": 96.0
+    },
+    {
+      "ts": 1795905911,
+      "link": "https://www.noon.com/egypt-ar/ZFA492697332EA20DEA73Z/p/",
+      "name_ar": "غسول الوجه لتبييض البشرة بفيتامين سي من بيوتي سكين كير، 100 مل — Disaar",
+      "price": 122.15,
+      "list_price": 550.0,
+      "discount": 77.8,
+      "store": "Noon",
+      "v_score": 94.0
+    },
+    {
+      "ts": 1795905917,
+      "link": "https://www.noon.com/egypt-ar/ZFA1F808A8CF6D71E5811Z/p/",
+      "name_ar": "Infinity رذاذ واقي من الشمس 120 مل + جل Infinity Hydro Boost بعامل حماية من الشمس",
+      "price": 607.0,
+      "list_price": 1300.0,
+      "discount": 53.3,
+      "store": "Noon",
+      "v_score": 89.7
+    },
+    {
+      "ts": 1795906515,
+      "link": "https://www.noon.com/egypt-ar/Z832EFB5E36482BC9C762Z/p/",
+      "name_ar": "أحمر خدود من Might Cinema، درجة/موديل: 1357-205",
+      "price": 110.08,
+      "list_price": 300.0,
+      "discount": 63.3,
+      "store": "Noon",
+      "v_score": 86.7
+    },
+    {
+      "ts": 1795906520,
+      "link": "https://www.noon.com/egypt-ar/Z6A404BE9D8EB8CAFF24FZ/p/",
+      "name_ar": "كونسيلر روز بيري لايك ماجيك تغطية كاملة، درجة 02",
+      "price": 144.0,
+      "list_price": 299.0,
+      "discount": 51.8,
+      "store": "Noon",
+      "v_score": 80.9
+    },
+    {
+      "ts": 1795907025,
+      "link": "https://www.noon.com/egypt-ar/Z71A91A65D9A89BF2C12CZ/p/",
+      "name_ar": "بوباي كريم واقي من الشمس بعامل حماية 50- 50 جرام 1+1",
+      "price": 278.0,
+      "list_price": 1099.0,
+      "discount": 74.7,
+      "store": "Noon",
+      "v_score": 94.0
+    },
+    {
+      "ts": 1795907031,
+      "link": "https://www.noon.com/egypt-ar/ZCAC1EAC096EDA2F33093Z/p/",
+      "name_ar": "ماجيك ليب جلوس من روز جولد لترطيب الشفاه ولمسة وردية طبيعية درجة 04",
+      "price": 79.95,
+      "list_price": 180.0,
+      "discount": 55.6,
+      "store": "Noon",
+      "v_score": 70.8
+    },
+    {
+      "ts": 1795907540,
+      "link": "https://www.noon.com/egypt-ar/Z96BD16E9E8A07A26F08AZ/p/",
+      "name_ar": "جل واقي الشمس غير المرئي للعطلات 30 مل — Vacation",
+      "price": 144.0,
+      "list_price": 480.0,
+      "discount": 70.0,
+      "store": "Noon",
+      "v_score": 98.0
+    },
+    {
+      "ts": 1795907546,
+      "link": "https://www.noon.com/egypt-ar/ZC8A25D0CC1003B633551Z/p/",
+      "name_ar": "سيروم فائق الترطيب + فيتامين سي مرطب 50 مل + سيروم فيتامين سي — Natavis",
+      "price": 866.0,
+      "list_price": 2080.0,
+      "discount": 58.4,
+      "store": "Noon",
+      "v_score": 92.2
+    },
+    {
+      "ts": 1795908093,
+      "link": "https://www.noon.com/egypt-ar/N52424824A/p/",
+      "name_ar": "مقوي البصيلات — Raw African",
+      "price": 123.0,
+      "list_price": 306.0,
+      "discount": 59.8,
+      "store": "Noon",
+      "v_score": 92.9
     }
   ],
   "last_digest_date": "2026-11-28",
   "tg_update_offset": 0,
-  "prio_query_idx": 7,
+  "prio_query_idx": 0,
   "health_state": {}
 }
