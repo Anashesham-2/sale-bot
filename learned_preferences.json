@@ -330,7 +330,6 @@
     "Kajito"
   ],
   "queries": [
-    "موبايل سامسونج جالكسي Samsung",
     "سوكاني خلاط محمول Sokany",
     "غلاية سيف تاتش تانك",
     "مسحوق بروتين معزول Yava Labs",
@@ -409,7 +408,8 @@
     "طابعة الكل واحد Brother",
     "يوجرين مللي أمبير يو جرين",
     "طقم شورت بوكسر Cottonil",
-    "ماكينة حلاقة بشاشة VGR"
+    "ماكينة حلاقة بشاشة VGR",
+    "فرن مايكرو أوريمو Oraimo"
   ],
   "channels": [
     "epichardware",
@@ -418,9 +418,6 @@
     "yo_ayman"
   ],
   "seen_posts": [
-    "Yo_Ayman/17208",
-    "Yo_Ayman/17207",
-    "Yo_Ayman/17206",
     "epichardware/5474",
     "epichardware/5471",
     "Sal7lyEgypt/41373",
@@ -817,7 +814,10 @@
     "Sal7lyEgypt/41587",
     "Sal7lyEgypt/41586",
     "Sal7lyEgypt/41585",
-    "epichardware/5606"
+    "epichardware/5606",
+    "epichardware/5607",
+    "Sal7lyEgypt/41588",
+    "Sal7lyEgypt/41589"
   ],
   "last_digest_date": "",
   "health_state": {
