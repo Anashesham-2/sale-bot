@@ -327,10 +327,12 @@
     "EZI",
     "Infinity",
     "Brother",
-    "Kajito"
+    "Kajito",
+    "Nuvira Pro",
+    "MT Best BUY",
+    "Versuni"
   ],
   "queries": [
-    "ساوند كور سماعات",
     "مزيل عرق برائحة Vacation",
     "لدنيو مشترك كهربائي اي دينو",
     "موزع HDMI USB يوجرين",
@@ -409,7 +411,8 @@
     "Extra Sticky Lint Generic",
     "مكواة بخار عمودية Home.",
     "مفرمة ميانتا وات مينتا",
-    "باور بانك جويروم جوي روم"
+    "باور بانك جويروم جوي روم",
+    "أواني طهي الجرانيت، Nuvira Pro"
   ],
   "channels": [
     "epichardware",
@@ -418,29 +421,6 @@
     "yo_ayman"
   ],
   "seen_posts": [
-    "Sal7lyEgypt/41417",
-    "Sal7lyEgypt/41416",
-    "Sal7lyEgypt/41415",
-    "Yo_Ayman/17232",
-    "Yo_Ayman/17231",
-    "epichardware/5491",
-    "Sal7lyEgypt/41419",
-    "Yo_Ayman/17233",
-    "epichardware/5493",
-    "Sal7lyEgypt/41422",
-    "Sal7lyEgypt/41421",
-    "Sal7lyEgypt/41420",
-    "epichardware/5495",
-    "Sal7lyEgypt/41426",
-    "Sal7lyEgypt/41425",
-    "Sal7lyEgypt/41424",
-    "Sal7lyEgypt/41423",
-    "epichardware/5496",
-    "Sal7lyEgypt/41427",
-    "Yo_Ayman/17235",
-    "Yo_Ayman/17234",
-    "epichardware/5498",
-    "Sal7lyEgypt/41429",
     "Sal7lyEgypt/41428",
     "Yo_Ayman/17236",
     "epichardware/5504",
@@ -817,7 +797,30 @@
     "epichardware/5622",
     "Sal7lyEgypt/41630",
     "Yo_Ayman/17332",
-    "epichardware/5623"
+    "epichardware/5623",
+    "Sal7lyEgypt/41631",
+    "epichardware/5625",
+    "epichardware/5624",
+    "Sal7lyEgypt/41634",
+    "Sal7lyEgypt/41633",
+    "Sal7lyEgypt/41632",
+    "Yo_Ayman/17338",
+    "Yo_Ayman/17337",
+    "Yo_Ayman/17336",
+    "Yo_Ayman/17335",
+    "Yo_Ayman/17334",
+    "Yo_Ayman/17333",
+    "epichardware/5629",
+    "epichardware/5628",
+    "epichardware/5627",
+    "epichardware/5626",
+    "Sal7lyEgypt/41638",
+    "Sal7lyEgypt/41637",
+    "Sal7lyEgypt/41636",
+    "Sal7lyEgypt/41635",
+    "Yo_Ayman/17341",
+    "Yo_Ayman/17340",
+    "Yo_Ayman/17339"
   ],
   "last_digest_date": "",
   "health_state": {
@@ -825,7 +828,7 @@
       "noon_block": 1795967179
     },
     "amz_zero_streak": 0,
-    "noon_zero_streak": 4,
-    "active_alert": true
+    "noon_zero_streak": 0,
+    "active_alert": false
   }
 }
