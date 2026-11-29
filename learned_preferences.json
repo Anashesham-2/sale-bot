@@ -333,8 +333,6 @@
     "Versuni"
   ],
   "queries": [
-    "طقم أواني طهي تروفال",
-    "طقم سمارت زينوكس Zinox",
     "شاحن سريع C38 G-Power",
     "شاحن ويوو بمنفذ",
     "مزيل عرق رول نيفيا",
@@ -412,7 +410,9 @@
     "أواني طهي الجرانيت، Nuvira Pro",
     "مثقاب كهربائي لاسلكي APT",
     "طقم جرانيت مكون Top Chef",
-    "حلوى جيلاتينية متعددة ليميتليس"
+    "حلوى جيلاتينية متعددة ليميتليس",
+    "ابل آيفون جيجابايت",
+    "ماوس ألعاب لاسلكي ريزر"
   ],
   "channels": [
     "epichardware",
@@ -421,18 +421,6 @@
     "yo_ayman"
   ],
   "seen_posts": [
-    "Sal7lyEgypt/41467",
-    "Sal7lyEgypt/41466",
-    "Yo_Ayman/17251",
-    "epichardware/5516",
-    "epichardware/5515",
-    "Sal7lyEgypt/41470",
-    "Sal7lyEgypt/41469",
-    "Yo_Ayman/17254",
-    "Yo_Ayman/17253",
-    "Yo_Ayman/17252",
-    "epichardware/5517",
-    "Sal7lyEgypt/41472",
     "Sal7lyEgypt/41471",
     "Yo_Ayman/17257",
     "Yo_Ayman/17256",
@@ -820,7 +808,19 @@
     "epichardware/5649",
     "epichardware/5647",
     "epichardware/5652",
-    "epichardware/5651"
+    "epichardware/5651",
+    "epichardware/5654",
+    "Sal7lyEgypt/41671",
+    "Yo_Ayman/17358",
+    "Yo_Ayman/17357",
+    "Sal7lyEgypt/41673",
+    "Sal7lyEgypt/41672",
+    "Yo_Ayman/17359",
+    "epichardware/5661",
+    "epichardware/5657",
+    "Sal7lyEgypt/41675",
+    "Sal7lyEgypt/41674",
+    "Yo_Ayman/17360"
   ],
   "last_digest_date": "2026-11-29",
   "health_state": {
@@ -828,7 +828,7 @@
       "noon_block": 1795967179
     },
     "amz_zero_streak": 0,
-    "noon_zero_streak": 11,
+    "noon_zero_streak": 0,
     "active_alert": false
   }
 }
