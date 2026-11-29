@@ -223,6 +223,7 @@ https://www.amazon.eg/dp/B07FZYXZ3Z
 https://www.amazon.eg/dp/B07FZZB7HF
 https://www.amazon.eg/dp/B07G2MMY79
 https://www.amazon.eg/dp/B07G2THZBJ
+https://www.amazon.eg/dp/B07G7D8W3X
 https://www.amazon.eg/dp/B07G897WJB
 https://www.amazon.eg/dp/B07G8CMZLD
 https://www.amazon.eg/dp/B07G94T7HQ
@@ -1839,6 +1840,7 @@ https://www.amazon.eg/dp/B0D9FZS96W
 https://www.amazon.eg/dp/B0D9H25LFY
 https://www.amazon.eg/dp/B0D9H46FRY
 https://www.amazon.eg/dp/B0D9HM1BGS
+https://www.amazon.eg/dp/B0D9HMG8G6
 https://www.amazon.eg/dp/B0D9HMY832
 https://www.amazon.eg/dp/B0D9K8JCN5
 https://www.amazon.eg/dp/B0D9NPDLG3
@@ -2792,6 +2794,8 @@ https://www.amazon.eg/dp/B0FZTZZ9KK
 https://www.amazon.eg/dp/B0FZV38WLZ
 https://www.amazon.eg/dp/B0FZV4BRMD
 https://www.amazon.eg/dp/B0FZV73D59
+https://www.amazon.eg/dp/B0FZV8QYYW
+https://www.amazon.eg/dp/B0FZV9BKJJ
 https://www.amazon.eg/dp/B0FZW3Z55X
 https://www.amazon.eg/dp/B0FZWBQL82
 https://www.amazon.eg/dp/B0G13H6Y1X

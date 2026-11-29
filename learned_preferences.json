@@ -421,23 +421,6 @@
     "yo_ayman"
   ],
   "seen_posts": [
-    "Yo_Ayman/17242",
-    "Yo_Ayman/17241",
-    "Yo_Ayman/17240",
-    "Yo_Ayman/17239",
-    "Yo_Ayman/17238",
-    "Yo_Ayman/17237",
-    "epichardware/5507",
-    "epichardware/5505",
-    "Sal7lyEgypt/41447",
-    "Sal7lyEgypt/41446",
-    "Sal7lyEgypt/41445",
-    "Sal7lyEgypt/41444",
-    "Sal7lyEgypt/41443",
-    "Sal7lyEgypt/41442",
-    "Sal7lyEgypt/41441",
-    "Sal7lyEgypt/41450",
-    "Sal7lyEgypt/41449",
     "Sal7lyEgypt/41448",
     "epichardware/5509",
     "epichardware/5508",
@@ -820,15 +803,32 @@
     "Sal7lyEgypt/41644",
     "Sal7lyEgypt/41643",
     "Sal7lyEgypt/41642",
-    "Yo_Ayman/17346"
+    "Yo_Ayman/17346",
+    "epichardware/5637",
+    "epichardware/5634",
+    "Sal7lyEgypt/41649",
+    "Sal7lyEgypt/41648",
+    "Sal7lyEgypt/41647",
+    "Yo_Ayman/17348",
+    "Yo_Ayman/17347",
+    "epichardware/5639",
+    "Sal7lyEgypt/41652",
+    "Sal7lyEgypt/41651",
+    "Sal7lyEgypt/41650",
+    "Yo_Ayman/17350",
+    "Yo_Ayman/17349",
+    "epichardware/5640",
+    "Sal7lyEgypt/41655",
+    "Sal7lyEgypt/41654",
+    "Sal7lyEgypt/41653"
   ],
   "last_digest_date": "",
   "health_state": {
     "last_alert_ts": {
       "noon_block": 1795967179
     },
-    "amz_zero_streak": 1,
-    "noon_zero_streak": 1,
+    "amz_zero_streak": 0,
+    "noon_zero_streak": 4,
     "active_alert": false
   }
 }
