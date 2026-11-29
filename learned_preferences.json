@@ -330,7 +330,6 @@
     "Kajito"
   ],
   "queries": [
-    "فلاش ميموري كينغستون Kingston",
     "موبايل سامسونج جالكسي Samsung",
     "سوكاني خلاط محمول Sokany",
     "غلاية سيف تاتش تانك",
@@ -409,7 +408,8 @@
     "بانك طاقة أنكر",
     "طابعة الكل واحد Brother",
     "يوجرين مللي أمبير يو جرين",
-    "طقم شورت بوكسر Cottonil"
+    "طقم شورت بوكسر Cottonil",
+    "ماكينة حلاقة بشاشة VGR"
   ],
   "channels": [
     "epichardware",
@@ -418,9 +418,6 @@
     "yo_ayman"
   ],
   "seen_posts": [
-    "epichardware/5469",
-    "epichardware/5468",
-    "epichardware/5467",
     "Sal7lyEgypt/41371",
     "Sal7lyEgypt/41370",
     "Sal7lyEgypt/41369",
@@ -817,12 +814,15 @@
     "Sal7lyEgypt/41578",
     "Sal7lyEgypt/41577",
     "epichardware/5594",
-    "epichardware/5592"
+    "epichardware/5592",
+    "Sal7lyEgypt/41582",
+    "Sal7lyEgypt/41581",
+    "epichardware/5597"
   ],
   "last_digest_date": "",
   "health_state": {
     "last_alert_ts": {},
-    "amz_zero_streak": 1,
+    "amz_zero_streak": 0,
     "noon_zero_streak": 0
   }
 }
