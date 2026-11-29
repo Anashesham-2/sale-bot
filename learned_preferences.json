@@ -333,8 +333,6 @@
     "Versuni"
   ],
   "queries": [
-    "مزيل عرق برائحة Vacation",
-    "لدنيو مشترك كهربائي اي دينو",
     "موزع HDMI USB يوجرين",
     "طقم أواني طهي تروفال",
     "طقم سمارت زينوكس Zinox",
@@ -412,7 +410,9 @@
     "مكواة بخار عمودية Home.",
     "مفرمة ميانتا وات مينتا",
     "باور بانك جويروم جوي روم",
-    "أواني طهي الجرانيت، Nuvira Pro"
+    "أواني طهي الجرانيت، Nuvira Pro",
+    "مثقاب كهربائي لاسلكي APT",
+    "طقم جرانيت مكون Top Chef"
   ],
   "channels": [
     "epichardware",
@@ -421,23 +421,6 @@
     "yo_ayman"
   ],
   "seen_posts": [
-    "Sal7lyEgypt/41428",
-    "Yo_Ayman/17236",
-    "epichardware/5504",
-    "epichardware/5501",
-    "epichardware/5500",
-    "Sal7lyEgypt/41440",
-    "Sal7lyEgypt/41439",
-    "Sal7lyEgypt/41438",
-    "Sal7lyEgypt/41437",
-    "Sal7lyEgypt/41436",
-    "Sal7lyEgypt/41435",
-    "Sal7lyEgypt/41434",
-    "Sal7lyEgypt/41433",
-    "Sal7lyEgypt/41432",
-    "Sal7lyEgypt/41431",
-    "Yo_Ayman/17244",
-    "Yo_Ayman/17243",
     "Yo_Ayman/17242",
     "Yo_Ayman/17241",
     "Yo_Ayman/17240",
@@ -820,15 +803,32 @@
     "Sal7lyEgypt/41635",
     "Yo_Ayman/17341",
     "Yo_Ayman/17340",
-    "Yo_Ayman/17339"
+    "Yo_Ayman/17339",
+    "epichardware/5632",
+    "epichardware/5631",
+    "epichardware/5630",
+    "Sal7lyEgypt/41641",
+    "Sal7lyEgypt/41640",
+    "Sal7lyEgypt/41639",
+    "Yo_Ayman/17345",
+    "Yo_Ayman/17344",
+    "Yo_Ayman/17343",
+    "Yo_Ayman/17342",
+    "epichardware/5633",
+    "Sal7lyEgypt/41646",
+    "Sal7lyEgypt/41645",
+    "Sal7lyEgypt/41644",
+    "Sal7lyEgypt/41643",
+    "Sal7lyEgypt/41642",
+    "Yo_Ayman/17346"
   ],
   "last_digest_date": "",
   "health_state": {
     "last_alert_ts": {
       "noon_block": 1795967179
     },
-    "amz_zero_streak": 0,
-    "noon_zero_streak": 0,
+    "amz_zero_streak": 1,
+    "noon_zero_streak": 1,
     "active_alert": false
   }
 }
