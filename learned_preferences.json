@@ -330,7 +330,6 @@
     "Kajito"
   ],
   "queries": [
-    "غلاية سيف تاتش تانك",
     "مسحوق بروتين معزول Yava Labs",
     "واي بروتين ريد RED REX",
     "طقم شورت بوكسر قطونيل",
@@ -409,7 +408,8 @@
     "طقم شورت بوكسر Cottonil",
     "ماكينة حلاقة بشاشة VGR",
     "فرن مايكرو أوريمو Oraimo",
-    "حذاء رياضي كورت اديداس"
+    "حذاء رياضي كورت اديداس",
+    "Extra Sticky Lint Generic"
   ],
   "channels": [
     "epichardware",
@@ -418,18 +418,6 @@
     "yo_ayman"
   ],
   "seen_posts": [
-    "epichardware/5475",
-    "Sal7lyEgypt/41376",
-    "Sal7lyEgypt/41375",
-    "Sal7lyEgypt/41374",
-    "Yo_Ayman/17212",
-    "epichardware/5476",
-    "Sal7lyEgypt/41378",
-    "Sal7lyEgypt/41377",
-    "Yo_Ayman/17213",
-    "epichardware/5480",
-    "epichardware/5478",
-    "Sal7lyEgypt/41382",
     "Sal7lyEgypt/41381",
     "Sal7lyEgypt/41380",
     "Sal7lyEgypt/41379",
@@ -817,7 +805,19 @@
     "epichardware/5608",
     "Sal7lyEgypt/41591",
     "Sal7lyEgypt/41592",
-    "Sal7lyEgypt/41593"
+    "Sal7lyEgypt/41593",
+    "Sal7lyEgypt/41594",
+    "Sal7lyEgypt/41595",
+    "Yo_Ayman/17313",
+    "Yo_Ayman/17312",
+    "Sal7lyEgypt/41597",
+    "Sal7lyEgypt/41596",
+    "Yo_Ayman/17314",
+    "epichardware/5610",
+    "Sal7lyEgypt/41601",
+    "Sal7lyEgypt/41600",
+    "Sal7lyEgypt/41599",
+    "Sal7lyEgypt/41598"
   ],
   "last_digest_date": "",
   "health_state": {
@@ -825,7 +825,7 @@
       "noon_block": 1795938502
     },
     "amz_zero_streak": 0,
-    "noon_zero_streak": 8,
+    "noon_zero_streak": 12,
     "active_alert": true
   }
 }
