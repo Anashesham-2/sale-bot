@@ -421,7 +421,6 @@
     "yo_ayman"
   ],
   "seen_posts": [
-    "epichardware/5529",
     "Sal7lyEgypt/41492",
     "Sal7lyEgypt/41491",
     "Sal7lyEgypt/41490",
@@ -820,14 +819,15 @@
     "Sal7lyEgypt/41694",
     "epichardware/5673",
     "Sal7lyEgypt/41695",
-    "Sal7lyEgypt/41696"
+    "Sal7lyEgypt/41696",
+    "Sal7lyEgypt/41697"
   ],
   "last_digest_date": "2026-11-29",
   "health_state": {
     "last_alert_ts": {
       "noon_block": 1795967179
     },
-    "amz_zero_streak": 0,
+    "amz_zero_streak": 1,
     "noon_zero_streak": 0,
     "active_alert": false
   }
