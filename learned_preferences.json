@@ -334,10 +334,6 @@
     "Moneta"
   ],
   "queries": [
-    "كيبورد العاب صغيرة ريزر",
-    "موبايل انفينكس Hot انفينيكس",
-    "سماعة الاذن سلكي Razer",
-    "موبايل انفينيكس ثنائي",
     "سوكاني غلاية كهربائية",
     "فريش غسالة تحميل Fresh",
     "موبايل جالاكسي S26 سامسونج",
@@ -413,7 +409,11 @@
     "مكيف هواء شارب",
     "مونيتا مقلاة تحميص",
     "مسحوق غسيل برايت Oxi",
-    "باور بانك محمول Joyroom"
+    "باور بانك محمول Joyroom",
+    "فريزر تشيست فريش Fresh",
+    "فريش غسالة صحون Fresh",
+    "زينوكس طقم مشكل Zinox",
+    "بنك طاقة Blade بيسوس"
   ],
   "channels": [
     "epichardware",
@@ -422,26 +422,6 @@
     "yo_ayman"
   ],
   "seen_posts": [
-    "Sal7lyEgypt/41547",
-    "Sal7lyEgypt/41546",
-    "Sal7lyEgypt/41545",
-    "Sal7lyEgypt/41544",
-    "Yo_Ayman/17296",
-    "Yo_Ayman/17295",
-    "Yo_Ayman/17294",
-    "Yo_Ayman/17293",
-    "Yo_Ayman/17292",
-    "epichardware/5554",
-    "Sal7lyEgypt/41552",
-    "Sal7lyEgypt/41551",
-    "Sal7lyEgypt/41550",
-    "Yo_Ayman/17299",
-    "Yo_Ayman/17298",
-    "Yo_Ayman/17297",
-    "epichardware/5556",
-    "Sal7lyEgypt/41555",
-    "Sal7lyEgypt/41554",
-    "Sal7lyEgypt/41553",
     "Yo_Ayman/17300",
     "Sal7lyEgypt/41557",
     "Sal7lyEgypt/41556",
@@ -821,15 +801,35 @@
     "Sal7lyEgypt/41749",
     "Sal7lyEgypt/41748",
     "Yo_Ayman/17394",
-    "Yo_Ayman/17393"
+    "Yo_Ayman/17393",
+    "epichardware/5704",
+    "epichardware/5702",
+    "Sal7lyEgypt/41753",
+    "Sal7lyEgypt/41752",
+    "Yo_Ayman/17399",
+    "Yo_Ayman/17398",
+    "Yo_Ayman/17397",
+    "Yo_Ayman/17396",
+    "Yo_Ayman/17395",
+    "epichardware/5706",
+    "epichardware/5705",
+    "Sal7lyEgypt/41756",
+    "Sal7lyEgypt/41754",
+    "Yo_Ayman/17400",
+    "epichardware/5708",
+    "Sal7lyEgypt/41759",
+    "Sal7lyEgypt/41758",
+    "Sal7lyEgypt/41757",
+    "Yo_Ayman/17402",
+    "Yo_Ayman/17401"
   ],
-  "last_digest_date": "2026-11-29",
+  "last_digest_date": "2026-11-30",
   "health_state": {
     "last_alert_ts": {
       "noon_block": 1796054602
     },
     "amz_zero_streak": 0,
-    "noon_zero_streak": 15,
-    "active_alert": true
+    "noon_zero_streak": 0,
+    "active_alert": false
   }
 }
