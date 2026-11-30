@@ -334,8 +334,6 @@
     "Moneta"
   ],
   "queries": [
-    "موبايل جالاكسي S26 سامسونج",
-    "شاومي ريدمي نوت",
     "قلاية تعمل بدون Tornado",
     "موبايل ذكي سامسونج",
     "Redragon P035 Meteor ريدراجون",
@@ -413,7 +411,9 @@
     "زينوكس طقم مشكل Zinox",
     "بنك طاقة Blade بيسوس",
     "لوحة مفاتيح الألعاب ريدراجون",
-    "مكيف سبليت X30CEE Tornado"
+    "مكيف سبليت X30CEE Tornado",
+    "يوجرين PB532 باور UGREEN",
+    "كابل أنكر بطول Anker"
   ],
   "channels": [
     "epichardware",
@@ -422,15 +422,6 @@
     "yo_ayman"
   ],
   "seen_posts": [
-    "epichardware/5560",
-    "Sal7lyEgypt/41566",
-    "Yo_Ayman/17304",
-    "epichardware/5564",
-    "Sal7lyEgypt/41569",
-    "Sal7lyEgypt/41568",
-    "Sal7lyEgypt/41567",
-    "epichardware/5566",
-    "epichardware/5565",
     "Sal7lyEgypt/41570",
     "epichardware/5567",
     "Sal7lyEgypt/41571",
@@ -821,7 +812,16 @@
     "Sal7lyEgypt/41771",
     "Sal7lyEgypt/41769",
     "Sal7lyEgypt/41768",
-    "Yo_Ayman/17406"
+    "Yo_Ayman/17406",
+    "epichardware/5721",
+    "Sal7lyEgypt/41774",
+    "Sal7lyEgypt/41773",
+    "Sal7lyEgypt/41772",
+    "epichardware/5722",
+    "Sal7lyEgypt/41775",
+    "Sal7lyEgypt/41776",
+    "Yo_Ayman/17408",
+    "Yo_Ayman/17407"
   ],
   "last_digest_date": "2026-11-30",
   "health_state": {
