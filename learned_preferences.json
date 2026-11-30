@@ -334,8 +334,6 @@
     "Moneta"
   ],
   "queries": [
-    "سوكاني غلاية كهربائية",
-    "فريش غسالة تحميل Fresh",
     "موبايل جالاكسي S26 سامسونج",
     "شاومي ريدمي نوت",
     "قلاية تعمل بدون Tornado",
@@ -413,7 +411,9 @@
     "فريزر تشيست فريش Fresh",
     "فريش غسالة صحون Fresh",
     "زينوكس طقم مشكل Zinox",
-    "بنك طاقة Blade بيسوس"
+    "بنك طاقة Blade بيسوس",
+    "لوحة مفاتيح الألعاب ريدراجون",
+    "مكيف سبليت X30CEE Tornado"
   ],
   "channels": [
     "epichardware",
@@ -422,23 +422,6 @@
     "yo_ayman"
   ],
   "seen_posts": [
-    "Yo_Ayman/17300",
-    "Sal7lyEgypt/41557",
-    "Sal7lyEgypt/41556",
-    "Yo_Ayman/17301",
-    "Sal7lyEgypt/41561",
-    "Sal7lyEgypt/41560",
-    "Sal7lyEgypt/41559",
-    "Sal7lyEgypt/41558",
-    "epichardware/5558",
-    "epichardware/5559",
-    "Sal7lyEgypt/41563",
-    "Sal7lyEgypt/41562",
-    "Sal7lyEgypt/41565",
-    "Sal7lyEgypt/41564",
-    "Yo_Ayman/17303",
-    "Yo_Ayman/17302",
-    "epichardware/5563",
     "epichardware/5560",
     "Sal7lyEgypt/41566",
     "Yo_Ayman/17304",
@@ -821,7 +804,24 @@
     "Sal7lyEgypt/41758",
     "Sal7lyEgypt/41757",
     "Yo_Ayman/17402",
-    "Yo_Ayman/17401"
+    "Yo_Ayman/17401",
+    "Sal7lyEgypt/41764",
+    "Sal7lyEgypt/41763",
+    "Sal7lyEgypt/41762",
+    "Sal7lyEgypt/41761",
+    "Sal7lyEgypt/41760",
+    "Yo_Ayman/17404",
+    "Yo_Ayman/17403",
+    "epichardware/5718",
+    "Sal7lyEgypt/41767",
+    "Sal7lyEgypt/41766",
+    "Sal7lyEgypt/41765",
+    "Yo_Ayman/17405",
+    "epichardware/5720",
+    "Sal7lyEgypt/41771",
+    "Sal7lyEgypt/41769",
+    "Sal7lyEgypt/41768",
+    "Yo_Ayman/17406"
   ],
   "last_digest_date": "2026-11-30",
   "health_state": {
