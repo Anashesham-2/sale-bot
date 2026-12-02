@@ -424,9 +424,6 @@
     "yo_ayman"
   ],
   "seen_posts": [
-    "Sal7lyEgypt/41629",
-    "Yo_Ayman/17330",
-    "Yo_Ayman/17331",
     "epichardware/5622",
     "Sal7lyEgypt/41630",
     "Yo_Ayman/17332",
@@ -823,9 +820,12 @@
     "Sal7lyEgypt/41842",
     "Yo_Ayman/17444",
     "Sal7lyEgypt/41843",
-    "Yo_Ayman/17445"
+    "Yo_Ayman/17445",
+    "Sal7lyEgypt/41844",
+    "Sal7lyEgypt/41845",
+    "Sal7lyEgypt/41846"
   ],
-  "last_digest_date": "2026-12-01",
+  "last_digest_date": "2026-12-02",
   "health_state": {
     "last_alert_ts": {
       "noon_block": 1796054602
