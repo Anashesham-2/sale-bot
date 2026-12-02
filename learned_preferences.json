@@ -332,10 +332,10 @@
     "MT Best BUY",
     "Versuni",
     "Moneta",
-    "Penguin"
+    "Penguin",
+    "Al-Yemeni"
   ],
   "queries": [
-    "تلفزيون طراز عالي شاومي",
     "أقراص فيتامينات ومغنيسيوم سينتروم",
     "تلفزيون ذكي بوصة هاير",
     "فرن كهربائي هوم HOME",
@@ -414,7 +414,8 @@
     "سماعات أذن أساسية Xiaomi",
     "ابل اير تاج، Apple",
     "فريزر صندوقي بنغوين Penguin",
-    "سماعات اذن سبيس اورايمو"
+    "سماعات اذن سبيس اورايمو",
+    "قهوة اليمني مسحوق Al-Yemeni"
   ],
   "channels": [
     "epichardware",
@@ -423,8 +424,6 @@
     "yo_ayman"
   ],
   "seen_posts": [
-    "Sal7lyEgypt/41617",
-    "Yo_Ayman/17322",
     "epichardware/5613",
     "Sal7lyEgypt/41619",
     "Sal7lyEgypt/41618",
@@ -822,7 +821,9 @@
     "Yo_Ayman/17437",
     "Yo_Ayman/17436",
     "Sal7lyEgypt/41828",
-    "Sal7lyEgypt/41829"
+    "Sal7lyEgypt/41829",
+    "epichardware/5732",
+    "Sal7lyEgypt/41830"
   ],
   "last_digest_date": "2026-12-01",
   "health_state": {
