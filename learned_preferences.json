@@ -424,9 +424,6 @@
     "yo_ayman"
   ],
   "seen_posts": [
-    "Yo_Ayman/17344",
-    "Yo_Ayman/17343",
-    "Yo_Ayman/17342",
     "epichardware/5633",
     "Sal7lyEgypt/41646",
     "Sal7lyEgypt/41645",
@@ -823,7 +820,10 @@
     "Yo_Ayman/17457",
     "epichardware/5739",
     "Yo_Ayman/17458",
-    "epichardware/5740"
+    "epichardware/5740",
+    "Sal7lyEgypt/41862",
+    "Yo_Ayman/17459",
+    "Yo_Ayman/17460"
   ],
   "last_digest_date": "2026-12-02",
   "health_state": {
@@ -831,8 +831,8 @@
       "noon_block": 1796054602,
       "amz_block": 1796316507
     },
-    "amz_zero_streak": 3,
+    "amz_zero_streak": 0,
     "noon_zero_streak": 0,
-    "active_alert": true
+    "active_alert": false
   }
 }
