@@ -830,7 +830,7 @@
     "last_alert_ts": {
       "noon_block": 1796054602
     },
-    "amz_zero_streak": 0,
+    "amz_zero_streak": 1,
     "noon_zero_streak": 0,
     "active_alert": false
   }
