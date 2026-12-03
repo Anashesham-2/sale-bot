@@ -336,9 +336,6 @@
     "Al-Yemeni"
   ],
   "queries": [
-    "هارد SSD محمول SANDISK",
-    "موبايل آيفون برو Apple",
-    "غلاية بلاستيكية، سعة Fresh",
     "مزيل عرق نانو NANO TREAT",
     "مروحة فريش ستاند",
     "رالي بار لوجيتيك،",
@@ -415,7 +412,10 @@
     "ايسر لابتوب العاب Acer",
     "مكمل غذائي متعدد Centrum",
     "حذاء رياضي لايت adidas",
-    "قلاية هوائية وات Tornado"
+    "قلاية هوائية وات Tornado",
+    "مذربورد برو B760M MSI",
+    "ريزر ماوس العاب Razer",
+    "جهاز تكييف اتش Carrier"
   ],
   "channels": [
     "epichardware",
@@ -424,16 +424,6 @@
     "yo_ayman"
   ],
   "seen_posts": [
-    "Sal7lyEgypt/41656",
-    "Yo_Ayman/17354",
-    "Yo_Ayman/17353",
-    "Yo_Ayman/17352",
-    "Yo_Ayman/17351",
-    "epichardware/5645",
-    "epichardware/5644",
-    "Sal7lyEgypt/41665",
-    "Sal7lyEgypt/41664",
-    "Sal7lyEgypt/41663",
     "Sal7lyEgypt/41662",
     "Yo_Ayman/17356",
     "Yo_Ayman/17355",
@@ -823,7 +813,17 @@
     "Yo_Ayman/17478",
     "Yo_Ayman/17479",
     "Sal7lyEgypt/41873",
-    "Yo_Ayman/17480"
+    "Yo_Ayman/17480",
+    "Sal7lyEgypt/41875",
+    "Sal7lyEgypt/41874",
+    "Yo_Ayman/17481",
+    "Yo_Ayman/17483",
+    "Yo_Ayman/17482",
+    "epichardware/5743",
+    "epichardware/5742",
+    "epichardware/5741",
+    "Yo_Ayman/17484",
+    "Yo_Ayman/17485"
   ],
   "last_digest_date": "2026-12-03",
   "health_state": {
@@ -831,7 +831,7 @@
       "noon_block": 1796054602,
       "amz_block": 1796316507
     },
-    "amz_zero_streak": 0,
+    "amz_zero_streak": 1,
     "noon_zero_streak": 0,
     "active_alert": false
   }
