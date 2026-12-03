@@ -336,8 +336,6 @@
     "Al-Yemeni"
   ],
   "queries": [
-    "فرن كهربائي هوم HOME",
-    "سكوتر دفع بتعليق Hikole",
     "هارد SSD محمول SANDISK",
     "موبايل آيفون برو Apple",
     "غلاية بلاستيكية، سعة Fresh",
@@ -415,7 +413,9 @@
     "سماعات اذن سبيس اورايمو",
     "قهوة اليمني مسحوق Al-Yemeni",
     "ايسر لابتوب العاب Acer",
-    "مكمل غذائي متعدد Centrum"
+    "مكمل غذائي متعدد Centrum",
+    "حذاء رياضي لايت adidas",
+    "قلاية هوائية وات Tornado"
   ],
   "channels": [
     "epichardware",
@@ -424,14 +424,6 @@
     "yo_ayman"
   ],
   "seen_posts": [
-    "Sal7lyEgypt/41638",
-    "Sal7lyEgypt/41637",
-    "Sal7lyEgypt/41636",
-    "Sal7lyEgypt/41635",
-    "Yo_Ayman/17341",
-    "Yo_Ayman/17340",
-    "Yo_Ayman/17339",
-    "epichardware/5632",
     "epichardware/5631",
     "epichardware/5630",
     "Sal7lyEgypt/41641",
@@ -823,7 +815,15 @@
     "Sal7lyEgypt/41856",
     "Sal7lyEgypt/41855",
     "Sal7lyEgypt/41857",
-    "Yo_Ayman/17452"
+    "Yo_Ayman/17452",
+    "epichardware/5738",
+    "epichardware/5737",
+    "Sal7lyEgypt/41860",
+    "Sal7lyEgypt/41859",
+    "Sal7lyEgypt/41858",
+    "Yo_Ayman/17453",
+    "Sal7lyEgypt/41861",
+    "Yo_Ayman/17454"
   ],
   "last_digest_date": "2026-12-02",
   "health_state": {
