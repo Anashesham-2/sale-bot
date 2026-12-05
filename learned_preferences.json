@@ -829,7 +829,7 @@
   "health_state": {
     "last_alert_ts": {
       "noon_block": 1796366422,
-      "amz_block": 1796316507
+      "amz_block": 1796481864
     },
     "amz_zero_streak": 0,
     "noon_zero_streak": 0,
