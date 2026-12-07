@@ -1737,6 +1737,7 @@ https://www.amazon.eg/dp/B0CYTCDYGT
 https://www.amazon.eg/dp/B0CYTCJ3WQ
 https://www.amazon.eg/dp/B0CYTCVYLL
 https://www.amazon.eg/dp/B0CYTCX27B
+https://www.amazon.eg/dp/B0CYTCZZGN
 https://www.amazon.eg/dp/B0CYTD3NZK
 https://www.amazon.eg/dp/B0CYTD5B37
 https://www.amazon.eg/dp/B0CYTDBLD1
@@ -3544,6 +3545,7 @@ https://www.amazon.eg/dp/B0HKZF2VN7
 https://www.amazon.eg/dp/B0HKZF3RK7
 https://www.amazon.eg/dp/B0HKZM1LZB
 https://www.amazon.eg/dp/B0HKZM7L1B
+https://www.amazon.eg/dp/B0HL5ZC9MC
 https://www.amazon.eg/dp/B0HL6D3S2H
 https://www.amazon.eg/dp/B0HL7KVWCZ
 https://www.amazon.eg/dp/B0HLDTLC6K
