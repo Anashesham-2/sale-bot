@@ -2769,6 +2769,7 @@ https://www.amazon.eg/dp/B0FN7DVRBG
 https://www.amazon.eg/dp/B0FN7G8P4D
 https://www.amazon.eg/dp/B0FN7WNLCC
 https://www.amazon.eg/dp/B0FN7XC2J7
+https://www.amazon.eg/dp/B0FN9HWDS6
 https://www.amazon.eg/dp/B0FNCYRVZ4
 https://www.amazon.eg/dp/B0FNCZKDS2
 https://www.amazon.eg/dp/B0FND1XJCN
@@ -3164,6 +3165,7 @@ https://www.amazon.eg/dp/B0GS9H4VVM
 https://www.amazon.eg/dp/B0GSBNXNSM
 https://www.amazon.eg/dp/B0GSJ1F5GQ
 https://www.amazon.eg/dp/B0GSJCJPC3
+https://www.amazon.eg/dp/B0GSJKPP6P
 https://www.amazon.eg/dp/B0GSK2YXVX
 https://www.amazon.eg/dp/B0GSN3M14J
 https://www.amazon.eg/dp/B0GSVM5V9J
@@ -6478,6 +6480,7 @@ https://www.noon.com/egypt-ar/Z0607FC2359E3F413B0CEZ/p/
 https://www.noon.com/egypt-ar/Z0614F01C46497F091A76Z/p/
 https://www.noon.com/egypt-ar/Z06180EDACC33025C35F6Z/p/
 https://www.noon.com/egypt-ar/Z06232C43DF2C820BD53BZ/p/
+https://www.noon.com/egypt-ar/Z0625A93089975060DA6BZ/p/
 https://www.noon.com/egypt-ar/Z063477B050672DC0E934Z/p/
 https://www.noon.com/egypt-ar/Z0638D71E5545CBEAFDCEZ/p/
 https://www.noon.com/egypt-ar/Z065DCD178D05CBE72AB0Z/p/
@@ -8203,6 +8206,7 @@ https://www.noon.com/egypt-ar/Z89C81B29390443723DA6Z/p/
 https://www.noon.com/egypt-ar/Z89CE73604F79397A134EZ/p/
 https://www.noon.com/egypt-ar/Z89EC8FD6070A7592618EZ/p/
 https://www.noon.com/egypt-ar/Z8A1F1EBB812495E8CE2DZ/p/
+https://www.noon.com/egypt-ar/Z8A2AEC7EEBDCC54CBE3AZ/p/
 https://www.noon.com/egypt-ar/Z8A2B45DD15908E543B36Z/p/
 https://www.noon.com/egypt-ar/Z8A4974E9376258D5713AZ/p/
 https://www.noon.com/egypt-ar/Z8A4C240C3E286999BAA3Z/p/
@@ -9506,6 +9510,7 @@ https://www.noon.com/egypt-ar/ZEB0D0B85DF65A3380C3DZ/p/
 https://www.noon.com/egypt-ar/ZEB2F503DACB19B72301DZ/p/
 https://www.noon.com/egypt-ar/ZEB32EDEABA2181F5EA82Z/p/
 https://www.noon.com/egypt-ar/ZEB65AFF67D15E154C913Z/p/
+https://www.noon.com/egypt-ar/ZEB7977A87247E0ED60B5Z/p/
 https://www.noon.com/egypt-ar/ZEB79F0CFC80FA979F623Z/p/
 https://www.noon.com/egypt-ar/ZEB8E9D5D2D5A308A5CD6Z/p/
 https://www.noon.com/egypt-ar/ZEB9689C58C8762F7DB29Z/p/
