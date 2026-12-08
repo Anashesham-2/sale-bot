@@ -333,15 +333,10 @@
     "Versuni",
     "Moneta",
     "Penguin",
-    "Al-Yemeni"
+    "Al-Yemeni",
+    "Gree"
   ],
   "queries": [
-    "أدوات يدوية مثقاب توتال",
-    "مكيف سبليت حصان شارب",
-    "مكيف هواء سبليت Sharp",
-    "مكيف هواء سبليت Tornado",
-    "مبرد وحدة المعالجة ASUS",
-    "غلاية كهربائية سوكاني",
     "بروتين مصل الحليب RED REX",
     "بخاخ منظف زجاج FAY -فاي",
     "ساوند كور سماعات Soundcore",
@@ -415,7 +410,13 @@
     "غسالة هوفر H3WOS173DBR4 Hoover",
     "باور بانك جوي جوي رووم",
     "ماكينة تحضير القهوة Nespresso",
-    "Redragon P035 Meteor ريدراجون"
+    "Redragon P035 Meteor ريدراجون",
+    "ماكينة كبسولات القهوة FRUSTA",
+    "مكيف جلوري سبليت Gree",
+    "شاشة L27 68CDKAC1EU Lenovo",
+    "خلاط يدوي توربوميكس Moulinex",
+    "مقلاة هوائية ذكية Xiaomi",
+    "خلاط محمول أوريمو Oraimo"
   ],
   "channels": [
     "epichardware",
@@ -424,15 +425,6 @@
     "yo_ayman"
   ],
   "seen_posts": [
-    "Sal7lyEgypt/41779",
-    "Sal7lyEgypt/41778",
-    "Sal7lyEgypt/41783",
-    "Sal7lyEgypt/41782",
-    "Sal7lyEgypt/41781",
-    "Sal7lyEgypt/41780",
-    "Yo_Ayman/17410",
-    "Yo_Ayman/17409",
-    "Sal7lyEgypt/41787",
     "Sal7lyEgypt/41786",
     "Sal7lyEgypt/41785",
     "Sal7lyEgypt/41784",
@@ -823,7 +815,16 @@
     "epichardware/5761",
     "Yo_Ayman/17577",
     "Yo_Ayman/17576",
-    "Yo_Ayman/17575"
+    "Yo_Ayman/17575",
+    "epichardware/5768",
+    "epichardware/5767",
+    "epichardware/5765",
+    "epichardware/5764",
+    "Yo_Ayman/17578",
+    "epichardware/5770",
+    "Yo_Ayman/17580",
+    "Yo_Ayman/17579",
+    "epichardware/5771"
   ],
   "last_digest_date": "2026-12-07",
   "health_state": {
