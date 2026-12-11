@@ -337,7 +337,6 @@
     "Gree"
   ],
   "queries": [
-    "كرياتين بدون نكهة RED REX",
     "منظف داخلي للمحرك EZI",
     "غسالة أطباق تكفي Hoover",
     "مرطب وملطف انفينيتي",
@@ -416,7 +415,8 @@
     "مكمل غذائي سينتروم Centrum",
     "مجفف فيليبس باي كتاب فيليب",
     "جيم سير وحدة",
-    "قلاية هوائية بقدرة Mienta"
+    "قلاية هوائية بقدرة Mienta",
+    "مقبس شبكة إنترنت يوجرين"
   ],
   "channels": [
     "epichardware",
@@ -425,8 +425,6 @@
     "yo_ayman"
   ],
   "seen_posts": [
-    "Yo_Ayman/17503",
-    "Yo_Ayman/17504",
     "Yo_Ayman/17505",
     "Yo_Ayman/17506",
     "Yo_Ayman/17507",
@@ -824,7 +822,9 @@
     "epichardware/5797",
     "Yo_Ayman/17677",
     "Yo_Ayman/17678",
-    "Yo_Ayman/17679"
+    "Yo_Ayman/17679",
+    "epichardware/5800",
+    "Yo_Ayman/17680"
   ],
   "last_digest_date": "2026-12-11",
   "health_state": {
