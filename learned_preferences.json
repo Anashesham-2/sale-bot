@@ -337,7 +337,6 @@
     "Gree"
   ],
   "queries": [
-    "تكييف هواء بارد Beko",
     "كرياتين بدون نكهة RED REX",
     "منظف داخلي للمحرك EZI",
     "غسالة أطباق تكفي Hoover",
@@ -416,7 +415,8 @@
     "نجفة كاندل إيجيبت Kandil Egypt",
     "مكمل غذائي سينتروم Centrum",
     "مجفف فيليبس باي كتاب فيليب",
-    "جيم سير وحدة"
+    "جيم سير وحدة",
+    "قلاية هوائية بقدرة Mienta"
   ],
   "channels": [
     "epichardware",
@@ -425,8 +425,6 @@
     "yo_ayman"
   ],
   "seen_posts": [
-    "Yo_Ayman/17500",
-    "Yo_Ayman/17499",
     "Sal7lyEgypt/41906",
     "Yo_Ayman/17502",
     "Yo_Ayman/17501",
@@ -824,7 +822,9 @@
     "Yo_Ayman/17675",
     "Yo_Ayman/17674",
     "Sal7lyEgypt/42092",
-    "Sal7lyEgypt/42093"
+    "Sal7lyEgypt/42093",
+    "Yo_Ayman/17676",
+    "epichardware/5797"
   ],
   "last_digest_date": "2026-12-10",
   "health_state": {
