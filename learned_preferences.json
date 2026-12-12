@@ -338,7 +338,6 @@
     "Nintendo"
   ],
   "queries": [
-    "غسالة أطباق تكفي Hoover",
     "مرطب وملطف انفينيتي",
     "قلاية هوائية ذكية Xiaomi",
     "كيبورد العاب ميكانيكية",
@@ -417,7 +416,8 @@
     "جيم سير وحدة",
     "قلاية هوائية بقدرة Mienta",
     "مقبس شبكة إنترنت يوجرين",
-    "جيم سير وحدة GameSir"
+    "جيم سير وحدة GameSir",
+    "تلفزيون كاجيتو بوصة Kajito"
   ],
   "channels": [
     "epichardware",
@@ -426,12 +426,6 @@
     "yo_ayman"
   ],
   "seen_posts": [
-    "Yo_Ayman/17515",
-    "Sal7lyEgypt/41914",
-    "Sal7lyEgypt/41915",
-    "Sal7lyEgypt/41916",
-    "Sal7lyEgypt/41917",
-    "Yo_Ayman/17517",
     "Yo_Ayman/17516",
     "Yo_Ayman/17518",
     "Sal7lyEgypt/41918",
@@ -825,7 +819,13 @@
     "Yo_Ayman/17686",
     "Sal7lyEgypt/42097",
     "Yo_Ayman/17689",
-    "Yo_Ayman/17688"
+    "Yo_Ayman/17688",
+    "Yo_Ayman/17690",
+    "epichardware/5809",
+    "Sal7lyEgypt/42098",
+    "Yo_Ayman/17691",
+    "Yo_Ayman/17693",
+    "Yo_Ayman/17692"
   ],
   "last_digest_date": "2026-12-11",
   "health_state": {
