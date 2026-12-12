@@ -1971,6 +1971,7 @@ https://www.amazon.eg/dp/B0D8BDFQ22
 https://www.amazon.eg/dp/B0D8GKWCWM
 https://www.amazon.eg/dp/B0D8JNW7DJ
 https://www.amazon.eg/dp/B0D8JP5B4M
+https://www.amazon.eg/dp/B0D8L3FLRF
 https://www.amazon.eg/dp/B0D8L4LTL2
 https://www.amazon.eg/dp/B0D8SQJF1Z
 https://www.amazon.eg/dp/B0D8T9CGBP
@@ -4684,6 +4685,7 @@ https://www.noon.com/egypt-ar/N53381712A/p/
 https://www.noon.com/egypt-ar/N53381715A/p/
 https://www.noon.com/egypt-ar/N53381716A/p/
 https://www.noon.com/egypt-ar/N53381871A/p/
+https://www.noon.com/egypt-ar/N53382092A/p/
 https://www.noon.com/egypt-ar/N53382304A/p/
 https://www.noon.com/egypt-ar/N53382657A/p/
 https://www.noon.com/egypt-ar/N53382810A/p/
@@ -6172,6 +6174,8 @@ https://www.noon.com/egypt-ar/N70357051V/p/
 https://www.noon.com/egypt-ar/N70357052V/p/
 https://www.noon.com/egypt-ar/N70357053V/p/
 https://www.noon.com/egypt-ar/N70357054V/p/
+https://www.noon.com/egypt-ar/N70357354V/p/
+https://www.noon.com/egypt-ar/N70357358V/p/
 https://www.noon.com/egypt-ar/N70357359V/p/
 https://www.noon.com/egypt-ar/N70357363V/p/
 https://www.noon.com/egypt-ar/N70357649V/p/
@@ -9149,6 +9153,7 @@ https://www.noon.com/egypt-ar/ZB867870744367333D92CZ/p/
 https://www.noon.com/egypt-ar/ZB8A8CBAEED00CFFE9F20Z/p/
 https://www.noon.com/egypt-ar/ZB8E82BAE2ACCB244BB61Z/p/
 https://www.noon.com/egypt-ar/ZB9093BDB87651CDECDFDZ/p/
+https://www.noon.com/egypt-ar/ZB90963837D07FA3874A1Z/p/
 https://www.noon.com/egypt-ar/ZB90C266C64B30D261879Z/p/
 https://www.noon.com/egypt-ar/ZB917CE93000B91246514Z/p/
 https://www.noon.com/egypt-ar/ZB931D72970B61657F81CZ/p/
@@ -9949,6 +9954,7 @@ https://www.noon.com/egypt-ar/ZF2726C35FEBA1C11E1D5Z/p/
 https://www.noon.com/egypt-ar/ZF28BAF63F4E4DD055025Z/p/
 https://www.noon.com/egypt-ar/ZF295049FE8D883690780Z/p/
 https://www.noon.com/egypt-ar/ZF2B93A229449BF120B1CZ/p/
+https://www.noon.com/egypt-ar/ZF2BAAECE9F425C3A9179Z/p/
 https://www.noon.com/egypt-ar/ZF2CA2A82275B5AF01BC1Z/p/
 https://www.noon.com/egypt-ar/ZF2E71910CEDFDD761298Z/p/
 https://www.noon.com/egypt-ar/ZF2F1E58E33B730AA8385Z/p/
