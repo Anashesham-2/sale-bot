@@ -334,10 +334,10 @@
     "Moneta",
     "Penguin",
     "Al-Yemeni",
-    "Gree"
+    "Gree",
+    "Nintendo"
   ],
   "queries": [
-    "منظف داخلي للمحرك EZI",
     "غسالة أطباق تكفي Hoover",
     "مرطب وملطف انفينيتي",
     "قلاية هوائية ذكية Xiaomi",
@@ -416,7 +416,8 @@
     "مجفف فيليبس باي كتاب فيليب",
     "جيم سير وحدة",
     "قلاية هوائية بقدرة Mienta",
-    "مقبس شبكة إنترنت يوجرين"
+    "مقبس شبكة إنترنت يوجرين",
+    "جيم سير وحدة GameSir"
   ],
   "channels": [
     "epichardware",
@@ -425,19 +426,6 @@
     "yo_ayman"
   ],
   "seen_posts": [
-    "Yo_Ayman/17506",
-    "Yo_Ayman/17507",
-    "Yo_Ayman/17510",
-    "Yo_Ayman/17509",
-    "Yo_Ayman/17508",
-    "Yo_Ayman/17511",
-    "Yo_Ayman/17512",
-    "Yo_Ayman/17513",
-    "Sal7lyEgypt/41907",
-    "Sal7lyEgypt/41909",
-    "Sal7lyEgypt/41908",
-    "Sal7lyEgypt/41910",
-    "Sal7lyEgypt/41911",
     "Yo_Ayman/17514",
     "Sal7lyEgypt/41912",
     "Sal7lyEgypt/41913",
@@ -824,7 +812,20 @@
     "Yo_Ayman/17679",
     "epichardware/5800",
     "Yo_Ayman/17680",
-    "Sal7lyEgypt/42095"
+    "Sal7lyEgypt/42095",
+    "epichardware/5805",
+    "epichardware/5803",
+    "epichardware/5802",
+    "Sal7lyEgypt/42096",
+    "Yo_Ayman/17683",
+    "Yo_Ayman/17682",
+    "Yo_Ayman/17681",
+    "epichardware/5808",
+    "epichardware/5806",
+    "Yo_Ayman/17685",
+    "Yo_Ayman/17684",
+    "Yo_Ayman/17687",
+    "Yo_Ayman/17686"
   ],
   "last_digest_date": "2026-12-11",
   "health_state": {
