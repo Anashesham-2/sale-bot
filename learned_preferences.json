@@ -338,7 +338,6 @@
     "Nintendo"
   ],
   "queries": [
-    "غسالة ملابس بسعة كاندى",
     "لابتوب العاب فيكتوس HP",
     "سانديسك هارد SSD",
     "لدنيو مشترك كهربائي LDNIO",
@@ -417,7 +416,8 @@
     "تلفزيون كاجيتو بوصة Kajito",
     "بطاقة ذاكرة اكستريم SANDISK",
     "شاحن ويوو بمنفذ WiWU",
-    "لوحة مفاتيح ألعاب"
+    "لوحة مفاتيح ألعاب",
+    "كابل USB USB G-Power"
   ],
   "channels": [
     "epichardware",
@@ -426,11 +426,6 @@
     "yo_ayman"
   ],
   "seen_posts": [
-    "Sal7lyEgypt/41965",
-    "Yo_Ayman/17541",
-    "Sal7lyEgypt/41966",
-    "Sal7lyEgypt/41967",
-    "Sal7lyEgypt/41968",
     "Yo_Ayman/17542",
     "Yo_Ayman/17543",
     "Yo_Ayman/17544",
@@ -825,7 +820,12 @@
     "Sal7lyEgypt/42136",
     "Sal7lyEgypt/42138",
     "Sal7lyEgypt/42137",
-    "Sal7lyEgypt/42139"
+    "Sal7lyEgypt/42139",
+    "epichardware/5818",
+    "Sal7lyEgypt/42140",
+    "Sal7lyEgypt/42141",
+    "Sal7lyEgypt/42142",
+    "Sal7lyEgypt/42143"
   ],
   "last_digest_date": "2026-12-12",
   "health_state": {
