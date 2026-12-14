@@ -335,12 +335,10 @@
     "Penguin",
     "Al-Yemeni",
     "Gree",
-    "Nintendo"
+    "Nintendo",
+    "Heinrich´s"
   ],
   "queries": [
-    "لابتوب العاب فيكتوس HP",
-    "سانديسك هارد SSD",
-    "لدنيو مشترك كهربائي LDNIO",
     "لابتوب اومني بوك HP",
     "لابتوب العاب فيكتس HP",
     "حزمة بطارية بنك جوي روم",
@@ -417,7 +415,10 @@
     "بطاقة ذاكرة اكستريم SANDISK",
     "شاحن ويوو بمنفذ WiWU",
     "لوحة مفاتيح ألعاب",
-    "كابل USB USB G-Power"
+    "كابل USB USB G-Power",
+    "شاحن ماك بوك UGREEN",
+    "ماكينة تحضير اسبريسو Heinrich´s",
+    "لابتوب ha0000ne بمعالج HP"
   ],
   "channels": [
     "epichardware",
@@ -426,22 +427,6 @@
     "yo_ayman"
   ],
   "seen_posts": [
-    "Yo_Ayman/17550",
-    "Yo_Ayman/17551",
-    "Yo_Ayman/17552",
-    "Yo_Ayman/17553",
-    "Sal7lyEgypt/41971",
-    "Yo_Ayman/17554",
-    "Yo_Ayman/17556",
-    "Yo_Ayman/17555",
-    "Sal7lyEgypt/41972",
-    "Sal7lyEgypt/41974",
-    "Sal7lyEgypt/41973",
-    "Yo_Ayman/17558",
-    "Yo_Ayman/17557",
-    "Sal7lyEgypt/41976",
-    "Sal7lyEgypt/41975",
-    "Yo_Ayman/17559",
     "epichardware/5755",
     "epichardware/5756",
     "epichardware/5758",
@@ -825,7 +810,23 @@
     "Sal7lyEgypt/42150",
     "Sal7lyEgypt/42149",
     "Yo_Ayman/17725",
-    "Yo_Ayman/17724"
+    "Yo_Ayman/17724",
+    "epichardware/5821",
+    "epichardware/5819",
+    "Sal7lyEgypt/42155",
+    "Sal7lyEgypt/42154",
+    "Sal7lyEgypt/42153",
+    "Sal7lyEgypt/42152",
+    "Sal7lyEgypt/42151",
+    "Yo_Ayman/17727",
+    "Yo_Ayman/17726",
+    "epichardware/5825",
+    "epichardware/5823",
+    "Sal7lyEgypt/42156",
+    "Yo_Ayman/17729",
+    "Yo_Ayman/17728",
+    "Sal7lyEgypt/42158",
+    "Sal7lyEgypt/42157"
   ],
   "last_digest_date": "2026-12-13",
   "health_state": {
