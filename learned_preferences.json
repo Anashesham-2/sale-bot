@@ -336,11 +336,10 @@
     "Al-Yemeni",
     "Gree",
     "Nintendo",
-    "Heinrich´s"
+    "Heinrich´s",
+    "Nikon"
   ],
   "queries": [
-    "لابتوب اومني بوك HP",
-    "لابتوب العاب فيكتس HP",
     "حزمة بطارية بنك جوي روم",
     "بانك طاقة أنكر",
     "طابعة الكل واحد Brother",
@@ -418,7 +417,9 @@
     "كابل USB USB G-Power",
     "شاحن ماك بوك UGREEN",
     "ماكينة تحضير اسبريسو Heinrich´s",
-    "لابتوب ha0000ne بمعالج HP"
+    "لابتوب ha0000ne بمعالج HP",
+    "كيبورد ألعاب لاسلكي Logitech G",
+    "عدسة صغيرة بخاصية Nikon"
   ],
   "channels": [
     "epichardware",
@@ -427,10 +428,6 @@
     "yo_ayman"
   ],
   "seen_posts": [
-    "epichardware/5759",
-    "Yo_Ayman/17560",
-    "Sal7lyEgypt/41977",
-    "Yo_Ayman/17561",
     "Sal7lyEgypt/41978",
     "Sal7lyEgypt/41979",
     "Yo_Ayman/17562",
@@ -826,7 +823,11 @@
     "Sal7lyEgypt/42157",
     "Yo_Ayman/17730",
     "Sal7lyEgypt/42159",
-    "Yo_Ayman/17731"
+    "Yo_Ayman/17731",
+    "epichardware/5829",
+    "epichardware/5827",
+    "Sal7lyEgypt/42160",
+    "Yo_Ayman/17732"
   ],
   "last_digest_date": "2026-12-13",
   "health_state": {
