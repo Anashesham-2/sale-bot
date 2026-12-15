@@ -321,6 +321,7 @@ https://www.amazon.eg/dp/B07PKDH7YG
 https://www.amazon.eg/dp/B07PLSDPYN
 https://www.amazon.eg/dp/B07Q2R45XG
 https://www.amazon.eg/dp/B07Q437WXK
+https://www.amazon.eg/dp/B07Q4HRW6P
 https://www.amazon.eg/dp/B07Q4M4ZMT
 https://www.amazon.eg/dp/B07QBXVJVV
 https://www.amazon.eg/dp/B07QC3H1SL
@@ -7747,6 +7748,7 @@ https://www.noon.com/egypt-ar/Z4AB57AF56D9A6736026AZ/p/
 https://www.noon.com/egypt-ar/Z4ABDB5ABCFD1F0F7DDD0Z/p/
 https://www.noon.com/egypt-ar/Z4AC88777134EBCC804B7Z/p/
 https://www.noon.com/egypt-ar/Z4AC9431AC0A28743C8FBZ/p/
+https://www.noon.com/egypt-ar/Z4ACBBF6FC90F5B1C64B5Z/p/
 https://www.noon.com/egypt-ar/Z4AD628F6D581A077B45EZ/p/
 https://www.noon.com/egypt-ar/Z4ADA109C1A73759250C2Z/p/
 https://www.noon.com/egypt-ar/Z4AE2BD43D1AEC411EA25Z/p/
@@ -8188,6 +8190,7 @@ https://www.noon.com/egypt-ar/Z6AF49D87DDE418E6D2CEZ/p/
 https://www.noon.com/egypt-ar/Z6B1EDB0B029590B89C0DZ/p/
 https://www.noon.com/egypt-ar/Z6B3894361060C3752099Z/p/
 https://www.noon.com/egypt-ar/Z6B3FE0E0D3DBA8CCE723Z/p/
+https://www.noon.com/egypt-ar/Z6B4A3E40220AF45263BDZ/p/
 https://www.noon.com/egypt-ar/Z6B571AAD175C5CE4BD7FZ/p/
 https://www.noon.com/egypt-ar/Z6B589646B8A7760135C7Z/p/
 https://www.noon.com/egypt-ar/Z6B6295DBA5D161A34ECDZ/p/
@@ -8273,6 +8276,7 @@ https://www.noon.com/egypt-ar/Z716B947A95087478DEABZ/p/
 https://www.noon.com/egypt-ar/Z71745E29BE450D1804DEZ/p/
 https://www.noon.com/egypt-ar/Z71762124B6207848BFF6Z/p/
 https://www.noon.com/egypt-ar/Z71791C71FEC59E96D02AZ/p/
+https://www.noon.com/egypt-ar/Z71A3BA34408E40FEAD17Z/p/
 https://www.noon.com/egypt-ar/Z71AFDA2B82F58515A716Z/p/
 https://www.noon.com/egypt-ar/Z71B713B83272DE15EDDEZ/p/
 https://www.noon.com/egypt-ar/Z71C2E8233F7ED149F34BZ/p/
