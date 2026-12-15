@@ -340,7 +340,6 @@
     "Nikon"
   ],
   "queries": [
-    "بانك طاقة أنكر",
     "طابعة الكل واحد Brother",
     "يوجرين مللي أمبير يو جرين",
     "طقم شورت بوكسر Cottonil",
@@ -419,7 +418,8 @@
     "لابتوب ha0000ne بمعالج HP",
     "كيبورد ألعاب لاسلكي Logitech G",
     "عدسة صغيرة بخاصية Nikon",
-    "ساوند كور سماعات Soundcore"
+    "ساوند كور سماعات Soundcore",
+    "موبايل سامسونج جالكسي Samsung"
   ],
   "channels": [
     "epichardware",
@@ -428,10 +428,6 @@
     "yo_ayman"
   ],
   "seen_posts": [
-    "Sal7lyEgypt/41991",
-    "Sal7lyEgypt/41990",
-    "Sal7lyEgypt/41993",
-    "Sal7lyEgypt/41992",
     "Sal7lyEgypt/41994",
     "Sal7lyEgypt/41995",
     "Yo_Ayman/17602",
@@ -827,7 +823,11 @@
     "epichardware/5835",
     "Yo_Ayman/17761",
     "epichardware/5837",
-    "epichardware/5836"
+    "epichardware/5836",
+    "epichardware/5838",
+    "epichardware/5839",
+    "Yo_Ayman/17763",
+    "Yo_Ayman/17762"
   ],
   "last_digest_date": "2026-12-14",
   "health_state": {
@@ -835,7 +835,7 @@
       "noon_block": 1796366422,
       "amz_block": 1796481864
     },
-    "amz_zero_streak": 0,
+    "amz_zero_streak": 1,
     "noon_zero_streak": 0,
     "active_alert": false
   }
