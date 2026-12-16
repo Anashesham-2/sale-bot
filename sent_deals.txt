@@ -2161,6 +2161,7 @@ https://www.amazon.eg/dp/B0DG6QWPRN
 https://www.amazon.eg/dp/B0DG6WZSJM
 https://www.amazon.eg/dp/B0DG6ZLPTV
 https://www.amazon.eg/dp/B0DGF1CPKQ
+https://www.amazon.eg/dp/B0DGFH2SHX
 https://www.amazon.eg/dp/B0DGGHTJQB
 https://www.amazon.eg/dp/B0DGGKSV1X
 https://www.amazon.eg/dp/B0DGKWTQQC
@@ -6710,6 +6711,7 @@ https://www.noon.com/egypt-ar/N72921611V/p/
 https://www.noon.com/egypt-ar/N72921627V/p/
 https://www.noon.com/egypt-ar/N72965091V/p/
 https://www.noon.com/egypt-ar/N72965247V/p/
+https://www.noon.com/egypt-ar/N72965248V/p/
 https://www.noon.com/egypt-ar/N72965250V/p/
 https://www.noon.com/egypt-ar/N72965323V/p/
 https://www.noon.com/egypt-ar/N72965709V/p/
@@ -7119,6 +7121,7 @@ https://www.noon.com/egypt-ar/Z1B5E8AD75AA5022E8346Z/p/
 https://www.noon.com/egypt-ar/Z1B63CDA0C2098A6189B2Z/p/
 https://www.noon.com/egypt-ar/Z1B6E03D844A420D33039Z/p/
 https://www.noon.com/egypt-ar/Z1B7461CF4476BC1EF485Z/p/
+https://www.noon.com/egypt-ar/Z1B75AD7D26C95C356F80Z/p/
 https://www.noon.com/egypt-ar/Z1BA14C1F02639A34ED86Z/p/
 https://www.noon.com/egypt-ar/Z1BA407F920FF7D5F6325Z/p/
 https://www.noon.com/egypt-ar/Z1BA4AFCCA90C8A701F96Z/p/
@@ -8663,6 +8666,7 @@ https://www.noon.com/egypt-ar/Z8A67F554977EACA19093Z/p/
 https://www.noon.com/egypt-ar/Z8A69048DDF399C361015Z/p/
 https://www.noon.com/egypt-ar/Z8A7E86D0554BE125BFEDZ/p/
 https://www.noon.com/egypt-ar/Z8A7F65D899FD5D8BD94FZ/p/
+https://www.noon.com/egypt-ar/Z8AA26A86D8D73A36DB44Z/p/
 https://www.noon.com/egypt-ar/Z8ABECA12229446EA05D4Z/p/
 https://www.noon.com/egypt-ar/Z8ADE4A146E96A40224F5Z/p/
 https://www.noon.com/egypt-ar/Z8AFE582C9B40C9B29724Z/p/
@@ -8779,6 +8783,7 @@ https://www.noon.com/egypt-ar/Z9212EBC1D4F16696E7C4Z/p/
 https://www.noon.com/egypt-ar/Z9228F678C6F3D0D6E498Z/p/
 https://www.noon.com/egypt-ar/Z92361A946A24554CC4B4Z/p/
 https://www.noon.com/egypt-ar/Z92472FAEC130234CF3CCZ/p/
+https://www.noon.com/egypt-ar/Z924960F64B329DA87A7BZ/p/
 https://www.noon.com/egypt-ar/Z924B9EC4913BDE13D81FZ/p/
 https://www.noon.com/egypt-ar/Z9293B95AD917238AC366Z/p/
 https://www.noon.com/egypt-ar/Z92AD13BCCB08B989FF5FZ/p/
