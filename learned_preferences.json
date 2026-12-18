@@ -345,8 +345,6 @@
     "HOME GENIE"
   ],
   "queries": [
-    "مكواة بخار عمودية Home.",
-    "مفرمة ميانتا وات مينتا",
     "باور بانك جويروم جوي روم",
     "أواني طهي الجرانيت، Nuvira Pro",
     "مثقاب كهربائي لاسلكي APT",
@@ -424,7 +422,9 @@
     "خلاط يدوي فريش، Fersh",
     "اقراص غسالة الصحون Ludwik",
     "مناديل مبللة منعشة Extra Hygiene",
-    "حليب كامل الدسم Juhayna"
+    "حليب كامل الدسم Juhayna",
+    "لوحة تقطع مستطيلة هوم ستور",
+    "مناديل وجه برستيج Fine"
   ],
   "channels": [
     "epichardware",
@@ -433,9 +433,6 @@
     "yo_ayman"
   ],
   "seen_posts": [
-    "Sal7lyEgypt/42151",
-    "Yo_Ayman/17727",
-    "Yo_Ayman/17726",
     "epichardware/5825",
     "epichardware/5823",
     "Sal7lyEgypt/42156",
@@ -832,7 +829,10 @@
     "Yo_Ayman/17887",
     "Sal7lyEgypt/42357",
     "Yo_Ayman/17889",
-    "Yo_Ayman/17890"
+    "Yo_Ayman/17890",
+    "Yo_Ayman/17891",
+    "Yo_Ayman/17892",
+    "Yo_Ayman/17893"
   ],
   "last_digest_date": "2026-12-17",
   "health_state": {
