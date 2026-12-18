@@ -348,8 +348,6 @@
     "Sanita"
   ],
   "queries": [
-    "مجموعة حماية البشرة Dermacy",
-    "مكيف هواء شارب",
     "مونيتا مقلاة تحميص",
     "مسحوق غسيل برايت Oxi",
     "باور بانك محمول Joyroom",
@@ -427,7 +425,9 @@
     "لاباك WGS DBL",
     "صينية لتقديم البيتزا Trueval",
     "مناديل للوجه برستيج فاين",
-    "بودرة امينو اكس BSN"
+    "بودرة امينو اكس BSN",
+    "هاتف HONOR X9d",
+    "موتول 10W رباعي"
   ],
   "channels": [
     "epichardware",
@@ -436,12 +436,6 @@
     "yo_ayman"
   ],
   "seen_posts": [
-    "Yo_Ayman/17744",
-    "Yo_Ayman/17743",
-    "Yo_Ayman/17745",
-    "Yo_Ayman/17746",
-    "Sal7lyEgypt/42168",
-    "Yo_Ayman/17747",
     "Sal7lyEgypt/42170",
     "Sal7lyEgypt/42169",
     "Yo_Ayman/17748",
@@ -835,7 +829,13 @@
     "Yo_Ayman/17903",
     "Sal7lyEgypt/42375",
     "Yo_Ayman/17905",
-    "Yo_Ayman/17904"
+    "Yo_Ayman/17904",
+    "epichardware/5873",
+    "Sal7lyEgypt/42376",
+    "Yo_Ayman/17907",
+    "Yo_Ayman/17906",
+    "Sal7lyEgypt/42378",
+    "Sal7lyEgypt/42377"
   ],
   "last_digest_date": "2026-12-18",
   "health_state": {
