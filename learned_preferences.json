@@ -343,10 +343,10 @@
     "Hygiene",
     "Clorel",
     "HOME GENIE",
-    "Haboba"
+    "Haboba",
+    "BS"
   ],
   "queries": [
-    "ماوس ألعاب لاسلكي ريزر",
     "مجموعة حماية البشرة Dermacy",
     "مكيف هواء شارب",
     "مونيتا مقلاة تحميص",
@@ -425,7 +425,8 @@
     "غسالة أوتوماتيكية بالكامل، Tornado",
     "لاباك WGS DBL",
     "صينية لتقديم البيتزا Trueval",
-    "مناديل للوجه برستيج فاين"
+    "مناديل للوجه برستيج فاين",
+    "بودرة امينو اكس BSN"
   ],
   "channels": [
     "epichardware",
@@ -434,8 +435,6 @@
     "yo_ayman"
   ],
   "seen_posts": [
-    "Sal7lyEgypt/42163",
-    "Sal7lyEgypt/42164",
     "Sal7lyEgypt/42165",
     "Yo_Ayman/17735",
     "Yo_Ayman/17736",
@@ -833,9 +832,11 @@
     "Yo_Ayman/17899",
     "Sal7lyEgypt/42366",
     "Yo_Ayman/17900",
-    "Sal7lyEgypt/42367"
+    "Sal7lyEgypt/42367",
+    "Yo_Ayman/17901",
+    "Sal7lyEgypt/42368"
   ],
-  "last_digest_date": "2026-12-17",
+  "last_digest_date": "2026-12-18",
   "health_state": {
     "last_alert_ts": {
       "noon_block": 1796366422,
