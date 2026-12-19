@@ -348,7 +348,6 @@
     "Sanita"
   ],
   "queries": [
-    "فريزر تشيست فريش Fresh",
     "فريش غسالة صحون Fresh",
     "زينوكس طقم مشكل Zinox",
     "بنك طاقة Blade بيسوس",
@@ -427,7 +426,8 @@
     "موتول 10W رباعي",
     "تكييف هواء سبليت عام",
     "شاشة L27 68CDKAC1EU",
-    "زينة مطبخ مناديل Zeina"
+    "زينة مطبخ مناديل Zeina",
+    "مكمل بروتين معزول ريد ريكس"
   ],
   "channels": [
     "epichardware",
@@ -436,10 +436,6 @@
     "yo_ayman"
   ],
   "seen_posts": [
-    "Yo_Ayman/17764",
-    "Sal7lyEgypt/42196",
-    "Sal7lyEgypt/42198",
-    "Sal7lyEgypt/42197",
     "Sal7lyEgypt/42199",
     "Yo_Ayman/17765",
     "Yo_Ayman/17767",
@@ -835,7 +831,11 @@
     "Yo_Ayman/17921",
     "Sal7lyEgypt/42410",
     "Sal7lyEgypt/42411",
-    "Yo_Ayman/17922"
+    "Yo_Ayman/17922",
+    "epichardware/5878",
+    "Sal7lyEgypt/42412",
+    "Yo_Ayman/17923",
+    "epichardware/5879"
   ],
   "last_digest_date": "2026-12-18",
   "health_state": {
