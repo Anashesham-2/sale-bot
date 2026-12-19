@@ -345,11 +345,10 @@
     "HOME GENIE",
     "Haboba",
     "BS",
-    "Sanita"
+    "Sanita",
+    "Wolf Lubricants"
   ],
   "queries": [
-    "فريش غسالة صحون Fresh",
-    "زينوكس طقم مشكل Zinox",
     "بنك طاقة Blade بيسوس",
     "لوحة مفاتيح الألعاب ريدراجون",
     "مكيف سبليت X30CEE Tornado",
@@ -427,7 +426,9 @@
     "تكييف هواء سبليت عام",
     "شاشة L27 68CDKAC1EU",
     "زينة مطبخ مناديل Zeina",
-    "مكمل بروتين معزول ريد ريكس"
+    "مكمل بروتين معزول ريد ريكس",
+    "ريحانة سكر",
+    "زيت محرك السيارة Wolf Lubricants"
   ],
   "channels": [
     "epichardware",
@@ -436,11 +437,6 @@
     "yo_ayman"
   ],
   "seen_posts": [
-    "Yo_Ayman/17769",
-    "Sal7lyEgypt/42202",
-    "Yo_Ayman/17770",
-    "Yo_Ayman/17771",
-    "Yo_Ayman/17773",
     "Yo_Ayman/17772",
     "Yo_Ayman/17775",
     "Yo_Ayman/17774",
@@ -835,7 +831,12 @@
     "Yo_Ayman/17924",
     "Sal7lyEgypt/42416",
     "Sal7lyEgypt/42417",
-    "Sal7lyEgypt/42418"
+    "Sal7lyEgypt/42418",
+    "Sal7lyEgypt/42419",
+    "Yo_Ayman/17925",
+    "Sal7lyEgypt/42421",
+    "Sal7lyEgypt/42420",
+    "Yo_Ayman/17926"
   ],
   "last_digest_date": "2026-12-18",
   "health_state": {
