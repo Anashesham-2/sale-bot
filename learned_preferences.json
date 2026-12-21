@@ -349,7 +349,6 @@
     "Wolf Lubricants"
   ],
   "queries": [
-    "لوحة مفاتيح الألعاب ريدراجون",
     "مكيف سبليت X30CEE Tornado",
     "يوجرين PB532 باور UGREEN",
     "كابل أنكر بطول Anker",
@@ -428,7 +427,8 @@
     "مكمل بروتين معزول ريد ريكس",
     "ريحانة سكر",
     "زيت محرك السيارة Wolf Lubricants",
-    "تونة اكسبرس شاين صن شاين"
+    "تونة اكسبرس شاين صن شاين",
+    "شاشة ألعاب G27Qi Xiaomi"
   ],
   "channels": [
     "epichardware",
@@ -437,10 +437,6 @@
     "yo_ayman"
   ],
   "seen_posts": [
-    "Sal7lyEgypt/42268",
-    "Yo_Ayman/17823",
-    "Sal7lyEgypt/42270",
-    "Sal7lyEgypt/42269",
     "Sal7lyEgypt/42272",
     "Sal7lyEgypt/42271",
     "Yo_Ayman/17824",
@@ -836,7 +832,11 @@
     "Sal7lyEgypt/42504",
     "Sal7lyEgypt/42503",
     "Yo_Ayman/17965",
-    "Yo_Ayman/17964"
+    "Yo_Ayman/17964",
+    "epichardware/5882",
+    "Sal7lyEgypt/42505",
+    "Yo_Ayman/17966",
+    "epichardware/5884"
   ],
   "last_digest_date": "2026-12-20",
   "health_state": {
