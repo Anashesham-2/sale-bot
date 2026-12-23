@@ -349,7 +349,6 @@
     "Wolf Lubricants"
   ],
   "queries": [
-    "يوجرين PB532 باور UGREEN",
     "كابل أنكر بطول Anker",
     "خلاط يدوي توربوميكس مولينكس",
     "سماعات أذن أساسية Xiaomi",
@@ -428,7 +427,8 @@
     "زيت محرك السيارة Wolf Lubricants",
     "تونة اكسبرس شاين صن شاين",
     "شاشة ألعاب G27Qi Xiaomi",
-    "مكيف هواء وحدة LG"
+    "مكيف هواء وحدة LG",
+    "فرن مايكرو أوريمو Oraimo"
   ],
   "channels": [
     "epichardware",
@@ -437,8 +437,6 @@
     "yo_ayman"
   ],
   "seen_posts": [
-    "Sal7lyEgypt/42350",
-    "Sal7lyEgypt/42349",
     "Sal7lyEgypt/42348",
     "Yo_Ayman/17879",
     "Sal7lyEgypt/42351",
@@ -836,7 +834,9 @@
     "Sal7lyEgypt/42598",
     "Yo_Ayman/18016",
     "Yo_Ayman/18015",
-    "Sal7lyEgypt/42601"
+    "Sal7lyEgypt/42601",
+    "epichardware/5890",
+    "Sal7lyEgypt/42602"
   ],
   "last_digest_date": "2026-12-22",
   "health_state": {
