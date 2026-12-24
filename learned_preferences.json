@@ -437,7 +437,6 @@
     "yo_ayman"
   ],
   "seen_posts": [
-    "Sal7lyEgypt/42442",
     "Yo_Ayman/17934",
     "Sal7lyEgypt/42443",
     "Yo_Ayman/17935",
@@ -836,9 +835,10 @@
     "Sal7lyEgypt/42703",
     "Yo_Ayman/18066",
     "Yo_Ayman/18067",
-    "Sal7lyEgypt/42704"
+    "Sal7lyEgypt/42704",
+    "Sal7lyEgypt/42705"
   ],
-  "last_digest_date": "2026-12-23",
+  "last_digest_date": "2026-12-24",
   "health_state": {
     "last_alert_ts": {
       "noon_block": 1796366422,
