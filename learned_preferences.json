@@ -437,11 +437,6 @@
     "yo_ayman"
   ],
   "seen_posts": [
-    "Sal7lyEgypt/42483",
-    "Sal7lyEgypt/42482",
-    "Sal7lyEgypt/42486",
-    "Sal7lyEgypt/42485",
-    "Sal7lyEgypt/42484",
     "Sal7lyEgypt/42487",
     "Sal7lyEgypt/42488",
     "Sal7lyEgypt/42489",
@@ -836,7 +831,12 @@
     "Sal7lyEgypt/42741",
     "Sal7lyEgypt/42743",
     "Sal7lyEgypt/42742",
-    "Yo_Ayman/18087"
+    "Yo_Ayman/18087",
+    "Sal7lyEgypt/42745",
+    "Sal7lyEgypt/42744",
+    "Yo_Ayman/18088",
+    "Sal7lyEgypt/42746",
+    "Yo_Ayman/18089"
   ],
   "last_digest_date": "2026-12-24",
   "health_state": {
@@ -844,7 +844,7 @@
       "noon_block": 1796366422,
       "amz_block": 1796481864
     },
-    "amz_zero_streak": 0,
+    "amz_zero_streak": 1,
     "noon_zero_streak": 0,
     "active_alert": false
   }
