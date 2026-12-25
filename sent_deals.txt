@@ -4702,6 +4702,7 @@ https://www.noon.com/egypt-ar/N52090927A/p/
 https://www.noon.com/egypt-ar/N52090936A/p/
 https://www.noon.com/egypt-ar/N52093504A/p/
 https://www.noon.com/egypt-ar/N52097554A/p/
+https://www.noon.com/egypt-ar/N52103168A/p/
 https://www.noon.com/egypt-ar/N52103169A/p/
 https://www.noon.com/egypt-ar/N52116037A/p/
 https://www.noon.com/egypt-ar/N52150536A/p/
@@ -4757,6 +4758,7 @@ https://www.noon.com/egypt-ar/N52733137A/p/
 https://www.noon.com/egypt-ar/N52734335A/p/
 https://www.noon.com/egypt-ar/N52736162A/p/
 https://www.noon.com/egypt-ar/N52737399A/p/
+https://www.noon.com/egypt-ar/N52743635A/p/
 https://www.noon.com/egypt-ar/N52744013A/p/
 https://www.noon.com/egypt-ar/N52744101A/p/
 https://www.noon.com/egypt-ar/N52756248A/p/
@@ -8529,6 +8531,7 @@ https://www.noon.com/egypt-ar/Z635A58671D4622D0675FZ/p/
 https://www.noon.com/egypt-ar/Z6365B1ED0921745257BBZ/p/
 https://www.noon.com/egypt-ar/Z63BE603994DA938257DCZ/p/
 https://www.noon.com/egypt-ar/Z63D35F11111EC97439E6Z/p/
+https://www.noon.com/egypt-ar/Z63DEF85DBA1CB2F1573CZ/p/
 https://www.noon.com/egypt-ar/Z63F673531F4E1953DA46Z/p/
 https://www.noon.com/egypt-ar/Z63F87759D7809515DC35Z/p/
 https://www.noon.com/egypt-ar/Z640063CD94AF93BF13C1Z/p/
@@ -9273,6 +9276,7 @@ https://www.noon.com/egypt-ar/Z944860BF8EFBE4F7F996Z/p/
 https://www.noon.com/egypt-ar/Z944BD88AB45E9362D354Z/p/
 https://www.noon.com/egypt-ar/Z94566F487E25117A9360Z/p/
 https://www.noon.com/egypt-ar/Z945ABC91B25B993199E6Z/p/
+https://www.noon.com/egypt-ar/Z948543C34B65439F8507Z/p/
 https://www.noon.com/egypt-ar/Z948C520401541CFFEB69Z/p/
 https://www.noon.com/egypt-ar/Z948ED40DEF39813A585AZ/p/
 https://www.noon.com/egypt-ar/Z949E614B8EC30C56AB2BZ/p/
