@@ -350,8 +350,6 @@
     "Logitech G"
   ],
   "queries": [
-    "فريزر صندوقي بنغوين Penguin",
-    "سماعات اذن سبيس اورايمو",
     "قهوة اليمني مسحوق Al-Yemeni",
     "ايسر لابتوب العاب Acer",
     "مكمل غذائي متعدد Centrum",
@@ -429,7 +427,9 @@
     "مكمل بروتين معزول RED REX",
     "مبرد سائل، طراز Redragon",
     "لابتوب أعمال حديث ام اس اي",
-    "قلاية هوائية وات تورنيدو"
+    "قلاية هوائية وات تورنيدو",
+    "محول نانو لاسلكي MERCUSYS",
+    "مبرد سائل، طراز ريدراجون"
   ],
   "channels": [
     "epichardware",
@@ -438,11 +438,6 @@
     "yo_ayman"
   ],
   "seen_posts": [
-    "Yo_Ayman/18139",
-    "epichardware/5905",
-    "epichardware/5904",
-    "Yo_Ayman/18140",
-    "Yo_Ayman/18141",
     "Sal7lyEgypt/42832",
     "Sal7lyEgypt/42831",
     "Sal7lyEgypt/42830",
@@ -837,7 +832,12 @@
     "Sal7lyEgypt/43067",
     "Sal7lyEgypt/43066",
     "Sal7lyEgypt/43069",
-    "epichardware/5908"
+    "epichardware/5908",
+    "epichardware/5910",
+    "Sal7lyEgypt/43070",
+    "epichardware/5905",
+    "epichardware/5904",
+    "Sal7lyEgypt/43071"
   ],
   "last_digest_date": "2027-01-01",
   "health_state": {
